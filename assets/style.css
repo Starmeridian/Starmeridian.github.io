@@ -485,12 +485,32 @@ h1 {
 .hud-meta {
   font-family: var(--mono);
   font-size: 11px;
-  line-height: 1.35;
-  color: rgba(178, 191, 214, 0.82);
+  line-height: 1.45;
+  color: rgba(178, 191, 214, 0.85);
 }
 
 .hud-meta:empty {
   display: none;
+}
+
+.src-link {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(230, 179, 90, 0.55);
+  font-weight: 600;
+  transition: color 0.12s ease, text-decoration-color 0.12s ease;
+}
+
+.src-link:hover {
+  color: #ffd07a;
+  text-decoration-color: #ffd07a;
+}
+
+.src-link::after {
+  content: " \2197";
+  font-size: 0.9em;
+  opacity: 0.88;
 }
 
 /* On desktop, show HUD in the 3D corner and hide the bottom duplicate card */
@@ -924,10 +944,22 @@ th {
 .file-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 10px 14px;
   margin-top: 14px;
   font-family: var(--mono);
   font-size: 12px;
+}
+
+.file-links a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(230, 179, 90, 0.5);
+}
+
+.file-links a::after {
+  content: " \2197";
+  font-size: 0.9em;
+  opacity: 0.85;
 }
 
 /* Hub page cards */
@@ -997,4 +1029,16 @@ footer {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
+}
+
+footer a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(230, 179, 90, 0.5);
+}
+
+footer a::after {
+  content: " \2197";
+  font-size: 0.9em;
+  opacity: 0.85;
 }

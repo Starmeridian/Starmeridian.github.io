@@ -9,6 +9,8 @@ const MODEL_URL = "./mav-2022/mav_2022.glb";
 const PARTS_CSV_URL = "./mav-2022/parts.csv";
 const SIZES_CSV_URL = "./mav-2022/sizes.csv";
 const TOUR_JSON_URL = "./mav-2022/tour.json";
+const PRIMARY_SOURCE_URL = "https://ntrs.nasa.gov/citations/20210026439";
+const PRIMARY_SOURCE_LABEL = "NASA NTRS 20210026439 (2022)";
 
 const COPY = {
   en: {
@@ -482,6 +484,36 @@ function parseCSV(text) {
   });
 }
 
+// Render citations safely with clearly visible clickable links (NTRS IDs & URLs)
+function renderSourceLinks(container, text) {
+  container.textContent = "";
+  if (!text) return;
+  const re = /((?:NASA\s+)?NTRS\s+(\d{8,})|https?:\/\/[^\s;,)]+)/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) {
+      container.appendChild(document.createTextNode(text.slice(last, m.index)));
+    }
+    const a = document.createElement("a");
+    a.className = "src-link";
+    a.target = "_blank";
+    a.rel = "noopener";
+    if (m[2]) {
+      a.href = `https://ntrs.nasa.gov/citations/${m[2]}`;
+      a.textContent = m[1];
+    } else {
+      a.href = m[1];
+      a.textContent = m[1].replace(/^https?:\/\//, "");
+    }
+    container.appendChild(a);
+    last = re.lastIndex;
+  }
+  if (last < text.length) {
+    container.appendChild(document.createTextNode(text.slice(last)));
+  }
+}
+
 async function initMetadata() {
   // Poster fallback if preview PNG is not yet present
   const posterImg = document.getElementById("poster-img");
@@ -513,12 +545,24 @@ async function initMetadata() {
         const tr = document.createElement("tr");
         const isMeasured = (r["how we know"] || "").toLowerCase().includes("measured");
         const nasaVal = r["NASA, m"] ? `${r["NASA, m"]}${isMeasured ? "*" : ""}` : "";
-        const cells = [r["size"], nasaVal, r["our model, m"], r["difference, %"] ? `${r["difference, %"]}%` : "", r["where"]];
+        const cells = [r["size"], nasaVal, r["our model, m"], r["difference, %"] ? `${r["difference, %"]}%` : ""];
         for (const c of cells) {
           const td = document.createElement("td");
           td.textContent = c || "";
           tr.appendChild(td);
         }
+        const whereTd = document.createElement("td");
+        if (r["where"]) {
+          const a = document.createElement("a");
+          a.className = "src-link";
+          a.href = PRIMARY_SOURCE_URL;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.title = PRIMARY_SOURCE_LABEL;
+          a.textContent = r["where"];
+          whereTd.appendChild(a);
+        }
+        tr.appendChild(whereTd);
         tbody.appendChild(tr);
       }
     }
@@ -1002,7 +1046,7 @@ function refreshInspector() {
       ui.clsEl.textContent = t(`cls_${info.cls}`);
       ui.clsEl.className = `class-tag class-${info.cls}`;
       ui.descEl.textContent = info.note || "";
-      ui.metaEl.textContent = info.source || "";
+      renderSourceLinks(ui.metaEl, info.source || "");
       const pinned = Boolean(selectedMesh && !hoveredMesh);
       ui.clearEl.classList.toggle("visible", pinned);
       ui.box.classList.add("active");
@@ -1012,7 +1056,7 @@ function refreshInspector() {
       ui.clsEl.textContent = t("cls_tour");
       ui.clsEl.className = "class-tag class-tour";
       ui.descEl.textContent = pickLoc(activeTourStop.desc);
-      ui.metaEl.textContent = activeTourStop.source || "";
+      renderSourceLinks(ui.metaEl, activeTourStop.source || "");
       ui.clearEl.classList.add("visible");
       ui.box.classList.add("active");
       if (ui.isHud) ui.box.classList.add("pinned");
