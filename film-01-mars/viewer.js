@@ -1007,11 +1007,25 @@ function loadModel() {
   );
 }
 
+// Privacy-friendly interaction counters (once per visit per action, no cookies)
+const trackedEvents = new Set();
+function trackEvent(name, title) {
+  if (trackedEvents.has(name)) return;
+  trackedEvents.add(name);
+  if (window.goatcounter && typeof window.goatcounter.count === "function") {
+    window.goatcounter.count({ path: name, title: title || name, event: true });
+  }
+}
+
 // Wire UI
-document.getElementById("load-btn").addEventListener("click", loadModel);
+document.getElementById("load-btn").addEventListener("click", () => {
+  trackEvent("ev-load-3d-mav-2022", "MAV 2022: Turn 3D model");
+  loadModel();
+});
 
 document.getElementById("btn-added").addEventListener("click", (e) => {
   state.added = !state.added;
+  if (state.added) trackEvent("ev-show-added-mav-2022", "MAV 2022: Show what we added");
   e.currentTarget.setAttribute("aria-pressed", String(state.added));
   document.getElementById("added-caption").classList.toggle("visible", state.added);
   applyVisualStates();
@@ -1019,6 +1033,7 @@ document.getElementById("btn-added").addEventListener("click", (e) => {
 
 document.getElementById("btn-cabin").addEventListener("click", (e) => {
   state.cabinOpen = !state.cabinOpen;
+  if (state.cabinOpen) trackEvent("ev-open-cabin-mav-2022", "MAV 2022: Open the cabin");
   e.currentTarget.setAttribute("aria-pressed", String(state.cabinOpen));
   applyVisualStates();
   if (state.cabinOpen) setCameraView("cabin");
@@ -1026,6 +1041,7 @@ document.getElementById("btn-cabin").addEventListener("click", (e) => {
 
 document.getElementById("btn-sizes").addEventListener("click", (e) => {
   state.showSizes = !state.showSizes;
+  if (state.showSizes) trackEvent("ev-show-sizes-mav-2022", "MAV 2022: Show sizes");
   e.currentTarget.setAttribute("aria-pressed", String(state.showSizes));
   applyVisualStates();
 });
