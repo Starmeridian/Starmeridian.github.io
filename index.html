@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star Meridian — 3D Models Behind the Films</title>
+  <meta name="description" content="Engineering 3D models, dimension checks, calculations, and source documents behind Star Meridian space documentaries.">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">&#10022;</span>
+        <span>Star Meridian</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-link" href="https://www.youtube.com/@star_meridian" target="_blank" rel="noopener">YouTube</a>
+        <a class="nav-link" href="https://github.com/Starmeridian/Starmeridian.github.io" target="_blank" rel="noopener">GitHub</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="ru" type="button">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow" data-i18n="eyebrow">STAR MERIDIAN · OPEN ENGINEERING ARCHIVE</p>
+    <h1 data-i18n="h1">The 3D models behind the films</h1>
+    <p class="subtitle" data-i18n="sub">We make films about spacecraft and bases that exist mostly on paper. Turn the models in your browser, check every main size against the original documents, and see which parts we had to invent.</p>
+
+    <section class="hub-card">
+      <div class="hub-preview">
+        <img src="./film-01-mars/mav-2022/preview.png" alt="NASA Mars Ascent Vehicle 2022 3D reconstruction" onerror="this.style.display='none'; document.getElementById('hub-svg').style.display='block';">
+        <svg id="hub-svg" style="display:none; width:62%; max-width:220px;" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="64" y="34" width="92" height="72" rx="14" stroke="#e6b35a" stroke-width="1.5"/>
+          <rect x="92" y="18" width="36" height="16" rx="4" stroke="#e6b35a" stroke-width="1.5"/>
+          <path d="M52 106H168L182 142H38L52 106Z" stroke="#98a4ba" stroke-width="1.5"/>
+          <path d="M56 142L44 164M164 142L176 164" stroke="#98a4ba" stroke-width="1.5"/>
+          <line x1="24" y1="18" x2="24" y2="106" stroke="#e6b35a" stroke-dasharray="3 3"/>
+          <text x="10" y="66" fill="#e6b35a" font-family="monospace" font-size="11">4.5m</text>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow" data-i18n="f1_tag">FILM 1 · WHY AREN'T WE ON MARS YET?</p>
+        <h2 style="margin:0 0 8px; font-size:24px; line-height:1.25;" data-i18n="f1_title">NASA's Mars Ascent Vehicle (2022)</h2>
+        <p style="margin:0; color:var(--muted); font-size:14.5px;" data-i18n="f1_desc">The small rocket that would lift two astronauts off Mars. 13 main dimensions checked against NASA's 2022 paper, with a toggle showing all 21 parts added by us.</p>
+        <div class="stat-strip">
+          <span class="stat-chip">4.5 m tall</span>
+          <span class="stat-chip">7.2 m wide</span>
+          <span class="stat-chip">10.6 m&sup3; cabin</span>
+          <span class="stat-chip">188 parts tagged</span>
+        </div>
+        <div class="action-bar" style="margin-top:0;">
+          <a class="btn-primary" href="./film-01-mars/" data-i18n="f1_cta">Open 3D model &rarr;</a>
+          <a class="btn-secondary" href="https://www.youtube.com/watch?v=mHShcDMByzM&t=668s" target="_blank" rel="noopener" data-i18n="f1_watch">See it in the film, 11:08</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts-grid">
+      <div class="fact-card">
+        <div class="fact-num">13 / 13</div>
+        <p class="fact-text" data-i18n="p1">Main sizes checked against the NASA document with page and figure numbers (within 1.7%).</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">101 + 21</div>
+        <p class="fact-text" data-i18n="p2">Every part is tagged: drawn by NASA, named in text, finish detail, or filled in by Star Meridian.</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">Python 3</div>
+        <p class="fact-text" data-i18n="p3">Repeatable mass, tank-volume, and thrust calculations plus 26 verified public source links.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div data-i18n="footer_left">&copy; Star Meridian &middot; Built in Blender from the documents, with AI-assisted scripts. Not affiliated with NASA, ESA, or any company.</div>
+      <div>
+        <a href="https://github.com/Starmeridian/Starmeridian.github.io/blob/main/README.md" target="_blank" rel="noopener">README &amp; Licences (CC BY-NC-SA 4.0 / CC BY 4.0 / MIT)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const COPY = {
+      en: {
+        eyebrow: "STAR MERIDIAN · OPEN ENGINEERING ARCHIVE",
+        h1: "The 3D models behind the films",
+        sub: "We make films about spacecraft and bases that exist mostly on paper. Turn the models in your browser, check every main size against the original documents, and see which parts we had to invent.",
+        f1_tag: "FILM 1 · WHY AREN'T WE ON MARS YET?",
+        f1_title: "NASA's Mars Ascent Vehicle (2022)",
+        f1_desc: "The small rocket that would lift two astronauts off Mars. 13 main dimensions checked against NASA's 2022 paper, with a toggle showing all 21 parts added by us.",
+        f1_cta: "Open 3D model →",
+        f1_watch: "See it in the film, 11:08",
+        p1: "Main sizes checked against the NASA document with page and figure numbers (within 1.7%).",
+        p2: "Every part is tagged: drawn by NASA, named in text, finish detail, or filled in by Star Meridian.",
+        p3: "Repeatable mass, tank-volume, and thrust calculations plus 26 verified public source links.",
+        footer_left: "© Star Meridian · Built in Blender from the documents, with AI-assisted scripts. Not affiliated with NASA, ESA, or any company."
+      },
+      ru: {
+        eyebrow: "STAR MERIDIAN · ОТКРЫТЫЙ ИНЖЕНЕРНЫЙ АРХИВ",
+        h1: "3D-модели из наших фильмов",
+        sub: "Мы делаем фильмы о кораблях и базах, которые пока существуют в основном на бумаге. Покрутите модели в браузере, сверьте главные размеры с документами и посмотрите, какие детали нам пришлось додумать.",
+        f1_tag: "ФИЛЬМ 1 · ПОЧЕМУ МЫ ДО СИХ ПОР НЕ НА МАРСЕ?",
+        f1_title: "Взлётная ракета NASA для Марса (2022)",
+        f1_desc: "Небольшая ракета, которая подняла бы с Марса двух астронавтов. 13 главных размеров сверены со статьёй NASA 2022 года, есть переключатель всех 21 деталей, додуманных нами.",
+        f1_cta: "Открыть 3D-модель →",
+        f1_watch: "Смотреть в фильме, 11:08",
+        p1: "Главные размеры сверены с документом NASA со ссылками на страницы и рисунки (расхождение до 1,7%).",
+        p2: "Каждая деталь размечена: из чертежа NASA, упомянута в тексте, наша отделка или додумана нами.",
+        p3: "Повторяемые расчёты масс, объёмов баков и тяги на Python 3 плюс 26 проверенных ссылок на источники.",
+        footer_left: "© Star Meridian · Модели построены по документам в Blender, скрипты написаны с помощью ИИ. Не связано с NASA, ESA или другими компаниями."
+      }
+    };
+
+    function setLang(lang) {
+      const code = COPY[lang] ? lang : "en";
+      document.documentElement.lang = code;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (COPY[code][key]) el.textContent = COPY[code][key];
+      });
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-lang") === code);
+      });
+      try { localStorage.setItem("sm_lang", code); } catch (_) {}
+    }
+
+    const saved = (() => { try { return localStorage.getItem("sm_lang"); } catch (_) { return null; } })();
+    const initial = saved || (navigator.language && navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en");
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLang(b.getAttribute("data-lang"))));
+    setLang(initial);
+  </script>
+</body>
+</html>
