@@ -338,8 +338,6 @@ function detectLang() {
   return "en";
 }
 
-const LANG_LABELS = { en: "EN", de: "DE", es: "ES", ja: "JA", ko: "KO", zh: "中文" };
-
 function setLang(lang) {
   currentLang = COPY[lang] ? lang : "en";
   document.documentElement.lang = currentLang;
@@ -349,10 +347,8 @@ function setLang(lang) {
     const val = t(key);
     if (val) el.textContent = val;
   });
-  const cur = document.getElementById("lang-current");
-  if (cur) cur.textContent = LANG_LABELS[currentLang] || "EN";
-  document.querySelectorAll(".lang-opt").forEach((b) => {
-    b.setAttribute("aria-selected", String(b.getAttribute("data-lang") === currentLang));
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === currentLang));
   });
   updateLoadBtnLabel();
   updateSizeLabelTexts();
@@ -928,27 +924,8 @@ document.querySelectorAll(".cam-btn").forEach((b) => {
   b.addEventListener("click", () => setCameraView(b.getAttribute("data-view")));
 });
 
-const langMenu = document.getElementById("lang-menu");
-const langTrigger = document.getElementById("lang-trigger");
-function closeLangMenu() {
-  if (!langMenu || !langTrigger) return;
-  langMenu.classList.remove("open");
-  langTrigger.setAttribute("aria-expanded", "false");
-}
-if (langTrigger && langMenu) {
-  langTrigger.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const open = langMenu.classList.toggle("open");
-    langTrigger.setAttribute("aria-expanded", String(open));
-  });
-  document.querySelectorAll(".lang-opt").forEach((b) => {
-    b.addEventListener("click", () => {
-      setLang(b.getAttribute("data-lang"));
-      closeLangMenu();
-    });
-  });
-  document.addEventListener("click", (e) => { if (!langMenu.contains(e.target)) closeLangMenu(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLangMenu(); });
-}
+document.querySelectorAll(".lang-btn").forEach((b) => {
+  b.addEventListener("click", () => setLang(b.getAttribute("data-lang")));
+});
 setLang(detectLang());
 initMetadata();
