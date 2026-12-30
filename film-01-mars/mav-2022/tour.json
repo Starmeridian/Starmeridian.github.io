@@ -1,0 +1,180 @@
+{
+  "model": "mav-2022",
+  "stops": [
+    {
+      "id": "dock",
+      "camera": [2.5, 9.05, 2.7],
+      "target": [0.0, 7.65, 0.0],
+      "openCabin": false,
+      "matchPrefixes": ["rk_dock_"],
+      "source": "NASA NTRS 20210026439 (2022), p. 3, table 1, fig. 1, 2b",
+      "label": {
+        "en": "Docking ring",
+        "de": "Kopplungsring",
+        "es": "Anillo de acoplamiento",
+        "ja": "ドッキングリング",
+        "ko": "도킹 링",
+        "ru": "Стыковочный узел",
+        "zh": "对接环"
+      },
+      "title": {
+        "en": "Passive NASA Docking System (1.38 m)",
+        "de": "Passives NASA-Kopplungssystem (1,38 m)",
+        "es": "Sistema de acoplamiento pasivo de la NASA (1,38 m)",
+        "ja": "パッシブ型NASAドッキングシステム（直径1.38 m）",
+        "ko": "수동형 NASA 도킹 시스템 (지름 1.38 m)",
+        "ru": "Пассивный стыковочный узел NASA (1,38 м)",
+        "zh": "NASA 被动式对接环（直径 1.38 m）"
+      },
+      "desc": {
+        "en": "Sits on top of the 4.5 m rocket. Once in Mars orbit, the crew docks here with the return spacecraft waiting to carry them home to Earth.",
+        "de": "Sitzt oben auf der 4,5 m hohen Rakete. Im Marsorbit koppelt die Crew hier an das Rückkehrschiff an, das sie zur Erde zurückbringt.",
+        "es": "Corona el cohete de 4,5 m. Ya en órbita marciana, la tripulación se acopla aquí con la nave de regreso hacia la Tierra.",
+        "ja": "高さ4.5 mのロケット頂部に位置します。火星周回軌道で地球帰還船と結合し、2名の飛行士が乗り移るための入口です。",
+        "ko": "높이 4.5 m 로켓 맨 위에 자리합니다. 화성 궤도에 오른 뒤 지구 귀환선과 도킹해 우주인들이 옮겨 타는 통로입니다.",
+        "ru": "Находится на вершине 4,5-метровой ракеты. На орбите Марса экипаж стыкуется этим узлом с орбитальным кораблём для возвращения на Землю.",
+        "zh": "位于4.5米高火箭的顶部。进入火星轨道后，两名宇航员将通过这里与等待在轨的返回飞船对接。"
+      }
+    },
+    {
+      "id": "cabin",
+      "camera": [-0.35, 6.95, 3.60],
+      "target": [0.02, 6.30, 0.0],
+      "openCabin": true,
+      "matchPrefixes": ["in_seat_"],
+      "source": "NASA NTRS 20210026439 (2022), p. 3–4, 6, fig. 3",
+      "label": {
+        "en": "Crew cabin",
+        "de": "Kabine",
+        "es": "Cabina",
+        "ja": "乗員船室",
+        "ko": "승무원 선실",
+        "ru": "Кабина экипажа",
+        "zh": "乘员座舱"
+      },
+      "title": {
+        "en": "Pressurized two-person cabin (2.3 m wide, 10.5 m³)",
+        "de": "Druckkabine für zwei Personen (2,3 m breit, 10,5 m³)",
+        "es": "Cabina presurizada para dos personas (2,3 m, 10,5 m³)",
+        "ja": "2名用与圧船室（直径2.3 m・容積10.5 m³）",
+        "ko": "2인용 가압 선실 (지름 2.3 m, 10.5 m³)",
+        "ru": "Герметичная кабина на двоих (диаметр 2,3 м, 10,5 м³)",
+        "zh": "双人加压座舱（直径 2.3 m，容积 10.5 m³）"
+      },
+      "desc": {
+        "en": "Holds two seats reclined at 45° for lift-off, lockers, and two small windows. Only about 7.7 m³ is free space above the floor — tight enough for a short ascent, not a long stay.",
+        "de": "Zwei um 45° geneigte Sitze für den Start, Staufächer und zwei kleine Fenster. Über dem Boden bleiben nur rund 7,7 m³ freier Raum — knapp genug für den Aufstieg.",
+        "es": "Dos asientos reclinados a 45° para el despegue, armarios y dos pequeñas ventanas. Solo quedan unos 7,7 m³ libres sobre el suelo: espacio justo para el ascenso.",
+        "ja": "打ち上げ用に45°傾けた2脚の座席、収納ロッカー、2つの小窓を備えます。床上の自由空間は約7.7 m³のみで、短時間の上昇専用です。",
+        "ko": "이륙을 위해 45°로 젖힌 좌석 2개, 수납함, 작은 창문 2개가 들어갑니다. 바닥 위 여유 공간은 약 7.7 m³로 짧은 이륙만을 위한 크기입니다.",
+        "ru": "Внутри два кресла под углом 45° для старта, шкафчики и два небольших окна. Свободного объёма над полом всего около 7,7 м³ — только на короткий взлёт до орбиты.",
+        "zh": "内置两张向后倾斜45°的起飞座椅、储物柜和两扇小窗。地板上方可用空间仅约7.7立方米，只够短时间上升入轨。"
+      }
+    },
+    {
+      "id": "tanks",
+      "camera": [6.4, 6.55, 6.2],
+      "target": [0.0, 5.75, 0.0],
+      "openCabin": false,
+      "matchPrefixes": ["rk_tank1", "rk_tank2"],
+      "source": "NASA NTRS 20210026439 (2022), p. 3–4, table 1 & 4, fig. 1, 2",
+      "label": {
+        "en": "Fuel tanks",
+        "de": "Treibstofftanks",
+        "es": "Tanques",
+        "ja": "推進剤タンク",
+        "ko": "연료 탱크",
+        "ru": "Топливные баки",
+        "zh": "燃料储箱"
+      },
+      "title": {
+        "en": "Two-stage nested tanks (7.2 m across)",
+        "de": "Zweistufige Tanks (7,2 m Gesamtdurchmesser)",
+        "es": "Tanques de dos etapas (7,2 m de diámetro)",
+        "ja": "2段式推進剤タンク（全幅7.2 m）",
+        "ko": "2단 추진제 탱크 (폭 7.2 m)",
+        "ru": "Двухступенчатые баки (ширина 7,2 м)",
+        "zh": "两级推进剂储箱（外径 7.2 m）"
+      },
+      "desc": {
+        "en": "Copper marks Stage 1 and grey marks Stage 2 (colour-coded as in NASA's paper). The rocket lands with all 10.3 t of methane, but only 27.6% of its oxidizer — a robot must deliver the other 14.3 t.",
+        "de": "Kupfer steht für Stufe 1, Grau für Stufe 2 (wie im NASA-Papier). Die Rakete landet mit allen 10,3 t Methan, aber nur 27,6 % Oxidator — ein Roboter bringt die fehlenden 14,3 t.",
+        "es": "El cobre indica la 1.ª etapa y el gris la 2.ª (como en el documento). Aterriza con las 10,3 t de metano, pero solo el 27,6 % del oxidante: un robot debe traer otras 14,3 t.",
+        "ja": "銅色が第1段、灰色が第2段の識別色です（NASA論文準拠）。メタン10.3 tは満載して着陸しますが酸化剤は27.6%だけで、残り14.3 tはロボットが運びます。",
+        "ko": "구리색이 1단, 회색이 2단 구분색입니다(NASA 논문 기준). 메탄 10.3 t은 모두 싣고 내리지만 산화제는 27.6%뿐이라 로봇이 나머지 14.3 t을 채웁니다.",
+        "ru": "Медный цвет обозначает 1-ю ступень, серый — 2-ю (условная окраска как в статье NASA). Ракета садится со всем метаном (10,3 т), но лишь с 27,6 % окислителя — ещё 14,3 т подвозит робот.",
+        "zh": "铜色表示第一级、灰色表示第二级（沿用NASA论文配色）。火箭着陆时带齐10.3吨甲烷，但只带了27.6%的氧化剂，其余14.3吨须由机器人运来。"
+      }
+    },
+    {
+      "id": "engines",
+      "camera": [3.85, 2.55, 3.95],
+      "target": [0.0, 4.05, 0.0],
+      "openCabin": false,
+      "matchPrefixes": ["rk_eng"],
+      "source": "NASA NTRS 20210026439 (2022), p. 3, 6, table 1, fig. 10",
+      "label": {
+        "en": "5 engines",
+        "de": "5 Triebwerke",
+        "es": "5 motores",
+        "ja": "5基のエンジン",
+        "ko": "엔진 5기",
+        "ru": "5 двигателей",
+        "zh": "5台发动机"
+      },
+      "title": {
+        "en": "Five methane/LOX main engines (0.72 m nozzles)",
+        "de": "Fünf Methan/LOX-Haupttriebwerke (0,72 m Düsen)",
+        "es": "Cinco motores principales de metano/LOX (toberas de 0,72 m)",
+        "ja": "5基のメタン／液体酸素メインエンジン（ノズル径0.72 m）",
+        "ko": "메탄/액체산소 주엔진 5기 (노즐 지름 0.72 m)",
+        "ru": "Пять маршевых двигателей метан/кислород (сопла 0,72 м)",
+        "zh": "五台甲烷/液氧主发动机（喷口直径 0.72 m）"
+      },
+      "desc": {
+        "en": "Four engines fire on Stage 1 and one central engine carries Stage 2 into Mars orbit. At lift-off, total thrust is 1.6 times the rocket's 36.8 t weight under Mars gravity.",
+        "de": "Vier Triebwerke zünden für Stufe 1, ein zentrales bringt Stufe 2 in den Marsorbit. Beim Start beträgt der Schub das 1,6-Fache des Marsgewichts der 36,8 t schweren Rakete.",
+        "es": "Cuatro motores impulsan la 1.ª etapa y uno central lleva la 2.ª a órbita. Al despegar, el empuje es 1,6 veces el peso marciano de sus 36,8 toneladas.",
+        "ja": "第1段に4基、第2段に中央の1基を使います。離陸時の推力は、火星重力下での総質量36.8トンの重さの1.6倍です。",
+        "ko": "1단에 4기, 2단에 중앙 1기를 씁니다. 이륙 시 총 추력은 화성 중력 아래 36.8톤 무게의 1.6배입니다.",
+        "ru": "Четыре двигателя работают на 1-й ступени, а центральный пятый выводит 2-ю ступень на орбиту. На старте тяга в 1,6 раза превышает вес 36,8-тонной ракеты на Марсе.",
+        "zh": "第一级使用四台发动机，中央第五台将第二级送入火星轨道。起飞总推力为火星重力下36.8吨全重的1.6倍。"
+      }
+    },
+    {
+      "id": "shield",
+      "camera": [-6.8, 3.3, 6.4],
+      "target": [0.0, 1.75, 0.0],
+      "openCabin": false,
+      "matchPrefixes": ["stg_shield_"],
+      "source": "NASA NTRS 20210026448 (2022), p. 5; NTRS 20210026439, fig. 4",
+      "label": {
+        "en": "Heat shield",
+        "de": "Hitzeschild",
+        "es": "Escudo térmico",
+        "ja": "耐熱シールド",
+        "ko": "열방패",
+        "ru": "Теплощит",
+        "zh": "防热盾"
+      },
+      "title": {
+        "en": "Folded inflatable heat shield (~9 m)",
+        "de": "Gefalteter aufblasbarer Hitzeschild (~9 m)",
+        "es": "Escudo térmico inflable plegado (~9 m)",
+        "ja": "折りたたみ式展開型耐熱シールド（約9 m）",
+        "ko": "접이식 팽창형 열방패 (약 9 m)",
+        "ru": "Сложенный надувной теплощит (~9 м)",
+        "zh": "折叠充气式防热盾（约 9 m）"
+      },
+      "desc": {
+        "en": "Wrapped around the 7.2 m landing stage. During atmospheric entry, this flexible shield inflated to brake the 22.1 t vehicle before the eight landing engines took over.",
+        "de": "Um die 7,2 m breite Landestufe gewickelt. Beim Eintritt in die Atmosphäre blies sich dieser Schild auf, um die 22,1 t schwere Stufe abzubremsen, bevor acht Landetriebwerke übernahmen.",
+        "es": "Plegado alrededor de la etapa de descenso de 7,2 m. Al entrar en la atmósfera se infló para frenar las 22,1 toneladas antes del encendido de los ocho motores de aterrizaje.",
+        "ja": "直径7.2 mの着陸段の周囲に畳まれています。大気圏突入時に膨張して22.1トンの機体を減速させ、その後8基の着陸エンジンへ引き継ぎました。",
+        "ko": "지름 7.2 m 착륙단 둘레에 접혀 있습니다. 대기권 진입 시 부풀어 올라 22.1톤 기체를 감속한 뒤 8기의 착륙 엔진으로 이어집니다.",
+        "ru": "Уложен по периметру 7,2-метровой посадочной ступени. При входе в атмосферу он надувался, чтобы погасить скорость 22,1-тонного аппарата перед включением 8 посадочных двигателей.",
+        "zh": "收拢在7.2米着陆级外周。再入火星大气时充气展开，为22.1吨的着陆器减速，随后交由8台着陆发动机完成降落。"
+      }
+    }
+  ]
+}

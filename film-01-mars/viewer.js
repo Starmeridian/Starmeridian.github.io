@@ -8,6 +8,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 const MODEL_URL = "./mav-2022/mav_2022.glb";
 const PARTS_CSV_URL = "./mav-2022/parts.csv";
 const SIZES_CSV_URL = "./mav-2022/sizes.csv";
+const TOUR_JSON_URL = "./mav-2022/tour.json";
 
 const COPY = {
   en: {
@@ -57,7 +58,11 @@ const COPY = {
     dim_width: "7.2 m tank circle",
     dim_cabin: "2.3 m cabin",
     dim_human: "1.8 m person",
-    mesh_note: "Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (5.3 MB)."
+    mesh_note: "Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (5.3 MB).",
+    tour_label: "Key parts:",
+    insp_idle: "Hover over any part (or tap on mobile) to inspect it, or pick a key part above.",
+    insp_clear: "Clear ×",
+    cls_tour: "Key part"
   },
   de: {
     nav_all: "Alle Modelle",
@@ -106,7 +111,11 @@ const COPY = {
     dim_width: "7,2 m Tankkreis",
     dim_cabin: "2,3 m Kabine",
     dim_human: "1,8 m Mensch",
-    mesh_note: "Das Vorschaubild zeigt das Filmmodell mit Staub und Abnutzung; das interaktive 3D-Modell ist eine saubere Browser-Version (5,3 MB)."
+    mesh_note: "Das Vorschaubild zeigt das Filmmodell mit Staub und Abnutzung; das interaktive 3D-Modell ist eine saubere Browser-Version (5,3 MB).",
+    tour_label: "Wichtige Teile:",
+    insp_idle: "Fahren Sie mit der Maus über ein Teil (oder tippen Sie mobil), oder wählen Sie oben ein wichtiges Teil.",
+    insp_clear: "Schließen ×",
+    cls_tour: "Hauptteil"
   },
   es: {
     nav_all: "Todos los modelos",
@@ -155,7 +164,11 @@ const COPY = {
     dim_width: "7,2 m círculo de tanques",
     dim_cabin: "2,3 m cabina",
     dim_human: "1,8 m persona",
-    mesh_note: "La imagen previa muestra el modelo del documental con polvo; el modelo interactivo 3D es una malla limpia para navegador (5,3 MB)."
+    mesh_note: "La imagen previa muestra el modelo del documental con polvo; el modelo interactivo 3D es una malla limpia para navegador (5,3 MB).",
+    tour_label: "Partes clave:",
+    insp_idle: "Pasa el cursor por cualquier pieza (o tócala en móvil) para ver su ficha, o elige una parte clave arriba.",
+    insp_clear: "Cerrar ×",
+    cls_tour: "Parte clave"
   },
   ja: {
     nav_all: "全モデル",
@@ -204,7 +217,11 @@ const COPY = {
     dim_width: "7.2 m タンク外径",
     dim_cabin: "2.3 m 船室",
     dim_human: "1.8 m 人物比較",
-    mesh_note: "プレビュー画像は本編映像用の砂埃付きモデルです。ブラウザ上で回転するのは軽量版3Dモデル（5.3 MB）です。"
+    mesh_note: "プレビュー画像は本編映像用の砂埃付きモデルです。ブラウザ上で回転するのは軽量版3Dモデル（5.3 MB）です。",
+    tour_label: "主要部位:",
+    insp_idle: "部品にカーソルを合わせる（モバイルはタップ）か、上の主要部位を選ぶと解説が表示されます。",
+    insp_clear: "閉じる ×",
+    cls_tour: "主要部位"
   },
   ko: {
     nav_all: "모든 모델",
@@ -253,7 +270,11 @@ const COPY = {
     dim_width: "7.2 m 탱크 외경",
     dim_cabin: "2.3 m 선실",
     dim_human: "1.8 m 사람 크기",
-    mesh_note: "미리보기 이미지는 본편 영상용 먼지·질감이 적용된 모델이며, 브라우저에서는 웹 최적화 3D 모델(5.3 MB)이 회전합니다."
+    mesh_note: "미리보기 이미지는 본편 영상용 먼지·질감이 적용된 모델이며, 브라우저에서는 웹 최적화 3D 모델(5.3 MB)이 회전합니다.",
+    tour_label: "주요 부위:",
+    insp_idle: "부품 위에 마우스를 올리거나(모바일은 탭) 위의 주요 부위를 선택하면 설명이 나타납니다.",
+    insp_clear: "닫기 ×",
+    cls_tour: "주요 부위"
   },
   ru: {
     nav_all: "Все модели",
@@ -302,7 +323,11 @@ const COPY = {
     dim_width: "7,2 м по кругу баков",
     dim_cabin: "2,3 м кабина",
     dim_human: "1,8 м человек",
-    mesh_note: "На превью показана модель из фильма с пылью и износом; в браузере крутится облегчённая веб-модель (5,3 МБ)."
+    mesh_note: "На превью показана модель из фильма с пылью и износом; в браузере крутится облегчённая веб-модель (5,3 МБ).",
+    tour_label: "Главные узлы:",
+    insp_idle: "Наведите курсор на любую деталь (или нажмите на телефоне), либо выберите главный узел выше.",
+    insp_clear: "Сбросить ×",
+    cls_tour: "Главный узел"
   },
   zh: {
     nav_all: "全部模型",
@@ -351,7 +376,11 @@ const COPY = {
     dim_width: "7.2 m 储箱包络直径",
     dim_cabin: "2.3 m 座舱",
     dim_human: "1.8 m 人物比例",
-    mesh_note: "预览图为影片中的风化积尘版本；浏览器中可交互旋转的是网页精简版3D模型（5.3 MB）。"
+    mesh_note: "预览图为影片中的风化积尘版本；浏览器中可交互旋转的是网页精简版3D模型（5.3 MB）。",
+    tour_label: "核心部件：",
+    insp_idle: "将鼠标移到任意部件上（手机端轻触），或点击上方核心部件查看说明与文献出处。",
+    insp_clear: "清除 ×",
+    cls_tour: "核心部件"
   }
 };
 
@@ -403,6 +432,8 @@ function setLang(lang) {
   });
   updateLoadBtnLabel();
   updateSizeLabelTexts();
+  updateTourLabels();
+  refreshInspector();
   try { localStorage.setItem("sm_lang", currentLang); } catch (_) {}
 }
 
@@ -492,6 +523,17 @@ async function initMetadata() {
       }
     }
   } catch (_) {}
+  // Load per-model guided tour stops (tour.json)
+  try {
+    const resp = await fetch(TOUR_JSON_URL);
+    if (resp.ok) {
+      const data = await resp.json();
+      if (data && Array.isArray(data.stops) && data.stops.length) {
+        tourStops = data.stops;
+        renderTourButtons();
+      }
+    }
+  } catch (_) {}
 }
 
 // Three.js state
@@ -503,11 +545,18 @@ let cabinRemovableMeshes = [];
 let cabinSectionMeshes = [];
 let bakedScaleMeshes = [];
 let originalMaterials = new WeakMap();
+let hoverMatCache = new WeakMap();
+let pinMatCache = new WeakMap();
 let state = { added: false, cabinOpen: false, showSizes: false };
 let modelCenter = new THREE.Vector3();
 let modelSize = new THREE.Vector3(7, 8, 7);
 let modelBox = new THREE.Box3();
+let hoveredMesh = null;
 let selectedMesh = null;
+let tourStops = [];
+let activeTourStop = null;
+let modelLoaded = false;
+let flyAnim = null;
 
 function cleanNodeName(name) {
   return (name || "").replace(/\.\d{3}$/, "").toLowerCase();
@@ -721,6 +770,43 @@ const matOurs = new THREE.MeshStandardMaterial({ color: 0xff9f1c, emissive: 0x6b
 const matNamed = new THREE.MeshStandardMaterial({ color: 0x56b4e9, emissive: 0x0b3550, emissiveIntensity: 0.32, roughness: 0.5, metalness: 0.1 });
 const matDim = new THREE.MeshStandardMaterial({ color: 0x596274, roughness: 0.85, metalness: 0.1, transparent: true, opacity: 0.42 });
 
+function pickLoc(obj) {
+  if (!obj) return "";
+  if (typeof obj === "string") return obj;
+  return obj[currentLang] || obj.en || "";
+}
+
+function getHighlightMaterial(baseMat, strong) {
+  if (!baseMat) return baseMat;
+  const cache = strong ? pinMatCache : hoverMatCache;
+  if (Array.isArray(baseMat)) {
+    return baseMat.map((m) => getHighlightMaterial(m, strong));
+  }
+  let cached = cache.get(baseMat);
+  if (!cached) {
+    cached = baseMat.clone();
+    if ("emissive" in cached && cached.emissive) {
+      cached.emissive = new THREE.Color(0xe6b35a);
+      cached.emissiveIntensity = strong ? 0.52 : 0.34;
+    }
+    cache.set(baseMat, cached);
+  }
+  return cached;
+}
+
+function meshMatchesTour(mesh, stop) {
+  if (!stop || !stop.matchPrefixes || !stop.matchPrefixes.length) return false;
+  let cur = mesh;
+  while (cur) {
+    const n = cleanNodeName(cur.name);
+    for (const p of stop.matchPrefixes) {
+      if (n.startsWith(p.toLowerCase())) return true;
+    }
+    cur = cur.parent;
+  }
+  return false;
+}
+
 function applyVisualStates() {
   for (const m of allMeshes) {
     if (bakedScaleMeshes.includes(m)) {
@@ -735,13 +821,24 @@ function applyVisualStates() {
     }
 
     const orig = originalMaterials.get(m);
-    if (!state.added) {
-      if (orig) m.material = orig;
-    } else {
+    let baseMat = orig;
+    if (state.added) {
       const info = getMeshInfo(m);
-      if (info.cls === "ours") m.material = matOurs;
-      else if (info.cls === "named") m.material = matNamed;
-      else m.material = matDim;
+      if (info.cls === "ours") baseMat = matOurs;
+      else if (info.cls === "named") baseMat = matNamed;
+      else baseMat = matDim;
+    }
+
+    const isPinned = selectedMesh === m;
+    const isHovered = hoveredMesh === m;
+    const isTourHit = activeTourStop && meshMatchesTour(m, activeTourStop);
+
+    if (isPinned || isTourHit) {
+      m.material = getHighlightMaterial(baseMat, true);
+    } else if (isHovered) {
+      m.material = getHighlightMaterial(baseMat, false);
+    } else if (baseMat) {
+      m.material = baseMat;
     }
   }
   if (cabinLight) cabinLight.intensity = state.cabinOpen ? 1.2 : 0;
@@ -749,52 +846,177 @@ function applyVisualStates() {
   projectSizeLabels();
 }
 
-function setCameraView(preset) {
+function cancelFly() {
+  flyAnim = null;
+}
+
+function flyTo(pos, target, durationMs = 700) {
+  if (!camera || !controls) return;
+  if (durationMs <= 0) {
+    cancelFly();
+    camera.position.copy(pos);
+    controls.target.copy(target);
+    controls.update();
+    return;
+  }
+  flyAnim = {
+    startPos: camera.position.clone(),
+    endPos: pos.clone(),
+    startTarget: controls.target.clone(),
+    endTarget: target.clone(),
+    startTime: performance.now(),
+    duration: durationMs
+  };
+}
+
+function setCameraView(preset, instant = false) {
   if (!camera || !controls) return;
   const maxDim = Math.max(modelSize.x, modelSize.y, modelSize.z);
   const dist = maxDim * 1.38;
   const c = modelCenter;
+  let pos, tgt;
   if (preset === "whole") {
-    camera.position.set(c.x + dist * 0.72, c.y + dist * 0.25, c.z + dist * 0.78);
-    controls.target.copy(c);
+    pos = new THREE.Vector3(c.x + dist * 0.72, c.y + dist * 0.25, c.z + dist * 0.78);
+    tgt = c.clone();
   } else if (preset === "cabin") {
-    camera.position.set(-0.35, 6.95, 3.60);
-    controls.target.set(0.02, 6.30, 0);
+    pos = new THREE.Vector3(-0.35, 6.95, 3.60);
+    tgt = new THREE.Vector3(0.02, 6.30, 0);
   } else if (preset === "engines") {
-    const ey = modelBox.min.y + 1.4;
-    camera.position.set(c.x + 4.4, ey - 0.5, c.z + 4.4);
-    controls.target.set(c.x, ey + 0.4, c.z);
+    pos = new THREE.Vector3(3.85, 2.55, 3.95);
+    tgt = new THREE.Vector3(0, 4.05, 0);
   } else if (preset === "top") {
-    camera.position.set(c.x + 0.2, modelBox.max.y + dist * 0.95, c.z + 0.6);
-    controls.target.copy(c);
-  }
-  controls.update();
-}
-
-function showInspector(mesh) {
-  const box = document.getElementById("inspector-box");
-  if (!mesh) {
-    box.classList.remove("visible");
+    pos = new THREE.Vector3(c.x + 0.2, modelBox.max.y + dist * 0.95, c.z + 0.6);
+    tgt = c.clone();
+  } else {
     return;
   }
-  const info = getMeshInfo(mesh);
-  document.getElementById("insp-name").textContent = info.name;
+  flyTo(pos, tgt, instant ? 0 : 700);
+}
+
+function renderTourButtons() {
+  const row = document.getElementById("tour-row");
+  const host = document.getElementById("tour-buttons");
+  if (!row || !host || !tourStops.length) return;
+  host.innerHTML = "";
+  for (const stop of tourStops) {
+    const btn = document.createElement("button");
+    btn.className = "tour-btn";
+    btn.type = "button";
+    btn.dataset.stopId = stop.id;
+    btn.setAttribute("aria-pressed", String(activeTourStop && activeTourStop.id === stop.id));
+    btn.disabled = !modelLoaded;
+    const dot = document.createElement("span");
+    dot.className = "pin-dot";
+    const lbl = document.createElement("span");
+    lbl.className = "tour-btn-text";
+    lbl.textContent = pickLoc(stop.label);
+    btn.append(dot, lbl);
+    btn.addEventListener("click", () => activateTourStop(stop));
+    host.appendChild(btn);
+  }
+  row.style.display = "flex";
+}
+
+function updateTourLabels() {
+  if (!tourStops.length) return;
+  document.querySelectorAll(".tour-btn").forEach((btn) => {
+    const stop = tourStops.find((s) => s.id === btn.dataset.stopId);
+    const lbl = btn.querySelector(".tour-btn-text");
+    if (stop && lbl) lbl.textContent = pickLoc(stop.label);
+  });
+}
+
+function syncTourButtonsUI() {
+  document.querySelectorAll(".tour-btn").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(Boolean(activeTourStop && activeTourStop.id === btn.dataset.stopId)));
+  });
+}
+
+function activateTourStop(stop) {
+  if (!modelLoaded) return;
+  trackEvent("ev-tour-mav-2022", "MAV 2022: Guided key part");
+  selectedMesh = null;
+  hoveredMesh = null;
+  if (activeTourStop && activeTourStop.id === stop.id) {
+    activeTourStop = null;
+    syncTourButtonsUI();
+    applyVisualStates();
+    refreshInspector();
+    return;
+  }
+  activeTourStop = stop;
+  syncTourButtonsUI();
+
+  if (typeof stop.openCabin === "boolean" && state.cabinOpen !== stop.openCabin) {
+    state.cabinOpen = stop.openCabin;
+    const cabBtn = document.getElementById("btn-cabin");
+    if (cabBtn) cabBtn.setAttribute("aria-pressed", String(state.cabinOpen));
+  }
+  if (Array.isArray(stop.camera) && Array.isArray(stop.target)) {
+    flyTo(
+      new THREE.Vector3(stop.camera[0], stop.camera[1], stop.camera[2]),
+      new THREE.Vector3(stop.target[0], stop.target[1], stop.target[2]),
+      750
+    );
+  }
+  applyVisualStates();
+  refreshInspector();
+}
+
+function clearSelection() {
+  selectedMesh = null;
+  activeTourStop = null;
+  syncTourButtonsUI();
+  applyVisualStates();
+  refreshInspector();
+}
+
+function refreshInspector() {
+  const box = document.getElementById("inspector-box");
+  if (!box) return;
+  const nameEl = document.getElementById("insp-name");
   const clsEl = document.getElementById("insp-class");
-  clsEl.textContent = t(`cls_${info.cls}`);
-  clsEl.className = `class-tag class-${info.cls}`;
-  const bits = [];
-  if (info.source) bits.push(info.source);
-  if (info.note) bits.push(info.note);
-  bits.push(`id: ${info.key}`);
-  document.getElementById("insp-meta").textContent = bits.join(" · ");
-  box.classList.add("visible");
+  const descEl = document.getElementById("insp-desc");
+  const metaEl = document.getElementById("insp-meta");
+  const clearEl = document.getElementById("insp-clear");
+
+  const meshToShow = hoveredMesh || selectedMesh;
+  if (meshToShow) {
+    const info = getMeshInfo(meshToShow);
+    nameEl.textContent = info.name;
+    clsEl.textContent = t(`cls_${info.cls}`);
+    clsEl.className = `class-tag class-${info.cls}`;
+    descEl.textContent = info.note || "";
+    const bits = [];
+    if (info.source) bits.push(info.source);
+    bits.push(`id: ${info.key}`);
+    metaEl.textContent = bits.join(" · ");
+    clearEl.classList.toggle("visible", Boolean(selectedMesh && !hoveredMesh));
+    box.classList.add("active");
+    return;
+  }
+
+  if (activeTourStop) {
+    nameEl.textContent = pickLoc(activeTourStop.title);
+    clsEl.textContent = t("cls_tour");
+    clsEl.className = "class-tag class-tour";
+    descEl.textContent = pickLoc(activeTourStop.desc);
+    metaEl.textContent = activeTourStop.source || "";
+    clearEl.classList.add("visible");
+    box.classList.add("active");
+    return;
+  }
+
+  clearEl.classList.remove("visible");
+  box.classList.remove("active");
 }
 
 function enableControls() {
+  modelLoaded = true;
   ["btn-added", "btn-cabin", "btn-sizes"].forEach((id) => {
     document.getElementById(id).disabled = false;
   });
-  document.querySelectorAll(".cam-btn").forEach((b) => { b.disabled = false; });
+  document.querySelectorAll(".cam-btn, .tour-btn").forEach((b) => { b.disabled = false; });
   document.getElementById("stage-hint").style.display = "block";
 }
 
@@ -946,32 +1168,80 @@ function loadModel() {
       scene.add(shadowCatcher);
 
       buildSizeOverlay();
-      setCameraView("whole");
+      setCameraView("whole", true);
       applyVisualStates();
       enableControls();
 
       document.getElementById("poster-layer").style.display = "none";
 
-      // Click / tap raycaster for part inspector
+      controls.addEventListener("start", cancelFly);
+
+      // Hover + click/tap raycaster for part inspector & highlight
       const raycaster = new THREE.Raycaster();
       const ptr = new THREE.Vector2();
       let downX = 0, downY = 0;
+      let isPointerDown = false;
+      let lastHoverCheck = 0;
+
+      const pickMeshAt = (clientX, clientY) => {
+        const rect = renderer.domElement.getBoundingClientRect();
+        if (!rect.width || !rect.height) return null;
+        ptr.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        ptr.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(ptr, camera);
+        const visible = allMeshes.filter((m) => m.visible && !bakedScaleMeshes.includes(m));
+        const hits = raycaster.intersectObjects(visible, false);
+        return hits.length ? hits[0].object : null;
+      };
+
       renderer.domElement.addEventListener("pointerdown", (e) => {
+        isPointerDown = true;
         downX = e.clientX;
         downY = e.clientY;
         const hint = document.getElementById("stage-hint");
         if (hint) hint.classList.add("hidden");
       });
+
+      renderer.domElement.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || isPointerDown) return;
+        const now = performance.now();
+        if (now - lastHoverCheck < 45) return;
+        lastHoverCheck = now;
+        const hit = pickMeshAt(e.clientX, e.clientY);
+        if (hit !== hoveredMesh) {
+          hoveredMesh = hit;
+          renderer.domElement.style.cursor = hit ? "pointer" : "grab";
+          applyVisualStates();
+          refreshInspector();
+        }
+      });
+
+      renderer.domElement.addEventListener("pointerleave", () => {
+        if (hoveredMesh) {
+          hoveredMesh = null;
+          renderer.domElement.style.cursor = "grab";
+          applyVisualStates();
+          refreshInspector();
+        }
+      });
+
+      window.addEventListener("pointerup", () => { isPointerDown = false; });
+
       renderer.domElement.addEventListener("pointerup", (e) => {
+        isPointerDown = false;
         if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
-        const rect = renderer.domElement.getBoundingClientRect();
-        ptr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        ptr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-        raycaster.setFromCamera(ptr, camera);
-        const visible = allMeshes.filter((m) => m.visible && !bakedScaleMeshes.includes(m));
-        const hits = raycaster.intersectObjects(visible, false);
-        selectedMesh = hits.length ? hits[0].object : null;
-        showInspector(selectedMesh);
+        const hit = pickMeshAt(e.clientX, e.clientY);
+        if (hit) {
+          activeTourStop = null;
+          syncTourButtonsUI();
+          selectedMesh = selectedMesh === hit ? null : hit;
+        } else {
+          selectedMesh = null;
+          activeTourStop = null;
+          syncTourButtonsUI();
+        }
+        applyVisualStates();
+        refreshInspector();
       });
 
       const onResize = () => {
@@ -986,6 +1256,14 @@ function loadModel() {
 
       const animate = () => {
         requestAnimationFrame(animate);
+        if (flyAnim) {
+          const elapsed = performance.now() - flyAnim.startTime;
+          const raw = Math.min(1, elapsed / flyAnim.duration);
+          const ease = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+          camera.position.lerpVectors(flyAnim.startPos, flyAnim.endPos, ease);
+          controls.target.lerpVectors(flyAnim.startTarget, flyAnim.endTarget, ease);
+          if (raw >= 1) flyAnim = null;
+        }
         controls.update();
         renderer.render(scene, camera);
         if (state.showSizes) projectSizeLabels();
@@ -1046,8 +1324,16 @@ document.getElementById("btn-sizes").addEventListener("click", (e) => {
   applyVisualStates();
 });
 
+document.getElementById("insp-clear").addEventListener("click", clearSelection);
+
 document.querySelectorAll(".cam-btn").forEach((b) => {
-  b.addEventListener("click", () => setCameraView(b.getAttribute("data-view")));
+  b.addEventListener("click", () => {
+    activeTourStop = null;
+    syncTourButtonsUI();
+    applyVisualStates();
+    refreshInspector();
+    setCameraView(b.getAttribute("data-view"));
+  });
 });
 
 document.querySelectorAll(".lang-btn").forEach((b) => {

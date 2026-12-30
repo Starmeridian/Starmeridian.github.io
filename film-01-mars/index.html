@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NASA Mars Ascent Vehicle (2022) — Star Meridian 3D Model</title>
   <meta name="description" content="Interactive 3D model of NASA's 2022 Mars Ascent Vehicle concept, checked against NASA NTRS 20210026439. Inspect every part, sizes, and calculations.">
-  <link rel="stylesheet" href="../assets/style.css?v=8">
+  <link rel="stylesheet" href="../assets/style.css?v=9">
   <script type="importmap">
   {
     "imports": {
@@ -105,12 +105,25 @@
           <button class="cam-btn" data-view="top" type="button" disabled data-i18n="cam_top">Top</button>
         </div>
 
+        <div class="tour-row" id="tour-row" style="display:none;">
+          <span class="cam-label" data-i18n="tour_label">Key parts:</span>
+          <div id="tour-buttons" style="display:contents;"></div>
+        </div>
+
         <div class="inspector-box" id="inspector-box">
-          <div class="inspector-head">
-            <span class="inspector-name" id="insp-name"></span>
-            <span class="class-tag" id="insp-class"></span>
+          <div class="inspector-idle">
+            <span class="inspector-idle-dot" aria-hidden="true"></span>
+            <span data-i18n="insp_idle">Hover over any part (or tap on mobile) to inspect it, or pick a key part above.</span>
           </div>
-          <div class="inspector-meta" id="insp-meta"></div>
+          <div class="inspector-content">
+            <div class="inspector-head">
+              <span class="inspector-name" id="insp-name"></span>
+              <span class="class-tag" id="insp-class"></span>
+              <button class="inspector-clear" id="insp-clear" type="button" data-i18n="insp_clear">Clear ×</button>
+            </div>
+            <p class="inspector-desc" id="insp-desc"></p>
+            <div class="inspector-meta" id="insp-meta"></div>
+          </div>
         </div>
 
         <p style="margin:0; font-size:12px; color:var(--muted);" data-i18n="mesh_note">Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (5.3 MB).</p>
@@ -173,7 +186,7 @@
     </div>
   </footer>
 
-  <script type="module" src="./viewer.js?v=8"></script>
+  <script type="module" src="./viewer.js?v=9"></script>
   <script data-goatcounter="https://starmeridian.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
