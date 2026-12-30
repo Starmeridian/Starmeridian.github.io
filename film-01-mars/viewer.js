@@ -60,7 +60,7 @@ const COPY = {
     dim_human: "1.8 m person",
     mesh_note: "Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (5.3 MB).",
     tour_label: "Key parts:",
-    insp_idle: "Hover over any part (or tap on mobile) to inspect it, or pick a key part above.",
+    insp_idle: "Hover over any part to inspect it, or pick a key part below.",
     insp_clear: "Clear ×",
     cls_tour: "Key part"
   },
@@ -113,7 +113,7 @@ const COPY = {
     dim_human: "1,8 m Mensch",
     mesh_note: "Das Vorschaubild zeigt das Filmmodell mit Staub und Abnutzung; das interaktive 3D-Modell ist eine saubere Browser-Version (5,3 MB).",
     tour_label: "Wichtige Teile:",
-    insp_idle: "Fahren Sie mit der Maus über ein Teil (oder tippen Sie mobil), oder wählen Sie oben ein wichtiges Teil.",
+    insp_idle: "Maus über ein Teil führen oder unten ein wichtiges Teil wählen.",
     insp_clear: "Schließen ×",
     cls_tour: "Hauptteil"
   },
@@ -166,7 +166,7 @@ const COPY = {
     dim_human: "1,8 m persona",
     mesh_note: "La imagen previa muestra el modelo del documental con polvo; el modelo interactivo 3D es una malla limpia para navegador (5,3 MB).",
     tour_label: "Partes clave:",
-    insp_idle: "Pasa el cursor por cualquier pieza (o tócala en móvil) para ver su ficha, o elige una parte clave arriba.",
+    insp_idle: "Pasa el cursor por cualquier pieza o elige una parte clave abajo.",
     insp_clear: "Cerrar ×",
     cls_tour: "Parte clave"
   },
@@ -219,7 +219,7 @@ const COPY = {
     dim_human: "1.8 m 人物比較",
     mesh_note: "プレビュー画像は本編映像用の砂埃付きモデルです。ブラウザ上で回転するのは軽量版3Dモデル（5.3 MB）です。",
     tour_label: "主要部位:",
-    insp_idle: "部品にカーソルを合わせる（モバイルはタップ）か、上の主要部位を選ぶと解説が表示されます。",
+    insp_idle: "部品にカーソルを合わせるか、下の主要部位を選んでください。",
     insp_clear: "閉じる ×",
     cls_tour: "主要部位"
   },
@@ -272,7 +272,7 @@ const COPY = {
     dim_human: "1.8 m 사람 크기",
     mesh_note: "미리보기 이미지는 본편 영상용 먼지·질감이 적용된 모델이며, 브라우저에서는 웹 최적화 3D 모델(5.3 MB)이 회전합니다.",
     tour_label: "주요 부위:",
-    insp_idle: "부품 위에 마우스를 올리거나(모바일은 탭) 위의 주요 부위를 선택하면 설명이 나타납니다.",
+    insp_idle: "부품 위에 마우스를 올리거나 아래 주요 부위를 선택하세요.",
     insp_clear: "닫기 ×",
     cls_tour: "주요 부위"
   },
@@ -325,7 +325,7 @@ const COPY = {
     dim_human: "1,8 м человек",
     mesh_note: "На превью показана модель из фильма с пылью и износом; в браузере крутится облегчённая веб-модель (5,3 МБ).",
     tour_label: "Главные узлы:",
-    insp_idle: "Наведите курсор на любую деталь (или нажмите на телефоне), либо выберите главный узел выше.",
+    insp_idle: "Наведите курсор на деталь или выберите главный узел ниже.",
     insp_clear: "Сбросить ×",
     cls_tour: "Главный узел"
   },
@@ -378,7 +378,7 @@ const COPY = {
     dim_human: "1.8 m 人物比例",
     mesh_note: "预览图为影片中的风化积尘版本；浏览器中可交互旋转的是网页精简版3D模型（5.3 MB）。",
     tour_label: "核心部件：",
-    insp_idle: "将鼠标移到任意部件上（手机端轻触），或点击上方核心部件查看说明与文献出处。",
+    insp_idle: "将鼠标移到任意部件上，或点击下方核心部件查看说明。",
     insp_clear: "清除 ×",
     cls_tour: "核心部件"
   }
@@ -972,43 +972,56 @@ function clearSelection() {
 }
 
 function refreshInspector() {
-  const box = document.getElementById("inspector-box");
-  if (!box) return;
-  const nameEl = document.getElementById("insp-name");
-  const clsEl = document.getElementById("insp-class");
-  const descEl = document.getElementById("insp-desc");
-  const metaEl = document.getElementById("insp-meta");
-  const clearEl = document.getElementById("insp-clear");
+  const targets = [
+    {
+      box: document.getElementById("stage-hud"),
+      nameEl: document.getElementById("hud-name"),
+      clsEl: document.getElementById("hud-class"),
+      descEl: document.getElementById("hud-desc"),
+      metaEl: document.getElementById("hud-meta"),
+      clearEl: document.getElementById("hud-clear"),
+      isHud: true
+    },
+    {
+      box: document.getElementById("inspector-box"),
+      nameEl: document.getElementById("insp-name"),
+      clsEl: document.getElementById("insp-class"),
+      descEl: document.getElementById("insp-desc"),
+      metaEl: document.getElementById("insp-meta"),
+      clearEl: document.getElementById("insp-clear"),
+      isHud: false
+    }
+  ];
 
   const meshToShow = hoveredMesh || selectedMesh;
-  if (meshToShow) {
-    const info = getMeshInfo(meshToShow);
-    nameEl.textContent = info.name;
-    clsEl.textContent = t(`cls_${info.cls}`);
-    clsEl.className = `class-tag class-${info.cls}`;
-    descEl.textContent = info.note || "";
-    const bits = [];
-    if (info.source) bits.push(info.source);
-    bits.push(`id: ${info.key}`);
-    metaEl.textContent = bits.join(" · ");
-    clearEl.classList.toggle("visible", Boolean(selectedMesh && !hoveredMesh));
-    box.classList.add("active");
-    return;
+  for (const ui of targets) {
+    if (!ui.box) continue;
+    if (meshToShow) {
+      const info = getMeshInfo(meshToShow);
+      ui.nameEl.textContent = info.name;
+      ui.clsEl.textContent = t(`cls_${info.cls}`);
+      ui.clsEl.className = `class-tag class-${info.cls}`;
+      ui.descEl.textContent = info.note || "";
+      ui.metaEl.textContent = info.source || "";
+      const pinned = Boolean(selectedMesh && !hoveredMesh);
+      ui.clearEl.classList.toggle("visible", pinned);
+      ui.box.classList.add("active");
+      if (ui.isHud) ui.box.classList.toggle("pinned", pinned);
+    } else if (activeTourStop) {
+      ui.nameEl.textContent = pickLoc(activeTourStop.title);
+      ui.clsEl.textContent = t("cls_tour");
+      ui.clsEl.className = "class-tag class-tour";
+      ui.descEl.textContent = pickLoc(activeTourStop.desc);
+      ui.metaEl.textContent = activeTourStop.source || "";
+      ui.clearEl.classList.add("visible");
+      ui.box.classList.add("active");
+      if (ui.isHud) ui.box.classList.add("pinned");
+    } else {
+      ui.clearEl.classList.remove("visible");
+      ui.box.classList.remove("active");
+      if (ui.isHud) ui.box.classList.remove("pinned");
+    }
   }
-
-  if (activeTourStop) {
-    nameEl.textContent = pickLoc(activeTourStop.title);
-    clsEl.textContent = t("cls_tour");
-    clsEl.className = "class-tag class-tour";
-    descEl.textContent = pickLoc(activeTourStop.desc);
-    metaEl.textContent = activeTourStop.source || "";
-    clearEl.classList.add("visible");
-    box.classList.add("active");
-    return;
-  }
-
-  clearEl.classList.remove("visible");
-  box.classList.remove("active");
 }
 
 function enableControls() {
@@ -1018,6 +1031,8 @@ function enableControls() {
   });
   document.querySelectorAll(".cam-btn, .tour-btn").forEach((b) => { b.disabled = false; });
   document.getElementById("stage-hint").style.display = "block";
+  const hud = document.getElementById("stage-hud");
+  if (hud) hud.style.display = "block";
 }
 
 function loadModel() {
@@ -1325,6 +1340,8 @@ document.getElementById("btn-sizes").addEventListener("click", (e) => {
 });
 
 document.getElementById("insp-clear").addEventListener("click", clearSelection);
+const hudClear = document.getElementById("hud-clear");
+if (hudClear) hudClear.addEventListener("click", clearSelection);
 
 document.querySelectorAll(".cam-btn").forEach((b) => {
   b.addEventListener("click", () => {

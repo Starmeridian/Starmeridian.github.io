@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NASA Mars Ascent Vehicle (2022) — Star Meridian 3D Model</title>
   <meta name="description" content="Interactive 3D model of NASA's 2022 Mars Ascent Vehicle concept, checked against NASA NTRS 20210026439. Inspect every part, sizes, and calculations.">
-  <link rel="stylesheet" href="../assets/style.css?v=9">
+  <link rel="stylesheet" href="../assets/style.css?v=10">
   <script type="importmap">
   {
     "imports": {
@@ -51,6 +51,21 @@
         <div class="size-labels-layer" id="size-labels"></div>
         <div class="stage-watermark">STAR MERIDIAN &middot; CC BY-NC-SA 4.0</div>
         <div class="stage-hint" id="stage-hint" style="display:none;" data-i18n="hint">Drag to rotate · Pinch/scroll to zoom · Tap a part to inspect</div>
+        <div class="stage-hud" id="stage-hud" style="display:none;">
+          <div class="hud-idle">
+            <span class="inspector-idle-dot" aria-hidden="true"></span>
+            <span data-i18n="insp_idle">Hover over any part (or tap on mobile) to inspect it, or pick a key part above.</span>
+          </div>
+          <div class="hud-content">
+            <div class="hud-head">
+              <span class="hud-name" id="hud-name"></span>
+              <span class="class-tag" id="hud-class"></span>
+              <button class="inspector-clear" id="hud-clear" type="button" data-i18n="insp_clear">Clear ×</button>
+            </div>
+            <p class="hud-desc" id="hud-desc"></p>
+            <div class="hud-meta" id="hud-meta"></div>
+          </div>
+        </div>
 
         <div class="poster-layer" id="poster-layer">
           <img class="poster-img" id="poster-img" src="./mav-2022/preview.png" alt="NASA Mars Ascent Vehicle 2022 3D preview">
@@ -186,7 +201,7 @@
     </div>
   </footer>
 
-  <script type="module" src="./viewer.js?v=9"></script>
+  <script type="module" src="./viewer.js?v=10"></script>
   <script data-goatcounter="https://starmeridian.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
