@@ -255,6 +255,55 @@ const COPY = {
     dim_human: "1.8 m 사람 크기",
     mesh_note: "미리보기 이미지는 영화용 먼지·질감이 적용된 모델이며, 브라우저에서는 웹 최적화 3D 모델(5.3 MB)이 회전합니다."
   },
+  ru: {
+    nav_all: "Все модели",
+    eyebrow: "ФИЛЬМ 1 · MAV 2022",
+    title: "Ракета, которая должна поднять двух астронавтов с Марса",
+    subtitle: "NASA, 2022. Проект, никогда не строилась.",
+    load_btn: "Покрутить модель",
+    loading: "Загружаем 3D-модель...",
+    missing_model: "3D-файл ещё выгружается — загляните чуть позже.",
+    hint: "Тяните для вращения · Колёсико/щипок — масштаб · Нажмите на деталь для справки",
+    toggle_added: "Показать, что додумали мы",
+    toggle_cabin: "Открыть кабину",
+    toggle_sizes: "Показать размеры",
+    added_note: "21 детали нет в документах — нам пришлось додумать их самим.",
+    leg_ours: "Додумано нами (21)",
+    leg_named: "Только в тексте (24)",
+    leg_finish: "Отделка и крепежи (42)",
+    leg_doc: "Из документа (101)",
+    cam_label: "Вид:",
+    cam_whole: "Вся ракета",
+    cam_cabin: "Кабина",
+    cam_engines: "Двигатели",
+    cam_top: "Сверху",
+    fnum1: "4,5 м",
+    fnum2: "27,6 %",
+    fnum3: "14,3 т · ~11",
+    fact1: "От среза сопла до стыковочного кольца всего 4,5 метра.",
+    fact2: "Она садится чуть больше чем с четвертью нужного окислителя.",
+    fact3: "Остальные 14,3 тонны робот привезёт примерно за 11 рейсов.",
+    cta_film: "Смотреть в фильме, 11:08",
+    cta_passport: "Размеры, детали и источники",
+    sizes_summary: "Главные размеры: документ NASA и наша 3D-модель (13 проверок)",
+    sizes_footnote: "* измерено по чертежу NASA (остальные четыре размера напечатаны в тексте)",
+    th_size: "Размер",
+    th_nasa: "NASA, м",
+    th_ours: "Наша модель, м",
+    th_diff: "Разница",
+    th_where: "Откуда",
+    footer_left: "© Star Meridian · Собрано в Blender по документам, скрипты написаны с помощью ИИ. Модель: CC BY-NC-SA 4.0 · Таблицы: CC BY 4.0 · Код: MIT. Не связано с NASA.",
+    report_err: "Нашли ошибку? Открыть issue",
+    cls_document: "Из документа",
+    cls_named: "Названо NASA",
+    cls_finish: "Отделка",
+    cls_ours: "Додумано нами",
+    dim_height: "4,5 м от сопла до кольца",
+    dim_width: "7,2 м по кругу баков",
+    dim_cabin: "2,3 м кабина",
+    dim_human: "1,8 м человек",
+    mesh_note: "На превью показана модель из фильма с пылью и износом; в браузере крутится облегчённая веб-модель (5,3 МБ)."
+  },
   zh: {
     nav_all: "全部模型",
     eyebrow: "FILM 1 · MAV 2022",
@@ -318,9 +367,10 @@ function updateLoadBtnLabel() {
   const btn = document.getElementById("load-btn");
   if (!btn || btn.disabled) return;
   if (modelSizeMB !== null) {
-    const comma = currentLang === "de" || currentLang === "es";
+    const comma = currentLang === "de" || currentLang === "es" || currentLang === "ru";
     const num = comma ? modelSizeMB.toFixed(1).replace(".", ",") : modelSizeMB.toFixed(1);
-    btn.textContent = `${t("load_btn")} (${num} MB)`;
+    const unit = currentLang === "ru" ? "МБ" : "MB";
+    btn.textContent = `${t("load_btn")} (${num} ${unit})`;
   } else {
     btn.textContent = t("load_btn");
   }
@@ -334,6 +384,7 @@ function detectLang() {
   if (nav.startsWith("es")) return "es";
   if (nav.startsWith("ja")) return "ja";
   if (nav.startsWith("ko")) return "ko";
+  if (nav.startsWith("ru")) return "ru";
   if (nav.startsWith("zh")) return "zh";
   return "en";
 }
@@ -763,10 +814,12 @@ function loadModel() {
 
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.localClippingEnabled = true;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.02;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   host.innerHTML = "";
   host.appendChild(renderer.domElement);
@@ -774,19 +827,31 @@ function loadModel() {
   scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.52;
 
-  const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.2);
-  keyLight.position.set(12, 16, 10);
+  const keyLight = new THREE.DirectionalLight(0xffebd0, 3.1);
+  keyLight.position.set(13, 18, 11);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 4;
+  keyLight.shadow.camera.far = 48;
+  keyLight.shadow.camera.left = -9;
+  keyLight.shadow.camera.right = 9;
+  keyLight.shadow.camera.top = 9;
+  keyLight.shadow.camera.bottom = -9;
+  keyLight.shadow.bias = -0.0004;
+  keyLight.shadow.normalBias = 0.025;
   scene.add(keyLight);
+  scene.add(keyLight.target);
 
-  const fillLight = new THREE.DirectionalLight(0xa7c4e5, 0.75);
-  fillLight.position.set(-10, 6, -8);
-  scene.add(fillLight);
+  const rimLight = new THREE.DirectionalLight(0x98bce6, 0.95);
+  rimLight.position.set(-12, 9, -11);
+  scene.add(rimLight);
 
-  const hemi = new THREE.HemisphereLight(0xcdd8f0, 0x2a241e, 0.55);
+  const hemi = new THREE.HemisphereLight(0xaec4e3, 0x6b3e26, 0.42);
   scene.add(hemi);
 
-  cabinLight = new THREE.PointLight(0xfff1dc, 0, 4.2, 1.5);
+  cabinLight = new THREE.PointLight(0xffe8c8, 0, 4.2, 1.5);
   cabinLight.position.set(0, 6.68, 0.25);
   scene.add(cabinLight);
 
@@ -818,8 +883,17 @@ function loadModel() {
         if (obj.isMesh) {
           allMeshes.push(obj);
           originalMaterials.set(obj, obj.material);
-          if (isBakedScaleMesh(obj)) bakedScaleMeshes.push(obj);
+          const isScale = isBakedScaleMesh(obj);
+          if (isScale) bakedScaleMeshes.push(obj);
           if (isCabinSectionMesh(obj)) cabinSectionMeshes.push(obj);
+          obj.castShadow = !isScale;
+          obj.receiveShadow = !isScale;
+          if (obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            for (const mat of mats) {
+              if ("envMapIntensity" in mat) mat.envMapIntensity = 0.85;
+            }
+          }
         }
       });
 
@@ -834,6 +908,42 @@ function loadModel() {
       if (modelBox.isEmpty()) modelBox.setFromObject(modelRoot);
       modelBox.getCenter(modelCenter);
       modelBox.getSize(modelSize);
+
+      // Center directional shadow frustum on vehicle
+      keyLight.target.position.copy(modelCenter);
+      keyLight.position.set(modelCenter.x + 12, modelCenter.y + 14, modelCenter.z + 10);
+
+      // Subtle grounded Martian shadow pad (FrontSide only so underside engine view stays unobstructed)
+      const padTexCanvas = document.createElement("canvas");
+      padTexCanvas.width = 256;
+      padTexCanvas.height = 256;
+      const pctx = padTexCanvas.getContext("2d");
+      const grad = pctx.createRadialGradient(128, 128, 12, 128, 128, 126);
+      grad.addColorStop(0, "rgba(116, 74, 48, 0.34)");
+      grad.addColorStop(0.55, "rgba(74, 48, 34, 0.16)");
+      grad.addColorStop(1, "rgba(16, 18, 24, 0.0)");
+      pctx.fillStyle = grad;
+      pctx.fillRect(0, 0, 256, 256);
+      const padTex = new THREE.CanvasTexture(padTexCanvas);
+
+      const padGeo = new THREE.CircleGeometry(7.2, 64);
+      padGeo.rotateX(-Math.PI / 2);
+      const groundTint = new THREE.Mesh(
+        padGeo,
+        new THREE.MeshBasicMaterial({ map: padTex, transparent: true, depthWrite: false, side: THREE.FrontSide })
+      );
+      groundTint.position.set(modelCenter.x, modelBox.min.y - 0.002, modelCenter.z);
+      groundTint.raycast = () => {};
+      scene.add(groundTint);
+
+      const shadowCatcher = new THREE.Mesh(
+        padGeo,
+        new THREE.ShadowMaterial({ opacity: 0.48, side: THREE.FrontSide })
+      );
+      shadowCatcher.position.set(modelCenter.x, modelBox.min.y + 0.001, modelCenter.z);
+      shadowCatcher.receiveShadow = true;
+      shadowCatcher.raycast = () => {};
+      scene.add(shadowCatcher);
 
       buildSizeOverlay();
       setCameraView("whole");
