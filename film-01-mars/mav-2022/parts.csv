@@ -49,13 +49,17 @@ in_yellow_box,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022
 rk_adapter,adapter between rocket and lander,document,"NASA NTRS 20210026439 (2022), fig. 4, 15",struts as in figure 4; figure 15 shows a solid cone
 rk_adapter_fit,joints of the frame and of the adapter,finish,,
 rk_cab_blanket,insulation blankets of the cabin,named,"NASA NTRS 20210026439 (2022), p. 7",blankets are named in the text; the quilting is ours
+rk_cab_blanket_front,"insulation blankets of the cabin, front piece",named,"NASA NTRS 20210026439 (2022), p. 7",cut out by us so that the cabin can be opened; blankets are named in the text; the quilting is ours
 rk_cab_bolts,bolts and blanket fasteners,finish,,
 rk_cab_bottom,"crew cabin, bottom plate",document,"NASA NTRS 20210026439 (2022), fig. 3",
 rk_cab_fasteners,bolts and blanket fasteners,finish,,
+rk_cab_fasteners_front,"bolts and blanket fasteners, front piece",finish,,cut out by us so that the cabin can be opened
 rk_cab_liner,"crew cabin, inner wall",document,"NASA NTRS 20210026439 (2022), fig. 3",
+rk_cab_liner_front,"crew cabin, inner wall, front piece",document,"NASA NTRS 20210026439 (2022), fig. 3",cut out by us so that the cabin can be opened
 rk_cab_liner_bottom,"crew cabin, inner wall",document,"NASA NTRS 20210026439 (2022), fig. 3",
 rk_cab_rings,"crew cabin, edge rings",document,"NASA NTRS 20210026439 (2022), fig. 1",
 rk_cab_shell,"crew cabin, aluminium shell",document,"NASA NTRS 20210026439 (2022), p. 3, 8, table 1","2.3 m across; walls 5 cm with insulation, measured on figure 3"
+rk_cab_shell_front,"crew cabin, aluminium shell, front piece",document,"NASA NTRS 20210026439 (2022), p. 3, 8, table 1","cut out by us so that the cabin can be opened; 2.3 m across; walls 5 cm with insulation, measured on figure 3"
 rk_cone_bottom,"crew cabin, cones",document,"NASA NTRS 20210026439 (2022), table 1, fig. 1, 3",
 rk_cone_top,"crew cabin, cones",document,"NASA NTRS 20210026439 (2022), table 1, fig. 1, 3",
 rk_dock_bolts,bolts and connectors of the docking ring,finish,,
@@ -187,3 +191,4 @@ stg_well,open centre of the stage,document,"NASA NTRS 20190001229 (2019), p. 12,
 stg_x_beams,beams under the deck,ours,,NASA does not show the inside of this stage
 stg_x_locks,locks between rocket and lander,ours,,
 stg_x_tanks,tanks of the landing stage,ours,,NASA does not show the inside of this stage
+rk_cab_section,cut face of the cabin wall,finish,,"a cut for looking inside, not a part of the vehicle; colours are ours"

@@ -25,18 +25,23 @@ const COPY = {
     added_note: "21 parts are not in the documents. We had to invent them.",
     leg_ours: "Added by us (21)",
     leg_named: "Named only (24)",
+    leg_finish: "Finish detail (42)",
     leg_doc: "From document (101)",
     cam_label: "View:",
     cam_whole: "Whole",
     cam_cabin: "Cabin",
     cam_engines: "Engines",
     cam_top: "Top",
+    fnum1: "4.5 m",
+    fnum2: "27.6%",
+    fnum3: "14.3 t · ~11",
     fact1: "It is only 4.5 m tall, from the nozzle to the docking ring.",
     fact2: "It would land with little more than a quarter of its oxidizer.",
     fact3: "A robot would bring the other 14.3 tonnes in about 11 trips.",
     cta_film: "See it in the film, 11:08",
     cta_passport: "Sizes, parts and sources",
     sizes_summary: "Main sizes: NASA document vs our 3D model (13 checks)",
+    sizes_footnote: "* measured on NASA's drawing (the other four are printed in the text)",
     th_size: "Size",
     th_nasa: "NASA, m",
     th_ours: "Our model, m",
@@ -52,7 +57,7 @@ const COPY = {
     dim_width: "7.2 m tank circle",
     dim_cabin: "2.3 m cabin",
     dim_human: "1.8 m person",
-    mesh_note: "Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (5.2 MB)."
+    mesh_note: "Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (5.3 MB)."
   },
   ru: {
     nav_all: "Все модели",
@@ -69,18 +74,23 @@ const COPY = {
     added_note: "21 детали нет в документах. Их пришлось додумать нам.",
     leg_ours: "Додумано нами (21)",
     leg_named: "Упомянуто NASA (24)",
+    leg_finish: "Отделка (42)",
     leg_doc: "По документу (101)",
     cam_label: "Ракурс:",
     cam_whole: "Целиком",
     cam_cabin: "Кабина",
     cam_engines: "Двигатели",
     cam_top: "Сверху",
+    fnum1: "4,5 м",
+    fnum2: "27,6%",
+    fnum3: "14,3 т · ~11",
     fact1: "От сопла до стыковочного кольца всего 4,5 м.",
     fact2: "Садится она, имея чуть больше четверти окислителя.",
     fact3: "Остальные 14,3 т робот привёз бы примерно за 11 рейсов.",
     cta_film: "Смотреть в фильме, 11:08",
     cta_passport: "Размеры, детали и источники",
     sizes_summary: "Главные размеры: документ NASA и наша 3D-модель (13 проверок)",
+    sizes_footnote: "* измерено по чертежу NASA (остальные четыре числа напечатаны в тексте)",
     th_size: "Размер",
     th_nasa: "NASA, м",
     th_ours: "У нас, м",
@@ -96,12 +106,12 @@ const COPY = {
     dim_width: "7,2 м круг вокруг баков",
     dim_cabin: "2,3 м кабина",
     dim_human: "1,8 м человек",
-    mesh_note: "На заставке показана модель из фильма с пылью и износом; в браузере вращается чистая облегчённая 3D-модель (5,2 МБ)."
+    mesh_note: "На заставке показана модель из фильма с пылью и износом; в браузере вращается чистая облегчённая 3D-модель (5,3 МБ)."
   }
 };
 
 let currentLang = "en";
-let modelSizeMB = null;
+let modelSizeMB = 5.3;
 const partsMap = new Map();
 
 function t(key) {
@@ -191,18 +201,6 @@ async function initMetadata() {
     fallback.style.display = "block";
   });
 
-  // Check GLB file size via HEAD
-  try {
-    const head = await fetch(MODEL_URL, { method: "HEAD" });
-    if (head.ok) {
-      const len = Number(head.headers.get("content-length"));
-      if (len > 0) {
-        modelSizeMB = len / (1024 * 1024);
-        updateLoadBtnLabel();
-      }
-    }
-  } catch (_) {}
-
   // Load parts.csv for part inspector and fallback class lookup
   try {
     const resp = await fetch(PARTS_CSV_URL);
@@ -214,7 +212,7 @@ async function initMetadata() {
     }
   } catch (_) {}
 
-  // Populate inline sizes table from sizes.csv
+  // Populate inline sizes table from sizes.csv (mark measured rows with *)
   try {
     const resp = await fetch(SIZES_CSV_URL);
     if (resp.ok) {
@@ -223,7 +221,9 @@ async function initMetadata() {
       tbody.innerHTML = "";
       for (const r of rows) {
         const tr = document.createElement("tr");
-        const cells = [r["size"], r["NASA, m"], r["our model, m"], r["difference, %"] ? `${r["difference, %"]}%` : "", r["where"]];
+        const isMeasured = (r["how we know"] || "").toLowerCase().includes("measured");
+        const nasaVal = r["NASA, m"] ? `${r["NASA, m"]}${isMeasured ? "*" : ""}` : "";
+        const cells = [r["size"], nasaVal, r["our model, m"], r["difference, %"] ? `${r["difference, %"]}%` : "", r["where"]];
         for (const c of cells) {
           const td = document.createElement("td");
           td.textContent = c || "";
@@ -236,11 +236,12 @@ async function initMetadata() {
 }
 
 // Three.js state
-let renderer, scene, camera, controls, modelRoot;
+let renderer, scene, camera, controls, modelRoot, cabinLight;
 let sizeOverlayGroup = null;
 let sizeAnchorPoints = [];
 let allMeshes = [];
 let cabinRemovableMeshes = [];
+let cabinSectionMeshes = [];
 let bakedScaleMeshes = [];
 let originalMaterials = new WeakMap();
 let state = { added: false, cabinOpen: false, showSizes: false };
@@ -291,6 +292,17 @@ function isFallbackCabinShell(mesh) {
   const p = mesh.parent ? cleanNodeName(mesh.parent.name) : "";
   const test = `${n} ${p}`;
   return /(rk_cab_shell|rk_cab_blanket|rk_cab_liner|rk_cab_bolts|rk_cab_fasteners|rk_cab_rings|rk_hatch_|rk_win_)/.test(test);
+}
+
+function isCabinSectionMesh(mesh) {
+  let cur = mesh;
+  while (cur) {
+    const n = cleanNodeName(cur.name);
+    if (cur.userData && cur.userData.role === "section") return true;
+    if (n === "rk_cab_section") return true;
+    cur = cur.parent;
+  }
+  return false;
 }
 
 function isBakedScaleMesh(mesh) {
@@ -456,8 +468,12 @@ function applyVisualStates() {
       m.visible = state.showSizes;
       continue;
     }
-    const isCabinHidden = state.cabinOpen && cabinRemovableMeshes.includes(m);
-    m.visible = !isCabinHidden;
+    if (cabinSectionMeshes.includes(m)) {
+      m.visible = state.cabinOpen;
+    } else {
+      const isHidden = state.cabinOpen && cabinRemovableMeshes.includes(m);
+      m.visible = !isHidden;
+    }
 
     const orig = originalMaterials.get(m);
     if (!state.added) {
@@ -469,6 +485,7 @@ function applyVisualStates() {
       else m.material = matDim;
     }
   }
+  if (cabinLight) cabinLight.intensity = state.cabinOpen ? 1.2 : 0;
   if (sizeOverlayGroup) sizeOverlayGroup.visible = state.showSizes;
   projectSizeLabels();
 }
@@ -482,8 +499,8 @@ function setCameraView(preset) {
     camera.position.set(c.x + dist * 0.72, c.y + dist * 0.25, c.z + dist * 0.78);
     controls.target.copy(c);
   } else if (preset === "cabin") {
-    camera.position.set(0.46, 7.2, 4.38);
-    controls.target.set(0, 6.45, 0);
+    camera.position.set(-0.35, 6.95, 3.60);
+    controls.target.set(0.02, 6.30, 0);
   } else if (preset === "engines") {
     const ey = modelBox.min.y + 1.4;
     camera.position.set(c.x + 4.4, ey - 0.5, c.z + 4.4);
@@ -537,6 +554,7 @@ function loadModel() {
   const h = host.clientHeight || 500;
 
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.localClippingEnabled = true;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(w, h);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -560,6 +578,10 @@ function loadModel() {
   const hemi = new THREE.HemisphereLight(0xcdd8f0, 0x2a241e, 0.55);
   scene.add(hemi);
 
+  cabinLight = new THREE.PointLight(0xfff1dc, 0, 4.2, 1.5);
+  cabinLight.position.set(0, 6.68, 0.25);
+  scene.add(cabinLight);
+
   camera = new THREE.PerspectiveCamera(42, w / h, 0.05, 250);
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -581,6 +603,7 @@ function loadModel() {
 
       allMeshes = [];
       cabinRemovableMeshes = [];
+      cabinSectionMeshes = [];
       bakedScaleMeshes = [];
 
       modelRoot.traverse((obj) => {
@@ -588,6 +611,7 @@ function loadModel() {
           allMeshes.push(obj);
           originalMaterials.set(obj, obj.material);
           if (isBakedScaleMesh(obj)) bakedScaleMeshes.push(obj);
+          if (isCabinSectionMesh(obj)) cabinSectionMeshes.push(obj);
         }
       });
 
@@ -617,6 +641,8 @@ function loadModel() {
       renderer.domElement.addEventListener("pointerdown", (e) => {
         downX = e.clientX;
         downY = e.clientY;
+        const hint = document.getElementById("stage-hint");
+        if (hint) hint.classList.add("hidden");
       });
       renderer.domElement.addEventListener("pointerup", (e) => {
         if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;

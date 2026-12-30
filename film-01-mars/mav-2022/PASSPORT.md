@@ -40,7 +40,7 @@ Full list: `sizes.csv`.
 
 **The tank colours are not real.** Copper and grey only tell the two stages apart, as in NASA's figure 1.
 
-Every part with its source: `parts.csv`.
+Every part with its source: `parts.csv`. Five of its 193 rows are not extra parts: four, with names ending in `_front`, are pieces of the cabin wall that we cut out so that the cabin can be opened, and `rk_cab_section` is the cut face.
 
 ## 3. Mass and fuel
 
