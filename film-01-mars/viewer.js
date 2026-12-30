@@ -85,7 +85,7 @@ const COPY = {
     fnum2: "27,6 %",
     fnum3: "14,3 t · ~11",
     fact1: "Von der Düse bis zum Kopplungsring ist sie nur 4,5 m hoch.",
-    fact2: "Sie landet mit kaum mehr als einem Viertel ihres Oxidators.",
+    fact2: "Sie würde mit kaum mehr als einem Viertel ihres Oxidators landen.",
     fact3: "Ein Roboter müsste die übrigen 14,3 Tonnen in etwa 11 Fahrten bringen.",
     cta_film: "Im Film ansehen, 11:08",
     cta_passport: "Maße, Teile und Quellen",
@@ -111,7 +111,7 @@ const COPY = {
   es: {
     nav_all: "Todos los modelos",
     eyebrow: "FILM 1 · MAV 2022",
-    title: "El cohete que despegaría a dos astronautas desde Marte",
+    title: "El cohete con el que dos astronautas despegarían de Marte",
     subtitle: "NASA, 2022. Un concepto, nunca construido.",
     load_btn: "Girar el modelo",
     loading: "Cargando modelo 3D...",
@@ -170,7 +170,7 @@ const COPY = {
     toggle_cabin: "船室を開く",
     toggle_sizes: "寸法を表示",
     added_note: "21個の部品は資料に記載がないため、私たちが補完しました。",
-    leg_ours: "当社で補完 (21)",
+    leg_ours: "独自補完 (21)",
     leg_named: "名称のみ記載 (24)",
     leg_finish: "仕上げ詳細 (42)",
     leg_doc: "資料に記載 (101)",
@@ -187,11 +187,11 @@ const COPY = {
     fact3: "残りの14.3トンはロボットが約11往復して運びます。",
     cta_film: "本編で見る（11:08）",
     cta_passport: "寸法・部品・出典",
-    sizes_summary: "主要寸法：NASA論文と当社3Dモデルの照合（13項目）",
+    sizes_summary: "主要寸法：NASA論文と3Dモデルの照合（13項目）",
     sizes_footnote: "* NASA図面から計測（残り4項目は本文に明記）",
     th_size: "項目",
     th_nasa: "NASA (m)",
-    th_ours: "当社モデル (m)",
+    th_ours: "制作モデル (m)",
     th_diff: "差",
     th_where: "出典箇所",
     footer_left: "© Star Meridian · 公表資料をもとにBlenderで制作（スクリプト作成にAIを使用）。モデル：CC BY-NC-SA 4.0 · 表：CC BY 4.0 · コード：MIT。NASAとは無関係です。",
@@ -199,12 +199,12 @@ const COPY = {
     cls_document: "資料に記載",
     cls_named: "NASA本文に記載",
     cls_finish: "仕上げ詳細",
-    cls_ours: "当社で補完",
+    cls_ours: "独自補完",
     dim_height: "4.5 m ノズル〜ドッキングリング",
     dim_width: "7.2 m タンク外径",
     dim_cabin: "2.3 m 船室",
     dim_human: "1.8 m 人物比較",
-    mesh_note: "プレビュー画像は映画用の砂埃付きモデルです。ブラウザ上で回転するのは軽量版3Dモデル（5.3 MB）です。"
+    mesh_note: "プレビュー画像は本編映像用の砂埃付きモデルです。ブラウザ上で回転するのは軽量版3Dモデル（5.3 MB）です。"
   },
   ko: {
     nav_all: "모든 모델",
@@ -253,7 +253,7 @@ const COPY = {
     dim_width: "7.2 m 탱크 외경",
     dim_cabin: "2.3 m 선실",
     dim_human: "1.8 m 사람 크기",
-    mesh_note: "미리보기 이미지는 영화용 먼지·질감이 적용된 모델이며, 브라우저에서는 웹 최적화 3D 모델(5.3 MB)이 회전합니다."
+    mesh_note: "미리보기 이미지는 본편 영상용 먼지·질감이 적용된 모델이며, 브라우저에서는 웹 최적화 3D 모델(5.3 MB)이 회전합니다."
   },
   ru: {
     nav_all: "Все модели",
