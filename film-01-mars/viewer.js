@@ -59,54 +59,250 @@ const COPY = {
     dim_human: "1.8 m person",
     mesh_note: "Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (5.3 MB)."
   },
-  ru: {
-    nav_all: "Все модели",
-    eyebrow: "ФИЛЬМ 1 · MAV 2022",
-    title: "Ракета, которая подняла бы с Марса двух астронавтов",
-    subtitle: "Концепция NASA, 2022. Не построена.",
-    load_btn: "Покрутить модель",
-    loading: "Загрузка 3D-модели...",
-    missing_model: "3D-файл сейчас выгружается — скоро появится.",
-    hint: "Тяните для вращения · Колёсико/щипок для зума · Клик по детали для справки",
-    toggle_added: "Показать, что додумали мы",
-    toggle_cabin: "Открыть кабину",
-    toggle_sizes: "Показать размеры",
-    added_note: "21 детали нет в документах. Их пришлось додумать нам.",
-    leg_ours: "Додумано нами (21)",
-    leg_named: "Упомянуто NASA (24)",
-    leg_finish: "Отделка (42)",
-    leg_doc: "По документу (101)",
-    cam_label: "Ракурс:",
-    cam_whole: "Целиком",
-    cam_cabin: "Кабина",
-    cam_engines: "Двигатели",
-    cam_top: "Сверху",
-    fnum1: "4,5 м",
-    fnum2: "27,6%",
-    fnum3: "14,3 т · ~11",
-    fact1: "От сопла до стыковочного кольца всего 4,5 м.",
-    fact2: "Садится она, имея чуть больше четверти окислителя.",
-    fact3: "Остальные 14,3 т робот привёз бы примерно за 11 рейсов.",
-    cta_film: "Смотреть в фильме, 11:08",
-    cta_passport: "Размеры, детали и источники",
-    sizes_summary: "Главные размеры: документ NASA и наша 3D-модель (13 проверок)",
-    sizes_footnote: "* измерено по чертежу NASA (остальные четыре числа напечатаны в тексте)",
-    th_size: "Размер",
-    th_nasa: "NASA, м",
-    th_ours: "У нас, м",
-    th_diff: "Разница",
-    th_where: "Где в статье",
-    footer_left: "© Star Meridian · Модели построены по документам в Blender, скрипты написаны с помощью ИИ. Модель: CC BY-NC-SA 4.0 · Таблицы: CC BY 4.0 · Код: MIT. Не связано с NASA.",
-    report_err: "Нашли ошибку? Открыть issue",
-    cls_document: "По документу",
-    cls_named: "Упомянуто NASA",
-    cls_finish: "Отделка",
-    cls_ours: "Додумано нами",
-    dim_height: "4,5 м от сопла до стыковочного кольца",
-    dim_width: "7,2 м круг вокруг баков",
-    dim_cabin: "2,3 м кабина",
-    dim_human: "1,8 м человек",
-    mesh_note: "На заставке показана модель из фильма с пылью и износом; в браузере вращается чистая облегчённая 3D-модель (5,3 МБ)."
+  de: {
+    nav_all: "Alle Modelle",
+    eyebrow: "FILM 1 · MAV 2022",
+    title: "Die Rakete, mit der zwei Astronauten vom Mars abheben würden",
+    subtitle: "NASA, 2022. Ein Konzept, nie gebaut.",
+    load_btn: "Modell drehen",
+    loading: "3D-Modell wird geladen...",
+    missing_model: "3D-Datei wird gerade exportiert — bitte später erneut versuchen.",
+    hint: "Ziehen zum Drehen · Scrollen/Zoomen · Teil antippen für Details",
+    toggle_added: "Zeigen, was wir ergänzt haben",
+    toggle_cabin: "Kabine öffnen",
+    toggle_sizes: "Maße zeigen",
+    added_note: "21 Teile stehen nicht in den Dokumenten. Wir mussten sie selbst ergänzen.",
+    leg_ours: "Von uns ergänzt (21)",
+    leg_named: "Nur genannt (24)",
+    leg_finish: "Detailausführung (42)",
+    leg_doc: "Aus Dokument (101)",
+    cam_label: "Ansicht:",
+    cam_whole: "Ganz",
+    cam_cabin: "Kabine",
+    cam_engines: "Triebwerke",
+    cam_top: "Oben",
+    fnum1: "4,5 m",
+    fnum2: "27,6 %",
+    fnum3: "14,3 t · ~11",
+    fact1: "Von der Düse bis zum Kopplungsring ist sie nur 4,5 m hoch.",
+    fact2: "Sie landet mit kaum mehr als einem Viertel ihres Oxidators.",
+    fact3: "Ein Roboter müsste die übrigen 14,3 Tonnen in etwa 11 Fahrten bringen.",
+    cta_film: "Im Film ansehen, 11:08",
+    cta_passport: "Maße, Teile und Quellen",
+    sizes_summary: "Hauptmaße: NASA-Dokument vs. unser 3D-Modell (13 Prüfungen)",
+    sizes_footnote: "* am NASA-Entwurf gemessen (die anderen vier Zahlen stehen im Text)",
+    th_size: "Maß",
+    th_nasa: "NASA, m",
+    th_ours: "Unser Modell, m",
+    th_diff: "Diff.",
+    th_where: "Fundstelle",
+    footer_left: "© Star Meridian · In Blender nach den Dokumenten gebaut, mit KI-gestützten Skripten. Modell: CC BY-NC-SA 4.0 · Tabellen: CC BY 4.0 · Skripte: MIT. Nicht verbunden mit der NASA.",
+    report_err: "Fehler gefunden? Issue öffnen",
+    cls_document: "Aus Dokument",
+    cls_named: "Von NASA genannt",
+    cls_finish: "Detailausführung",
+    cls_ours: "Von uns ergänzt",
+    dim_height: "4,5 m Düse bis Kopplungsring",
+    dim_width: "7,2 m Tankkreis",
+    dim_cabin: "2,3 m Kabine",
+    dim_human: "1,8 m Mensch",
+    mesh_note: "Das Vorschaubild zeigt das Filmmodell mit Staub und Abnutzung; das interaktive 3D-Modell ist eine saubere Browser-Version (5,3 MB)."
+  },
+  es: {
+    nav_all: "Todos los modelos",
+    eyebrow: "FILM 1 · MAV 2022",
+    title: "El cohete que despegaría a dos astronautas desde Marte",
+    subtitle: "NASA, 2022. Un concepto, nunca construido.",
+    load_btn: "Girar el modelo",
+    loading: "Cargando modelo 3D...",
+    missing_model: "El archivo 3D se está exportando — vuelve pronto.",
+    hint: "Arrastra para girar · Pellizca/desplaza para zoom · Toca una pieza",
+    toggle_added: "Mostrar lo que añadimos",
+    toggle_cabin: "Abrir la cabina",
+    toggle_sizes: "Mostrar medidas",
+    added_note: "21 piezas no aparecen en los documentos. Tuvimos que diseñarlas nosotros.",
+    leg_ours: "Añadido por nosotros (21)",
+    leg_named: "Solo citado (24)",
+    leg_finish: "Detalle de acabado (42)",
+    leg_doc: "Del documento (101)",
+    cam_label: "Vista:",
+    cam_whole: "Completo",
+    cam_cabin: "Cabina",
+    cam_engines: "Motores",
+    cam_top: "Arriba",
+    fnum1: "4,5 m",
+    fnum2: "27,6 %",
+    fnum3: "14,3 t · ~11",
+    fact1: "Mide solo 4,5 m de alto, desde la tobera hasta el anillo de acoplamiento.",
+    fact2: "Aterrizaría con poco más de una cuarta parte de su oxidante.",
+    fact3: "Un robot traería las otras 14,3 toneladas en unos 11 viajes.",
+    cta_film: "Ver en el documental, 11:08",
+    cta_passport: "Medidas, piezas y fuentes",
+    sizes_summary: "Medidas principales: documento de la NASA vs. nuestro modelo 3D (13 pruebas)",
+    sizes_footnote: "* medido sobre el plano de la NASA (las otras cuatro cifras figuran en el texto)",
+    th_size: "Medida",
+    th_nasa: "NASA, m",
+    th_ours: "Nuestro modelo, m",
+    th_diff: "Dif.",
+    th_where: "Dónde",
+    footer_left: "© Star Meridian · Hecho en Blender a partir de los documentos, con scripts escritos con ayuda de IA. Modelo: CC BY-NC-SA 4.0 · Tablas: CC BY 4.0 · Código: MIT. Sin afiliación con la NASA.",
+    report_err: "¿Encontraste un error? Abre un issue",
+    cls_document: "Del documento",
+    cls_named: "Citado por la NASA",
+    cls_finish: "Detalle de acabado",
+    cls_ours: "Añadido por nosotros",
+    dim_height: "4,5 m tobera a anillo",
+    dim_width: "7,2 m círculo de tanques",
+    dim_cabin: "2,3 m cabina",
+    dim_human: "1,8 m persona",
+    mesh_note: "La imagen previa muestra el modelo del documental con polvo; el modelo interactivo 3D es una malla limpia para navegador (5,3 MB)."
+  },
+  ja: {
+    nav_all: "全モデル",
+    eyebrow: "FILM 1 · MAV 2022",
+    title: "火星から2人の宇宙飛行士を打ち上げるロケット",
+    subtitle: "NASA、2022年。構想案（未製造）。",
+    load_btn: "モデルを回す",
+    loading: "3Dモデルを読み込み中...",
+    missing_model: "3Dファイルは現在書き出し中です。",
+    hint: "ドラッグで回転 · スクロール/ピンチで拡大 · 部品タップで詳細",
+    toggle_added: "私たちが補った部分を表示",
+    toggle_cabin: "船室を開く",
+    toggle_sizes: "寸法を表示",
+    added_note: "21個の部品は資料に記載がないため、私たちが補完しました。",
+    leg_ours: "当社で補完 (21)",
+    leg_named: "名称のみ記載 (24)",
+    leg_finish: "仕上げ詳細 (42)",
+    leg_doc: "資料に記載 (101)",
+    cam_label: "視点:",
+    cam_whole: "全体",
+    cam_cabin: "船室",
+    cam_engines: "エンジン",
+    cam_top: "上面",
+    fnum1: "4.5 m",
+    fnum2: "27.6%",
+    fnum3: "14.3 t · 約11回",
+    fact1: "ノズル先端からドッキングリングまでの高さはわずか4.5 mです。",
+    fact2: "着陸時の酸化剤は必要な量の4分の1強しか積んでいません。",
+    fact3: "残りの14.3トンはロボットが約11往復して運びます。",
+    cta_film: "本編で見る（11:08）",
+    cta_passport: "寸法・部品・出典",
+    sizes_summary: "主要寸法：NASA論文と当社3Dモデルの照合（13項目）",
+    sizes_footnote: "* NASA図面から計測（残り4項目は本文に明記）",
+    th_size: "項目",
+    th_nasa: "NASA (m)",
+    th_ours: "当社モデル (m)",
+    th_diff: "差",
+    th_where: "出典箇所",
+    footer_left: "© Star Meridian · 公表資料をもとにBlenderで制作（スクリプト作成にAIを使用）。モデル：CC BY-NC-SA 4.0 · 表：CC BY 4.0 · コード：MIT。NASAとは無関係です。",
+    report_err: "誤りを発見したら Issue へ",
+    cls_document: "資料に記載",
+    cls_named: "NASA本文に記載",
+    cls_finish: "仕上げ詳細",
+    cls_ours: "当社で補完",
+    dim_height: "4.5 m ノズル〜ドッキングリング",
+    dim_width: "7.2 m タンク外径",
+    dim_cabin: "2.3 m 船室",
+    dim_human: "1.8 m 人物比較",
+    mesh_note: "プレビュー画像は映画用の砂埃付きモデルです。ブラウザ上で回転するのは軽量版3Dモデル（5.3 MB）です。"
+  },
+  ko: {
+    nav_all: "모든 모델",
+    eyebrow: "FILM 1 · MAV 2022",
+    title: "화성에서 우주인 두 명을 쏘아 올릴 로켓",
+    subtitle: "NASA, 2022년. 콘셉트(미제작).",
+    load_btn: "모델 돌려 보기",
+    loading: "3D 모델 불러오는 중...",
+    missing_model: "3D 파일을 준비 중입니다.",
+    hint: "드래그하여 회전 · 스크롤/핀치로 확대 · 부품을 탭해 출처 확인",
+    toggle_added: "우리가 보완한 부분 보기",
+    toggle_cabin: "선실 열기",
+    toggle_sizes: "치수 보기",
+    added_note: "21개 부품은 문서에 나오지 않아 우리가 직접 설계해 채웠습니다.",
+    leg_ours: "자체 보완 (21)",
+    leg_named: "이름만 언급 (24)",
+    leg_finish: "마감 디테일 (42)",
+    leg_doc: "문서 수록 (101)",
+    cam_label: "시점:",
+    cam_whole: "전체",
+    cam_cabin: "선실",
+    cam_engines: "엔진",
+    cam_top: "상단",
+    fnum1: "4.5 m",
+    fnum2: "27.6%",
+    fnum3: "14.3 t · ~11회",
+    fact1: "노즐 끝에서 도킹 링까지 높이가 4.5 m에 불과합니다.",
+    fact2: "착륙 시 필요한 산화제의 4분의 1 조금 넘게만 싣고 내립니다.",
+    fact3: "나머지 14.3톤은 로봇이 약 11번 오가며 채워 넣습니다.",
+    cta_film: "본편에서 보기 (11:08)",
+    cta_passport: "치수, 부품 및 출처",
+    sizes_summary: "주요 치수: NASA 문서와 우리 3D 모델 대조 (13항목)",
+    sizes_footnote: "* NASA 도면에서 측정 (나머지 4개는 본문에 명시)",
+    th_size: "항목",
+    th_nasa: "NASA, m",
+    th_ours: "모델, m",
+    th_diff: "차이",
+    th_where: "출처 위치",
+    footer_left: "© Star Meridian · 공개 문서를 바탕으로 Blender로 제작 (스크립트 작성에 AI 활용). 모델: CC BY-NC-SA 4.0 · 표: CC BY 4.0 · 코드: MIT. NASA와 무관합니다.",
+    report_err: "오류를 찾으셨나요? Issue 열기",
+    cls_document: "문서 수록",
+    cls_named: "NASA 본문 언급",
+    cls_finish: "마감 디테일",
+    cls_ours: "자체 보완",
+    dim_height: "4.5 m 노즐~도킹 링",
+    dim_width: "7.2 m 탱크 외경",
+    dim_cabin: "2.3 m 선실",
+    dim_human: "1.8 m 사람 크기",
+    mesh_note: "미리보기 이미지는 영화용 먼지·질감이 적용된 모델이며, 브라우저에서는 웹 최적화 3D 모델(5.3 MB)이 회전합니다."
+  },
+  zh: {
+    nav_all: "全部模型",
+    eyebrow: "FILM 1 · MAV 2022",
+    title: "将两名宇航员送离火星的火箭",
+    subtitle: "NASA，2022年概念方案，从未建造。",
+    load_btn: "旋转查看模型",
+    loading: "正在加载3D模型...",
+    missing_model: "3D文件正在导出，请稍后查看。",
+    hint: "拖动旋转 · 滚轮/双指缩放 · 点击部件查看来源",
+    toggle_added: "显示我们补充的部分",
+    toggle_cabin: "打开座舱",
+    toggle_sizes: "显示尺寸",
+    added_note: "有21个部件未在文件中给出，由我们自行补全。",
+    leg_ours: "我们补充 (21)",
+    leg_named: "仅文字提及 (24)",
+    leg_finish: "表面细节 (42)",
+    leg_doc: "来自文件 (101)",
+    cam_label: "视角：",
+    cam_whole: "整体",
+    cam_cabin: "座舱",
+    cam_engines: "发动机",
+    cam_top: "顶部",
+    fnum1: "4.5 m",
+    fnum2: "27.6%",
+    fnum3: "14.3 t · 约11次",
+    fact1: "从喷口到对接环总高仅有4.5米。",
+    fact2: "着陆时只携带了略多于四分之一的氧化剂。",
+    fact3: "其余14.3吨需由机器人往返约11次运送加注。",
+    cta_film: "在影片中观看（11:08）",
+    cta_passport: "尺寸、部件与资料来源",
+    sizes_summary: "主要尺寸：NASA文件与我们的3D模型对照（13项核验）",
+    sizes_footnote: "* 依据NASA图纸量取（其余4项在正文中直接给出）",
+    th_size: "项目",
+    th_nasa: "NASA (m)",
+    th_ours: "模型 (m)",
+    th_diff: "差值",
+    th_where: "出处",
+    footer_left: "© Star Meridian · 依据公开文件在Blender中制作，脚本借助AI编写。模型：CC BY-NC-SA 4.0 · 表格：CC BY 4.0 · 代码：MIT。与NASA无关。",
+    report_err: "发现错误？提交 Issue",
+    cls_document: "来自文件",
+    cls_named: "NASA正文提及",
+    cls_finish: "表面细节",
+    cls_ours: "我们补充",
+    dim_height: "4.5 m 喷口至对接环",
+    dim_width: "7.2 m 储箱包络直径",
+    dim_cabin: "2.3 m 座舱",
+    dim_human: "1.8 m 人物比例",
+    mesh_note: "预览图为影片中的风化积尘版本；浏览器中可交互旋转的是网页精简版3D模型（5.3 MB）。"
   }
 };
 
@@ -122,12 +318,24 @@ function updateLoadBtnLabel() {
   const btn = document.getElementById("load-btn");
   if (!btn || btn.disabled) return;
   if (modelSizeMB !== null) {
-    const unit = currentLang === "ru" ? "МБ" : "MB";
-    const num = currentLang === "ru" ? modelSizeMB.toFixed(1).replace(".", ",") : modelSizeMB.toFixed(1);
-    btn.textContent = `${t("load_btn")} (${num} ${unit})`;
+    const comma = currentLang === "de" || currentLang === "es";
+    const num = comma ? modelSizeMB.toFixed(1).replace(".", ",") : modelSizeMB.toFixed(1);
+    btn.textContent = `${t("load_btn")} (${num} MB)`;
   } else {
     btn.textContent = t("load_btn");
   }
+}
+
+function detectLang() {
+  const saved = (() => { try { return localStorage.getItem("sm_lang"); } catch (_) { return null; } })();
+  if (saved && COPY[saved]) return saved;
+  const nav = (navigator.language || "en").toLowerCase();
+  if (nav.startsWith("de")) return "de";
+  if (nav.startsWith("es")) return "es";
+  if (nav.startsWith("ja")) return "ja";
+  if (nav.startsWith("ko")) return "ko";
+  if (nav.startsWith("zh")) return "zh";
+  return "en";
 }
 
 function setLang(lang) {
@@ -139,9 +347,8 @@ function setLang(lang) {
     const val = t(key);
     if (val) el.textContent = val;
   });
-  document.querySelectorAll(".lang-btn").forEach((b) => {
-    b.classList.toggle("active", b.getAttribute("data-lang") === currentLang);
-  });
+  const sel = document.getElementById("lang-select");
+  if (sel) sel.value = currentLang;
   updateLoadBtnLabel();
   updateSizeLabelTexts();
   try { localStorage.setItem("sm_lang", currentLang); } catch (_) {}
@@ -716,11 +923,6 @@ document.querySelectorAll(".cam-btn").forEach((b) => {
   b.addEventListener("click", () => setCameraView(b.getAttribute("data-view")));
 });
 
-document.querySelectorAll(".lang-btn").forEach((b) => {
-  b.addEventListener("click", () => setLang(b.getAttribute("data-lang")));
-});
-
-const saved = (() => { try { return localStorage.getItem("sm_lang"); } catch (_) { return null; } })();
-const initial = saved || (navigator.language && navigator.language.toLowerCase().startsWith("ru") ? "ru" : "en");
-setLang(initial);
+document.getElementById("lang-select").addEventListener("change", (e) => setLang(e.target.value));
+setLang(detectLang());
 initMetadata();
