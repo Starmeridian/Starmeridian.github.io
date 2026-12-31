@@ -1511,6 +1511,19 @@ document.getElementById("btn-sizes").addEventListener("click", (e) => {
   applyVisualStates();
 });
 
+const watchBarBtn = document.getElementById("btn-watch-film");
+if (watchBarBtn) {
+  watchBarBtn.addEventListener("click", () => {
+    trackEvent("ev-watch-film-bar-mav-2022", "MAV 2022: See it in the film (top bar)");
+  });
+}
+const watchBottomBtn = document.getElementById("btn-watch-film-bottom");
+if (watchBottomBtn) {
+  watchBottomBtn.addEventListener("click", () => {
+    trackEvent("ev-watch-film-bottom-mav-2022", "MAV 2022: See it in the film (bottom)");
+  });
+}
+
 document.getElementById("insp-clear").addEventListener("click", clearSelection);
 const hudClear = document.getElementById("hud-clear");
 if (hudClear) hudClear.addEventListener("click", clearSelection);

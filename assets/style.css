@@ -644,11 +644,17 @@ h1 {
 
 .toggle-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 900px) {
+  .toggle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
   .toggle-grid {
     grid-template-columns: 1fr;
   }
@@ -658,15 +664,17 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 48px;
-  padding: 10px 14px;
+  padding: 10px 10px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
-  font-size: 14px;
+  font-size: 13.5px;
+  line-height: 1.25;
   font-weight: 600;
+  text-align: center;
   cursor: pointer;
   transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
@@ -706,6 +714,61 @@ h1 {
 
 .toggle-btn.added[aria-pressed="true"] .dot {
   background: var(--amber);
+}
+
+/* Restrained YouTube CTA in the main 3D control row */
+.watch-bar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(224, 79, 72, 0.36);
+  background: linear-gradient(135deg, rgba(214, 58, 52, 0.14), rgba(23, 30, 44, 0.96) 62%);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13.5px;
+  line-height: 1.25;
+  font-weight: 600;
+  text-align: center;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.watch-bar-btn:hover {
+  border-color: rgba(239, 98, 92, 0.68);
+  background: linear-gradient(135deg, rgba(214, 58, 52, 0.24), rgba(29, 37, 54, 0.98) 65%);
+  color: #ffffff;
+}
+
+.yt-play-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 14px;
+  border-radius: 3.5px;
+  background: #d93831;
+  color: #ffffff;
+  flex: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.yt-play-badge svg {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.watch-bar-ext {
+  font-size: 11.5px;
+  opacity: 0.68;
+  flex: none;
+}
+
+.watch-bar-btn:hover .watch-bar-ext {
+  opacity: 1;
 }
 
 .added-caption {
