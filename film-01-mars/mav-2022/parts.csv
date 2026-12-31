@@ -1,51 +1,126 @@
 object,part,class,source,note
 gh_rcs_tank_mounts,supports of the small tanks,ours,,
-in_air_pipe,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_box_posts,"supports of lockers, shelf and boxes",ours,,not visible in figure 3
-in_duct,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_duct_core,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_duct_core_n,"cabin interior, left half",ours,,NASA's figure 3 cuts this half away; mirrored by us
-in_duct_n,"cabin interior, left half",ours,,NASA's figure 3 cuts this half away; mirrored by us
-in_floor_brackets,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_floor_n,"cabin interior, left half",ours,,NASA's figure 3 cuts this half away; mirrored by us
-in_floor_p,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_floor_well,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_light_boxes,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_locker_handles,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_locker_plinth,"supports of lockers, shelf and boxes",ours,,not visible in figure 3
-in_lockers,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_ochre_boxes,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_ochre_straps,straps of the soft bags,finish,,
-in_seat_base_n,"left seat, frame",named,"NASA NTRS 20210026439 (2022), p. 6",two seats in the text. NASA's figure 3 cuts this half away; mirrored by us
-in_seat_base_p,"right seat, frame",document,"NASA NTRS 20210026439 (2022), p. 4, fig. 3",reclined 45 degrees as in the text; about 39 in the figure
-in_seat_buckles_n,seat edging and buckles,finish,,
-in_seat_buckles_p,seat edging and buckles,finish,,
-in_seat_foot_n,"left seat, frame",named,"NASA NTRS 20210026439 (2022), p. 6",two seats in the text. NASA's figure 3 cuts this half away; mirrored by us
-in_seat_foot_p,"right seat, frame",document,"NASA NTRS 20210026439 (2022), p. 4, fig. 3",reclined 45 degrees as in the text; about 39 in the figure
-in_seat_frame_n,"left seat, frame",named,"NASA NTRS 20210026439 (2022), p. 6",two seats in the text. NASA's figure 3 cuts this half away; mirrored by us
-in_seat_frame_p,"right seat, frame",document,"NASA NTRS 20210026439 (2022), p. 4, fig. 3",reclined 45 degrees as in the text; about 39 in the figure
-in_seat_hinge_n,"left seat, frame",named,"NASA NTRS 20210026439 (2022), p. 6",two seats in the text. NASA's figure 3 cuts this half away; mirrored by us
-in_seat_hinge_p,"right seat, frame",document,"NASA NTRS 20210026439 (2022), p. 4, fig. 3",reclined 45 degrees as in the text; about 39 in the figure
-in_seat_pads_n,seat pads and restraints,named,"NASA NTRS 20210026439 (2022), p. 6",seats and restraints are named; the look is ours
-in_seat_pads_p,seat pads and restraints,named,"NASA NTRS 20210026439 (2022), p. 6",seats and restraints are named; the look is ours
-in_seat_piping_n,seat edging and buckles,finish,,
-in_seat_piping_p,seat edging and buckles,finish,,
-in_seat_straps_n,seat pads and restraints,named,"NASA NTRS 20210026439 (2022), p. 6",seats and restraints are named; the look is ours
-in_seat_straps_p,seat pads and restraints,named,"NASA NTRS 20210026439 (2022), p. 6",seats and restraints are named; the look is ours
-in_seat_struts_n,seat back struts,ours,,figure 3 shows none; without them the seat would hold only by its hinge
-in_seat_struts_p,seat back struts,ours,,figure 3 shows none; without them the seat would hold only by its hinge
-in_shelf_brackets_n,"supports of lockers, shelf and boxes",ours,,not visible in figure 3
-in_shelf_brackets_p,"supports of lockers, shelf and boxes",ours,,not visible in figure 3
-in_shelf_n,"cabin interior, left half",ours,,NASA's figure 3 cuts this half away; mirrored by us
-in_shelf_p,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_underfloor_boxes,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_underfloor_cyl,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_underfloor_rims,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_wall_panel_frames,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_wall_panels,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_wall_rail_knobs,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_wall_rails,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
-in_yellow_box,"cabin interior, right half",document,"NASA NTRS 20210026439 (2022), fig. 3",
+in_air_pipe,air pipe,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_air_pipe_bands,clamps of the air pipe,finish,,
+in_air_pipe_feet,feet of the air pipe on the wall,ours,,
+in_bag_rail_n,rail and hooks for the bags,ours,,
+in_bag_rail_p,rail and hooks for the bags,ours,,
+in_belt_lugs_n,lugs of the lap belts,ours,,
+in_belt_lugs_p,lugs of the lap belts,ours,,
+in_box_posts,supports of the light boxes,ours,,
+in_ceiling,"ceiling: panels, ribs, inner side of the docking hatch",ours,,
+in_ceiling_strips,strips on the ceiling,finish,,
+in_console_n,display and keys,ours,,
+in_display_cable,cable of the wall display with plug and clamp,ours,,
+in_dock_seal,rubber seal and edge of the docking hatch cover,ours,,
+in_duct,air duct,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_duct_core,"air duct, inner tube",document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_duct_core_n,"air duct, left half",ours,,
+in_duct_fittings_n,bands and nozzles of the air duct,ours,,
+in_duct_fittings_p,bands and nozzles of the air duct,ours,,
+in_duct_n,"air duct, left half",ours,,
+in_floor_brackets,floor brackets,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_floor_fittings_n,screws and tie-down rings of the floor,finish,,
+in_floor_fittings_p,screws and tie-down rings of the floor,finish,,
+in_floor_n,floor,ours,,
+in_floor_p,floor,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_floor_well,round well in the floor,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_foot_loops_n,foot loops with buckles,ours,,
+in_foot_loops_p,foot loops with buckles,ours,,
+in_handrails_n,handrails,ours,,
+in_handrails_n_front,"handrails, front piece",ours,,leaves with the front of the cabin
+in_handrails_p,handrails,ours,,
+in_hatch_arms,side hatch: two arms that carry the cover aside,ours,,leaves with the front of the cabin
+in_hatch_coaming,side hatch: deep frame through the wall,ours,,leaves with the front of the cabin
+in_hatch_frame,side hatch: frame with double seal and eight keepers,ours,,leaves with the front of the cabin
+in_hatch_labels,side hatch: lettering,ours,,leaves with the front of the cabin
+in_hatch_lock,"side hatch, inner side: lock with eight rods and bolts",ours,,leaves with the front of the cabin
+in_hatch_panel,"side hatch, inner side: cover, window, handle, pressure gauge, equalisation valve",ours,,size and place of the hatch from NASA; this side is our design; leaves with the front of the cabin
+in_hatch_rails,side hatch: two rails along the wall and their carriage,ours,,leaves with the front of the cabin
+in_labels_p,lettering,ours,,
+in_labels_p_front,"lettering, front piece",ours,,leaves with the front of the cabin
+in_lamps_n,lamps,ours,,
+in_lamps_n_front,"lamps, front piece",ours,,leaves with the front of the cabin
+in_lamps_p,lamps,ours,,
+in_lamps_p_front,"lamps, front piece",ours,,leaves with the front of the cabin
+in_light_boxes,light boxes,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_light_boxes_fittings,"belts, latches and corners of the light boxes",finish,,
+in_lines_n,"cables, pipes and connectors",ours,,
+in_lines_p,"cables, pipes and connectors",ours,,
+in_locker_fittings,"latches, screws and seals of the lockers",finish,,
+in_locker_handles,locker handles,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_locker_plinth,support of the lockers,ours,,
+in_locker_sides,side sheets of the lockers with screws and plates,finish,,
+in_lockers,lockers,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_marks_n,plates and arrows,finish,,
+in_marks_n_front,"plates and arrows, front piece",finish,,leaves with the front of the cabin
+in_marks_p,plates and arrows,finish,,
+in_ochre_boxes,"seven ochre boxes, read by us as soft bags",document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_ochre_boxes_n,"soft bags, left half",ours,,
+in_ochre_straps,"straps, zips and small fittings of the soft bags",finish,,
+in_quilt_stitches_n,stitching of the quilted mats,finish,,
+in_quilt_stitches_p,stitching of the quilted mats,finish,,
+in_seat_arm_n,armrest and hand controller,ours,,
+in_seat_arm_p,armrest and hand controller,ours,,
+in_seat_base_n,"seat, base frame",named,"NASA NTRS 20210026439 (2022), p. 6",NASA's figure 3 cuts this half away; mirrored by us
+in_seat_base_p,"seat, base frame",document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_seat_buckles_n,seat buckles,finish,,
+in_seat_buckles_p,seat buckles,finish,,
+in_seat_fittings_n,"bolts, welds and small fittings of the seat",finish,,
+in_seat_fittings_p,"bolts, welds and small fittings of the seat",finish,,
+in_seat_foot_n,"seat, footrest",named,"NASA NTRS 20210026439 (2022), p. 6",NASA's figure 3 cuts this half away; mirrored by us
+in_seat_foot_p,"seat, footrest",document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_seat_frame_n,"seat, frame and shell",named,"NASA NTRS 20210026439 (2022), p. 6",NASA's figure 3 cuts this half away; mirrored by us
+in_seat_frame_p,"seat, frame and shell",document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_seat_hinge_n,"seat, hinge",named,"NASA NTRS 20210026439 (2022), p. 6",NASA's figure 3 cuts this half away; mirrored by us
+in_seat_hinge_p,"seat, hinge",document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_seat_pads_n,seat pads,named,"NASA NTRS 20210026439 (2022), p. 6",NASA's figure 3 cuts this half away; mirrored by us
+in_seat_pads_p,seat pads,named,"NASA NTRS 20210026439 (2022), p. 6",place and size from NASA; surface details are ours
+in_seat_piping_n,seat edging and stitches,finish,,
+in_seat_piping_p,seat edging and stitches,finish,,
+in_seat_straps_n,restraint straps,named,"NASA NTRS 20210026439 (2022), p. 6",NASA's figure 3 cuts this half away; mirrored by us
+in_seat_straps_p,restraint straps,named,"NASA NTRS 20210026439 (2022), p. 6",place and size from NASA; surface details are ours
+in_seat_struts_n,seat back struts,ours,,
+in_seat_struts_p,seat back struts,ours,,
+in_seat_trays_n,tray of the footrest,ours,,
+in_seat_trays_p,tray of the footrest,ours,,
+in_shelf_brackets_n,brackets and cord of the shelf,ours,,
+in_shelf_brackets_p,brackets and cord of the shelf,ours,,
+in_shelf_n,shelf,ours,,
+in_shelf_p,shelf,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_spacers,spacers under a locker door and the shelf,ours,,
+in_things_n,"bag, pocket and tablet",ours,,
+in_things_p,"bag, pocket and tablet",ours,,
+in_trim_n,cornice and skirting,ours,,
+in_trim_n_front,"cornice and skirting, front piece",ours,,leaves with the front of the cabin
+in_trim_p,cornice and skirting,ours,,
+in_trim_p_front,"cornice and skirting, front piece",ours,,leaves with the front of the cabin
+in_underfloor_cyl,boxes and bottles under the floor,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_valve,valve,ours,,
+in_wall_fittings_n,"screws, snaps, hinges and seals of the wall lining",finish,,
+in_wall_fittings_n_front,"screws, snaps, hinges and seals of the wall lining, front piece",finish,,leaves with the front of the cabin
+in_wall_fittings_p,"screws, snaps, hinges and seals of the wall lining",finish,,
+in_wall_fittings_p_front,"screws, snaps, hinges and seals of the wall lining, front piece",finish,,leaves with the front of the cabin
+in_wall_lining_n,wall lining panels,ours,,
+in_wall_lining_n_front,"wall lining panels, front piece",ours,,leaves with the front of the cabin
+in_wall_lining_p,wall lining panels,ours,,
+in_wall_lining_p_front,"wall lining panels, front piece",ours,,leaves with the front of the cabin
+in_wall_panel_frames,"locker doors in the wall, frames",document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_wall_panels,locker doors in the wall,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_wall_panels_fittings,"hinges, latches and seals of the locker doors",finish,,
+in_wall_quilts_n,soft quilts on the wall,ours,,
+in_wall_quilts_p,soft quilts on the wall,ours,,
+in_wall_rail_knobs,"wall rails, knobs",document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_wall_rails,wall rails,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_wall_rails_front,"two rails on the wall beside the hatch, front piece",finish,,leaves with the front of the cabin
+in_wall_structure_n,open wall frames and stringers,ours,,
+in_wall_structure_n_front,"open wall frames and stringers, front piece",ours,,leaves with the front of the cabin
+in_wall_structure_p,open wall frames and stringers,ours,,
+in_wall_structure_p_front,"open wall frames and stringers, front piece",ours,,leaves with the front of the cabin
+in_window_n,"window, inner side",ours,,
+in_window_p,"window, inner side",ours,,
+in_yellow_box,yellow box,document,"NASA NTRS 20210026439 (2022), fig. 3",place and size from NASA; surface details are ours
+in_yellow_box_fittings,cover and grille of the yellow box,finish,,
 rk_adapter,adapter between rocket and lander,document,"NASA NTRS 20210026439 (2022), fig. 4, 15",struts as in figure 4; figure 15 shows a solid cone
 rk_adapter_fit,joints of the frame and of the adapter,finish,,
 rk_cab_blanket,insulation blankets of the cabin,named,"NASA NTRS 20210026439 (2022), p. 7",blankets are named in the text; the quilting is ours
@@ -55,65 +130,82 @@ rk_cab_bottom,"crew cabin, bottom plate",document,"NASA NTRS 20210026439 (2022),
 rk_cab_fasteners,bolts and blanket fasteners,finish,,
 rk_cab_fasteners_front,"bolts and blanket fasteners, front piece",finish,,cut out by us so that the cabin can be opened
 rk_cab_liner,"crew cabin, inner wall",document,"NASA NTRS 20210026439 (2022), fig. 3",
-rk_cab_liner_front,"crew cabin, inner wall, front piece",document,"NASA NTRS 20210026439 (2022), fig. 3",cut out by us so that the cabin can be opened
 rk_cab_liner_bottom,"crew cabin, inner wall",document,"NASA NTRS 20210026439 (2022), fig. 3",
+rk_cab_liner_front,"crew cabin, inner wall, front piece",document,"NASA NTRS 20210026439 (2022), fig. 3",cut out by us so that the cabin can be opened
 rk_cab_rings,"crew cabin, edge rings",document,"NASA NTRS 20210026439 (2022), fig. 1",
+rk_cab_section,cut face of the cabin wall,finish,,"a cut for looking inside, not a part of the vehicle; colours are ours"
 rk_cab_shell,"crew cabin, aluminium shell",document,"NASA NTRS 20210026439 (2022), p. 3, 8, table 1","2.3 m across; walls 5 cm with insulation, measured on figure 3"
 rk_cab_shell_front,"crew cabin, aluminium shell, front piece",document,"NASA NTRS 20210026439 (2022), p. 3, 8, table 1","cut out by us so that the cabin can be opened; 2.3 m across; walls 5 cm with insulation, measured on figure 3"
 rk_cone_bottom,"crew cabin, cones",document,"NASA NTRS 20210026439 (2022), table 1, fig. 1, 3",
 rk_cone_top,"crew cabin, cones",document,"NASA NTRS 20210026439 (2022), table 1, fig. 1, 3",
 rk_dock_bolts,bolts and connectors of the docking ring,finish,,
+rk_dock_hooks,twelve hooks round the docking ring,ours,,
 rk_dock_lid,"docking ring on top, passive NASA docking system",document,"NASA NTRS 20210026439 (2022), p. 3, table 1, fig. 1, 2b",
-rk_dock_petals,"docking ring on top, passive NASA docking system",document,"NASA NTRS 20210026439 (2022), p. 3, table 1, fig. 1, 2b",
+rk_dock_petals,"docking ring on top, passive NASA docking system",document,"NASA NTRS 20210026439 (2022), p. 3, table 1, fig. 1, 2b",three guide petals at 120 degrees after the open docking standard IDSS; exact form is ours
 rk_dock_ribs,"docking ring on top, passive NASA docking system",document,"NASA NTRS 20210026439 (2022), p. 3, table 1, fig. 1, 2b",
 rk_dock_ring,"docking ring on top, passive NASA docking system",document,"NASA NTRS 20210026439 (2022), p. 3, table 1, fig. 1, 2b",
 rk_dock_sensors,docking sensors and UHF antenna,named,"NASA NTRS 20210026439 (2022), p. 4, 8, fig. 14",named in the text; shape and place are ours
-rk_eng0_bands,nozzle bands and cooling tubes,finish,,
+rk_eng0_bands,nozzle bands and manifolds,finish,,
 rk_eng0_bell,"five main engines, nozzles",document,"NASA NTRS 20210026439 (2022), p. 3, 6, table 1","four on the first stage, one on the second"
-rk_eng0_plumb,engine pipes and valves,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
-rk_eng0_pump,"five main engines, pump section",document,"NASA NTRS 20210026439 (2022), table 1",outer size only; the relief is ours
-rk_eng0_tubes,nozzle bands and cooling tubes,finish,,
-rk_eng1_bands,nozzle bands and cooling tubes,finish,,
+rk_eng0_gimbal,"main engines, gimbal joint and two actuators each",ours,,
+rk_eng0_inlets,supply pipes from the rings to the pumps,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",the common line is named; the layout is ours
+rk_eng0_plumb,"main engines, pipes, valves, gas generator, cables",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
+rk_eng0_pump,"five main engines, chamber and injector head",document,"NASA NTRS 20210026439 (2022), table 1","height from the drawing; width 0.19 m, as drawn; the shape is ours"
+rk_eng0_turbopumps,"main engines, two turbopumps each",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the pumps stand beside the narrow column that NASA draws
+rk_eng1_bands,nozzle bands and manifolds,finish,,
 rk_eng1_bell,"five main engines, nozzles",document,"NASA NTRS 20210026439 (2022), p. 3, 6, table 1","four on the first stage, one on the second"
-rk_eng1_plumb,engine pipes and valves,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
-rk_eng1_pump,"five main engines, pump section",document,"NASA NTRS 20210026439 (2022), table 1",outer size only; the relief is ours
-rk_eng1_tubes,nozzle bands and cooling tubes,finish,,
-rk_eng2_bands,nozzle bands and cooling tubes,finish,,
+rk_eng1_gimbal,"main engines, gimbal joint and two actuators each",ours,,
+rk_eng1_inlets,supply pipes from the rings to the pumps,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",the common line is named; the layout is ours
+rk_eng1_plumb,"main engines, pipes, valves, gas generator, cables",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
+rk_eng1_pump,"five main engines, chamber and injector head",document,"NASA NTRS 20210026439 (2022), table 1","height from the drawing; width 0.19 m, as drawn; the shape is ours"
+rk_eng1_turbopumps,"main engines, two turbopumps each",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the pumps stand beside the narrow column that NASA draws
+rk_eng2_bands,nozzle bands and manifolds,finish,,
 rk_eng2_bell,"five main engines, nozzles",document,"NASA NTRS 20210026439 (2022), p. 3, 6, table 1","four on the first stage, one on the second"
-rk_eng2_plumb,engine pipes and valves,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
-rk_eng2_pump,"five main engines, pump section",document,"NASA NTRS 20210026439 (2022), table 1",outer size only; the relief is ours
-rk_eng2_tubes,nozzle bands and cooling tubes,finish,,
-rk_eng3_bands,nozzle bands and cooling tubes,finish,,
+rk_eng2_gimbal,"main engines, gimbal joint and two actuators each",ours,,
+rk_eng2_inlets,supply pipes from the rings to the pumps,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",the common line is named; the layout is ours
+rk_eng2_plumb,"main engines, pipes, valves, gas generator, cables",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
+rk_eng2_pump,"five main engines, chamber and injector head",document,"NASA NTRS 20210026439 (2022), table 1","height from the drawing; width 0.19 m, as drawn; the shape is ours"
+rk_eng2_turbopumps,"main engines, two turbopumps each",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the pumps stand beside the narrow column that NASA draws
+rk_eng3_bands,nozzle bands and manifolds,finish,,
 rk_eng3_bell,"five main engines, nozzles",document,"NASA NTRS 20210026439 (2022), p. 3, 6, table 1","four on the first stage, one on the second"
-rk_eng3_plumb,engine pipes and valves,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
-rk_eng3_pump,"five main engines, pump section",document,"NASA NTRS 20210026439 (2022), table 1",outer size only; the relief is ours
-rk_eng3_tubes,nozzle bands and cooling tubes,finish,,
-rk_eng4_bands,nozzle bands and cooling tubes,finish,,
+rk_eng3_gimbal,"main engines, gimbal joint and two actuators each",ours,,
+rk_eng3_inlets,supply pipes from the rings to the pumps,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",the common line is named; the layout is ours
+rk_eng3_plumb,"main engines, pipes, valves, gas generator, cables",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
+rk_eng3_pump,"five main engines, chamber and injector head",document,"NASA NTRS 20210026439 (2022), table 1","height from the drawing; width 0.19 m, as drawn; the shape is ours"
+rk_eng3_turbopumps,"main engines, two turbopumps each",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the pumps stand beside the narrow column that NASA draws
+rk_eng4_bands,nozzle bands and manifolds,finish,,
 rk_eng4_bell,"five main engines, nozzles",document,"NASA NTRS 20210026439 (2022), p. 3, 6, table 1","four on the first stage, one on the second"
-rk_eng4_plumb,engine pipes and valves,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
-rk_eng4_pump,"five main engines, pump section",document,"NASA NTRS 20210026439 (2022), table 1",outer size only; the relief is ours
-rk_eng4_tubes,nozzle bands and cooling tubes,finish,,
+rk_eng4_gimbal,"main engines, gimbal joint and two actuators each",ours,,
+rk_eng4_mount,plate that carries the middle engine,ours,,
+rk_eng4_plumb,"main engines, pipes, valves, gas generator, cables",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the layout is ours
+rk_eng4_pump,"five main engines, chamber and injector head",document,"NASA NTRS 20210026439 (2022), table 1","height from the drawing; width 0.19 m, as drawn; the shape is ours"
+rk_eng4_turbopumps,"main engines, two turbopumps each",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",pump-fed gas generator cycle is named; the pumps stand beside the narrow column that NASA draws
 rk_fc_ch4,methane and oxygen tanks of the fuel cells,document,"NASA NTRS 20210026439 (2022), fig. 4, 14",contents are our reading of figure 13; the volumes agree
 rk_fc_ch4_bands,bands of the fuel-cell tanks,finish,,
 rk_fc_o2,methane and oxygen tanks of the fuel cells,document,"NASA NTRS 20210026439 (2022), fig. 4, 14",contents are our reading of figure 13; the volumes agree
 rk_fc_o2_bands,bands of the fuel-cell tanks,finish,,
-rk_feed_stage1,propellant lines to the engines,named,"NASA NTRS 20210026439 (2022), fig. 10",schematic only
-rk_feed_stage2,propellant lines to the engines,named,"NASA NTRS 20210026439 (2022), fig. 10",schematic only
+rk_feed_stage1,supply of the four first stage engines,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10","tanks, valves and a common line are named; the layout is ours"
+rk_feed_stage2,supply of the second stage engine,named,"NASA NTRS 20210026439 (2022), p. 6, fig. 10",the layout is ours
+rk_foil_buttons,flat buttons that hold the foil on the big tanks,finish,,
 rk_hatch_bulkhead,side hatch and its tunnel,document,"NASA NTRS 20210026439 (2022), fig. 1 to 3",
+rk_hatch_dogs,four dogs that hold the lid of the side hatch,ours,,
 rk_hatch_flange,side hatch and its tunnel,document,"NASA NTRS 20210026439 (2022), fig. 1 to 3",
 rk_hatch_latches,hatch latches and blank plates,ours,,
-rk_hatch_panel,"side hatch, 1 m square",document,"NASA NTRS 20210026439 (2022), p. 3, 4",
+rk_hatch_panel,"side hatch, 1 m square",document,"NASA NTRS 20210026439 (2022), fig. 1, table 1","NASA shows a hub and radial lines on the outside; the window, the valve and the pressure gauge are added by us after the NASA hatch standard OCHMO-TB-028"
 rk_hatch_plate,side hatch and its tunnel,document,"NASA NTRS 20210026439 (2022), fig. 1 to 3",
 rk_hatch_ring,side hatch and its tunnel,document,"NASA NTRS 20210026439 (2022), fig. 1 to 3",
 rk_hatch_seal,side hatch and its tunnel,document,"NASA NTRS 20210026439 (2022), fig. 1 to 3",
+rk_hatch_sleeve_flange,flange round the hatch for an inflatable sleeve,ours,,thirty six bolts and gussets; follows the decision of our science check
+rk_hatch_stencils,words on the outer side of the hatch,finish,,words are ours
 rk_hatch_tunnel,side hatch and its tunnel,document,"NASA NTRS 20210026439 (2022), fig. 1 to 3",
-rk_hatch_wheel,side hatch and its tunnel,document,"NASA NTRS 20210026439 (2022), fig. 1 to 3",
+rk_hatch_wheel,side hatch and its tunnel,document,"NASA NTRS 20210026439 (2022), fig. 1, table 1","NASA shows a hub and radial lines on the outside; the window, the valve and the pressure gauge are added by us after the NASA hatch standard OCHMO-TB-028"
 rk_he1,helium bottles,document,"NASA NTRS 20210026439 (2022), fig. 1, 2, 15",raised by 8 to 10 cm: in the drawing they cut into the tanks
 rk_he1_lines,helium lines to the tanks,named,"NASA NTRS 20210026439 (2022), fig. 10",schematic only
 rk_he1_mounts,helium bottle struts,document,"NASA NTRS 20210026439 (2022), fig. 14",
 rk_he2,helium bottles,document,"NASA NTRS 20210026439 (2022), fig. 1, 2, 15",raised by 8 to 10 cm: in the drawing they cut into the tanks
 rk_he2_lines,helium lines to the tanks,named,"NASA NTRS 20210026439 (2022), fig. 10",schematic only
 rk_he2_mounts,helium bottle struts,document,"NASA NTRS 20210026439 (2022), fig. 14",
+rk_he_cradles,"cradles, clamp lugs, struts and plugs of the four pressure vessels",ours,,
 rk_radiatora,two folded radiators,document,"NASA NTRS 20210026439 (2022), table 1, fig. 1, 12",mirror coating is named in figure 12
 rk_radiatora_back,pipes and ribs behind the radiators,named,"NASA NTRS 20210026439 (2022), p. 7, fig. 12",fluid loop is named; the pattern is ours
 rk_radiatora_frame,two folded radiators,document,"NASA NTRS 20210026439 (2022), table 1, fig. 1, 12",mirror coating is named in figure 12
@@ -122,9 +214,11 @@ rk_radiatorb,two folded radiators,document,"NASA NTRS 20210026439 (2022), table 
 rk_radiatorb_back,pipes and ribs behind the radiators,named,"NASA NTRS 20210026439 (2022), p. 7, fig. 12",fluid loop is named; the pattern is ours
 rk_radiatorb_frame,two folded radiators,document,"NASA NTRS 20210026439 (2022), table 1, fig. 1, 12",mirror coating is named in figure 12
 rk_radiatorb_mount,radiator struts and hoses,ours,,NASA's drawings show none
+rk_rcs_brackets,forks that hold the thruster booms on the radiator frames,ours,,
 rk_rcs_nozzles,sixteen thrusters in four pods,document,"NASA NTRS 20210026439 (2022), p. 6, fig. 4, 14",
 rk_rcs_pods,sixteen thrusters in four pods,document,"NASA NTRS 20210026439 (2022), p. 6, fig. 4, 14",
 rk_rcs_struts,thruster pod struts,document,"NASA NTRS 20210026439 (2022), fig. 14",
+rk_rcs_tank_feet,feet of the rods of the small round tanks,ours,,
 rk_rcs_tanks,four small tanks of the thrusters,document,"NASA NTRS 20210026439 (2022), fig. 4, 14, 15","figure 1 shows two; we follow figures 4, 14 and 15"
 rk_rcs_tanks_fit,fasteners on the small tanks,finish,,
 rk_shield1a,carbon-fibre tank supports,document,"NASA NTRS 20210026439 (2022), fig. 1, 2; p. 8",
@@ -152,26 +246,80 @@ rk_truss_fit,joints of the frame and of the adapter,finish,,
 rk_win_frames,two windows,document,"NASA NTRS 20210026439 (2022), fig. 4; NASA NTRS 20190001229 (2019), fig. 6",
 rk_win_glass,two windows,document,"NASA NTRS 20210026439 (2022), fig. 4; NASA NTRS 20190001229 (2019), fig. 6",
 stg_bay_details,equipment in the engine bays,ours,,
+stg_bay_ends,"engine bays: feet of the wall ribs, ends of the two pipes with flanges",ours,,
 stg_bays,engine bays,document,"NASA NTRS 20210026439 (2022), fig. 4",depth is ours
 stg_belt_fit,"connectors, grilles and covers on the belt",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 8",
+stg_belt_vents,ventilation grilles on the belt,finish,,
 stg_body_frame,"landing stage, body and deck",document,"NASA NTRS 20210026439 (2022), fig. 4",
 stg_bottom_backing,convex dark bottom,document,"NASA NTRS 20210026448 (2022), p. 5",tiles are ours
 stg_bottom_center,"centre of the shield, lowered before launch",document,"NASA NTRS 20190001229 (2019), p. 12","0.7 m, stated in the text"
 stg_bottom_doors,openings in the bottom for engines and legs,named,"NASA NTRS 20180006608 (2018), p. 7",doors are named for a related lander; their shape is ours
+stg_bottom_ring,"dark ring under the bottom: sheets, cover strips, bolts",ours,,
 stg_bottom_tiles,convex dark bottom,document,"NASA NTRS 20210026448 (2022), p. 5",tiles are ours
 stg_deck_cover,deck ribs and infill,finish,,NASA shows a plain deck
+stg_deck_hoses,hoses between deck and upper stage engine,ours,,
 stg_deck_lines,"power, data, cooling and oxidizer lines on the deck",named,"NASA NTRS 20210026439 (2022), p. 6, fig. 8",the links are listed; the routing is ours
 stg_deck_plate,"landing stage, body and deck",document,"NASA NTRS 20210026439 (2022), fig. 4",
 stg_deck_ribs,deck ribs and infill,finish,,NASA shows a plain deck
 stg_deck_rims,"landing stage, body and deck",document,"NASA NTRS 20210026439 (2022), fig. 4",
-stg_engine_mounts,eight landing engines,document,"NASA NTRS 20210026439 (2022), fig. 4","their number: NASA NTRS 20200002905 (2020), p. 3, 12"
-stg_engine_plumb,pipes of the landing engines,ours,,
-stg_land_engine_cyl,eight landing engines,document,"NASA NTRS 20210026439 (2022), fig. 4","their number: NASA NTRS 20200002905 (2020), p. 3, 12"
-stg_land_nozzles,eight landing engines,document,"NASA NTRS 20210026439 (2022), fig. 4","their number: NASA NTRS 20200002905 (2020), p. 3, 12"
+stg_engine_core_1,"landing engines, chamber and injector head",ours,,NASA shows no engine inside the cylinder
+stg_engine_core_2,"landing engines, chamber and injector head",ours,,NASA shows no engine inside the cylinder
+stg_engine_core_3,"landing engines, chamber and injector head",ours,,NASA shows no engine inside the cylinder
+stg_engine_core_4,"landing engines, chamber and injector head",ours,,NASA shows no engine inside the cylinder
+stg_engine_core_5,"landing engines, chamber and injector head",ours,,NASA shows no engine inside the cylinder
+stg_engine_core_6,"landing engines, chamber and injector head",ours,,NASA shows no engine inside the cylinder
+stg_engine_core_7,"landing engines, chamber and injector head",ours,,NASA shows no engine inside the cylinder
+stg_engine_core_8,"landing engines, chamber and injector head",ours,,NASA shows no engine inside the cylinder
+stg_engine_gimbal_1,"landing engines, gimbal joint and two actuators each",ours,,
+stg_engine_gimbal_2,"landing engines, gimbal joint and two actuators each",ours,,
+stg_engine_gimbal_3,"landing engines, gimbal joint and two actuators each",ours,,
+stg_engine_gimbal_4,"landing engines, gimbal joint and two actuators each",ours,,
+stg_engine_gimbal_5,"landing engines, gimbal joint and two actuators each",ours,,
+stg_engine_gimbal_6,"landing engines, gimbal joint and two actuators each",ours,,
+stg_engine_gimbal_7,"landing engines, gimbal joint and two actuators each",ours,,
+stg_engine_gimbal_8,"landing engines, gimbal joint and two actuators each",ours,,
+stg_engine_inlets,"landing engines, supply pipes from the bay ceiling to the pumps",ours,,
+stg_engine_mounts_1,"plates over the landing engines, beams, supply pipes",document,"NASA NTRS 20210026439 (2022), fig. 4","outline of the plate from the drawing; beams, ribs and pipes are ours"
+stg_engine_mounts_2,"plates over the landing engines, beams, supply pipes",document,"NASA NTRS 20210026439 (2022), fig. 4","outline of the plate from the drawing; beams, ribs and pipes are ours"
+stg_engine_mounts_3,"plates over the landing engines, beams, supply pipes",document,"NASA NTRS 20210026439 (2022), fig. 4","outline of the plate from the drawing; beams, ribs and pipes are ours"
+stg_engine_mounts_4,"plates over the landing engines, beams, supply pipes",document,"NASA NTRS 20210026439 (2022), fig. 4","outline of the plate from the drawing; beams, ribs and pipes are ours"
+stg_engine_plumb_1,"landing engines, pipes, valves, gas generator, cables",ours,,
+stg_engine_plumb_2,"landing engines, pipes, valves, gas generator, cables",ours,,
+stg_engine_plumb_3,"landing engines, pipes, valves, gas generator, cables",ours,,
+stg_engine_plumb_4,"landing engines, pipes, valves, gas generator, cables",ours,,
+stg_engine_plumb_5,"landing engines, pipes, valves, gas generator, cables",ours,,
+stg_engine_plumb_6,"landing engines, pipes, valves, gas generator, cables",ours,,
+stg_engine_plumb_7,"landing engines, pipes, valves, gas generator, cables",ours,,
+stg_engine_plumb_8,"landing engines, pipes, valves, gas generator, cables",ours,,
+stg_engine_pumps_1,"landing engines, two turbopumps each",ours,,
+stg_engine_pumps_2,"landing engines, two turbopumps each",ours,,
+stg_engine_pumps_3,"landing engines, two turbopumps each",ours,,
+stg_engine_pumps_4,"landing engines, two turbopumps each",ours,,
+stg_engine_pumps_5,"landing engines, two turbopumps each",ours,,
+stg_engine_pumps_6,"landing engines, two turbopumps each",ours,,
+stg_engine_pumps_7,"landing engines, two turbopumps each",ours,,
+stg_engine_pumps_8,"landing engines, two turbopumps each",ours,,
+stg_land_engine_cyl_1,"eight landing engines, frame with insulation mats",document,"NASA NTRS 20210026439 (2022), fig. 4","NASA draws a plain cylinder of this size; the open frame, mats, seams and tape are ours"
+stg_land_engine_cyl_2,"eight landing engines, frame with insulation mats",document,"NASA NTRS 20210026439 (2022), fig. 4","NASA draws a plain cylinder of this size; the open frame, mats, seams and tape are ours"
+stg_land_engine_cyl_3,"eight landing engines, frame with insulation mats",document,"NASA NTRS 20210026439 (2022), fig. 4","NASA draws a plain cylinder of this size; the open frame, mats, seams and tape are ours"
+stg_land_engine_cyl_4,"eight landing engines, frame with insulation mats",document,"NASA NTRS 20210026439 (2022), fig. 4","NASA draws a plain cylinder of this size; the open frame, mats, seams and tape are ours"
+stg_land_engine_cyl_5,"eight landing engines, frame with insulation mats",document,"NASA NTRS 20210026439 (2022), fig. 4","NASA draws a plain cylinder of this size; the open frame, mats, seams and tape are ours"
+stg_land_engine_cyl_6,"eight landing engines, frame with insulation mats",document,"NASA NTRS 20210026439 (2022), fig. 4","NASA draws a plain cylinder of this size; the open frame, mats, seams and tape are ours"
+stg_land_engine_cyl_7,"eight landing engines, frame with insulation mats",document,"NASA NTRS 20210026439 (2022), fig. 4","NASA draws a plain cylinder of this size; the open frame, mats, seams and tape are ours"
+stg_land_engine_cyl_8,"eight landing engines, frame with insulation mats",document,"NASA NTRS 20210026439 (2022), fig. 4","NASA draws a plain cylinder of this size; the open frame, mats, seams and tape are ours"
+stg_land_nozzles_1,"eight landing engines, nozzles",document,"NASA NTRS 20210026439 (2022), fig. 4",throat made wider in version 7: 18 % of the exit width; the channels are a picture
+stg_land_nozzles_2,"eight landing engines, nozzles",document,"NASA NTRS 20210026439 (2022), fig. 4",throat made wider in version 7: 18 % of the exit width; the channels are a picture
+stg_land_nozzles_3,"eight landing engines, nozzles",document,"NASA NTRS 20210026439 (2022), fig. 4",throat made wider in version 7: 18 % of the exit width; the channels are a picture
+stg_land_nozzles_4,"eight landing engines, nozzles",document,"NASA NTRS 20210026439 (2022), fig. 4",throat made wider in version 7: 18 % of the exit width; the channels are a picture
+stg_land_nozzles_5,"eight landing engines, nozzles",document,"NASA NTRS 20210026439 (2022), fig. 4",throat made wider in version 7: 18 % of the exit width; the channels are a picture
+stg_land_nozzles_6,"eight landing engines, nozzles",document,"NASA NTRS 20210026439 (2022), fig. 4",throat made wider in version 7: 18 % of the exit width; the channels are a picture
+stg_land_nozzles_7,"eight landing engines, nozzles",document,"NASA NTRS 20210026439 (2022), fig. 4",throat made wider in version 7: 18 % of the exit width; the channels are a picture
+stg_land_nozzles_8,"eight landing engines, nozzles",document,"NASA NTRS 20210026439 (2022), fig. 4",throat made wider in version 7: 18 % of the exit width; the channels are a picture
 stg_leg_fit,"joints, wraps and hoses of the legs",ours,,
 stg_leg_pads,four landing legs,document,"NASA NTRS 20190001229 (2019), fig. 6","deck 4.2 m above the ground, plus or minus 0.4 m (artist's picture, NTRS 20210026448, p. 5); the position of the legs around this lander is our assumption"
 stg_leg_pistons,four landing legs,document,"NASA NTRS 20190001229 (2019), fig. 6","deck 4.2 m above the ground, plus or minus 0.4 m (artist's picture, NTRS 20210026448, p. 5); the position of the legs around this lander is our assumption"
 stg_leg_struts,four landing legs,document,"NASA NTRS 20190001229 (2019), fig. 6","deck 4.2 m above the ground, plus or minus 0.4 m (artist's picture, NTRS 20210026448, p. 5); the position of the legs around this lander is our assumption"
+stg_lift_eyes,lifting eyes,finish,,
 stg_mli_belt,"landing stage, side walls",document,"NASA NTRS 20210026439 (2022), fig. 4",wall measured; insulation and panel lines are ours
 stg_mli_buttons,insulation fasteners and seams,finish,,
 stg_mli_tape,insulation fasteners and seams,finish,,
@@ -186,9 +334,9 @@ stg_shield_buckles,seams and buckles of the folded shield,finish,,
 stg_shield_cloth,folded inflatable heat shield,document,"NASA NTRS 20210026448 (2022), p. 5","about 9 m across, measured on an artist's picture"
 stg_shield_seams,seams and buckles of the folded shield,finish,,
 stg_shield_straps,folded inflatable heat shield,document,"NASA NTRS 20210026448 (2022), p. 5","about 9 m across, measured on an artist's picture"
+stg_stencils,"stencilled words on the outside: panel numbers, NO STEP, LIFT POINT, VENT",finish,,NASA shows no lettering; words are ours
 stg_under_fit,"ribs, covers and pipes under the bottom",ours,,
 stg_well,open centre of the stage,document,"NASA NTRS 20190001229 (2019), p. 12, fig. 21",ribs are ours
 stg_x_beams,beams under the deck,ours,,NASA does not show the inside of this stage
 stg_x_locks,locks between rocket and lander,ours,,
 stg_x_tanks,tanks of the landing stage,ours,,NASA does not show the inside of this stage
-rk_cab_section,cut face of the cabin wall,finish,,"a cut for looking inside, not a part of the vehicle; colours are ours"

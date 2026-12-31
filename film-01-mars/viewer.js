@@ -2,10 +2,12 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { addCallouts, fitDistance } from "./callouts.js?v=12";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const MODEL_URL = "./mav-2022/mav_2022.glb";
+const CABIN_URL = "./mav-2022/mav_cabin.glb";
 const PARTS_CSV_URL = "./mav-2022/parts.csv";
 const SIZES_CSV_URL = "./mav-2022/sizes.csv";
 const TOUR_JSON_URL = "./mav-2022/tour.json";
@@ -25,11 +27,11 @@ const COPY = {
     toggle_added: "Show what we added",
     toggle_cabin: "Open the cabin",
     toggle_sizes: "Show sizes",
-    added_note: "21 parts are not in the documents. We had to invent them.",
-    leg_ours: "Added by us (21)",
-    leg_named: "Named only (24)",
-    leg_finish: "Finish detail (42)",
-    leg_doc: "From document (101)",
+    added_note: "114 parts are not in the documents. We had to invent them.",
+    leg_ours: "Added by us (114)",
+    leg_named: "Named only (33)",
+    leg_finish: "Finish detail (59)",
+    leg_doc: "From document (116)",
     cam_label: "View:",
     cam_whole: "Whole",
     cam_cabin: "Cabin",
@@ -60,7 +62,7 @@ const COPY = {
     dim_width: "7.2 m tank circle",
     dim_cabin: "2.3 m cabin",
     dim_human: "1.8 m person",
-    mesh_note: "Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (5.3 MB).",
+    mesh_note: "Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (13.5 MB).",
     tour_label: "Key parts:",
     insp_idle: "Hover over any part to inspect it, or pick a key part below.",
     insp_clear: "Clear ×",
@@ -78,11 +80,11 @@ const COPY = {
     toggle_added: "Zeigen, was wir ergänzt haben",
     toggle_cabin: "Kabine öffnen",
     toggle_sizes: "Maße zeigen",
-    added_note: "21 Teile stehen nicht in den Dokumenten. Wir mussten sie selbst ergänzen.",
-    leg_ours: "Von uns ergänzt (21)",
-    leg_named: "Nur genannt (24)",
-    leg_finish: "Detailausführung (42)",
-    leg_doc: "Aus Dokument (101)",
+    added_note: "114 Teile stehen nicht in den Dokumenten. Wir mussten sie selbst ergänzen.",
+    leg_ours: "Von uns ergänzt (114)",
+    leg_named: "Nur genannt (33)",
+    leg_finish: "Detailausführung (59)",
+    leg_doc: "Aus Dokument (116)",
     cam_label: "Ansicht:",
     cam_whole: "Ganz",
     cam_cabin: "Kabine",
@@ -113,7 +115,7 @@ const COPY = {
     dim_width: "7,2 m Tankkreis",
     dim_cabin: "2,3 m Kabine",
     dim_human: "1,8 m Mensch",
-    mesh_note: "Das Vorschaubild zeigt das Filmmodell mit Staub und Abnutzung; das interaktive 3D-Modell ist eine saubere Browser-Version (5,3 MB).",
+    mesh_note: "Das Vorschaubild zeigt das Filmmodell mit Staub und Abnutzung; das interaktive 3D-Modell ist eine saubere Browser-Version (13,5 MB).",
     tour_label: "Wichtige Teile:",
     insp_idle: "Maus über ein Teil führen oder unten ein wichtiges Teil wählen.",
     insp_clear: "Schließen ×",
@@ -131,11 +133,11 @@ const COPY = {
     toggle_added: "Mostrar lo que añadimos",
     toggle_cabin: "Abrir la cabina",
     toggle_sizes: "Mostrar medidas",
-    added_note: "21 piezas no aparecen en los documentos. Tuvimos que diseñarlas nosotros.",
-    leg_ours: "Añadido por nosotros (21)",
-    leg_named: "Solo citado (24)",
-    leg_finish: "Detalle de acabado (42)",
-    leg_doc: "Del documento (101)",
+    added_note: "114 piezas no aparecen en los documentos. Tuvimos que diseñarlas nosotros.",
+    leg_ours: "Añadido por nosotros (114)",
+    leg_named: "Solo citado (33)",
+    leg_finish: "Detalle de acabado (59)",
+    leg_doc: "Del documento (116)",
     cam_label: "Vista:",
     cam_whole: "Completo",
     cam_cabin: "Cabina",
@@ -166,7 +168,7 @@ const COPY = {
     dim_width: "7,2 m círculo de tanques",
     dim_cabin: "2,3 m cabina",
     dim_human: "1,8 m persona",
-    mesh_note: "La imagen previa muestra el modelo del documental con polvo; el modelo interactivo 3D es una malla limpia para navegador (5,3 MB).",
+    mesh_note: "La imagen previa muestra el modelo del documental con polvo; el modelo interactivo 3D es una malla limpia para navegador (13,5 MB).",
     tour_label: "Partes clave:",
     insp_idle: "Pasa el cursor por cualquier pieza o elige una parte clave abajo.",
     insp_clear: "Cerrar ×",
@@ -184,11 +186,11 @@ const COPY = {
     toggle_added: "私たちが補った部分を表示",
     toggle_cabin: "船室を開く",
     toggle_sizes: "寸法を表示",
-    added_note: "21個の部品は資料に記載がないため、私たちが補完しました。",
-    leg_ours: "独自補完 (21)",
-    leg_named: "名称のみ記載 (24)",
-    leg_finish: "仕上げ詳細 (42)",
-    leg_doc: "資料に記載 (101)",
+    added_note: "114個の部品は資料に記載がないため、私たちが補完しました。",
+    leg_ours: "独自補完 (114)",
+    leg_named: "名称のみ記載 (33)",
+    leg_finish: "仕上げ詳細 (59)",
+    leg_doc: "資料に記載 (116)",
     cam_label: "視点:",
     cam_whole: "全体",
     cam_cabin: "船室",
@@ -219,7 +221,7 @@ const COPY = {
     dim_width: "7.2 m タンク外径",
     dim_cabin: "2.3 m 船室",
     dim_human: "1.8 m 人物比較",
-    mesh_note: "プレビュー画像は本編映像用の砂埃付きモデルです。ブラウザ上で回転するのは軽量版3Dモデル（5.3 MB）です。",
+    mesh_note: "プレビュー画像は本編映像用の砂埃付きモデルです。ブラウザ上で回転するのは軽量版3Dモデル（13.5 MB）です。",
     tour_label: "主要部位:",
     insp_idle: "部品にカーソルを合わせるか、下の主要部位を選んでください。",
     insp_clear: "閉じる ×",
@@ -237,11 +239,11 @@ const COPY = {
     toggle_added: "우리가 보완한 부분 보기",
     toggle_cabin: "선실 열기",
     toggle_sizes: "치수 보기",
-    added_note: "21개 부품은 문서에 나오지 않아 우리가 직접 설계해 채웠습니다.",
-    leg_ours: "자체 보완 (21)",
-    leg_named: "이름만 언급 (24)",
-    leg_finish: "마감 디테일 (42)",
-    leg_doc: "문서 수록 (101)",
+    added_note: "114개 부품은 문서에 나오지 않아 우리가 직접 설계해 채웠습니다.",
+    leg_ours: "자체 보완 (114)",
+    leg_named: "이름만 언급 (33)",
+    leg_finish: "마감 디테일 (59)",
+    leg_doc: "문서 수록 (116)",
     cam_label: "시점:",
     cam_whole: "전체",
     cam_cabin: "선실",
@@ -272,7 +274,7 @@ const COPY = {
     dim_width: "7.2 m 탱크 외경",
     dim_cabin: "2.3 m 선실",
     dim_human: "1.8 m 사람 크기",
-    mesh_note: "미리보기 이미지는 본편 영상용 먼지·질감이 적용된 모델이며, 브라우저에서는 웹 최적화 3D 모델(5.3 MB)이 회전합니다.",
+    mesh_note: "미리보기 이미지는 본편 영상용 먼지·질감이 적용된 모델이며, 브라우저에서는 웹 최적화 3D 모델(13.5 MB)이 회전합니다.",
     tour_label: "주요 부위:",
     insp_idle: "부품 위에 마우스를 올리거나 아래 주요 부위를 선택하세요.",
     insp_clear: "닫기 ×",
@@ -290,11 +292,11 @@ const COPY = {
     toggle_added: "Показать, что додумали мы",
     toggle_cabin: "Открыть кабину",
     toggle_sizes: "Показать размеры",
-    added_note: "21 детали нет в документах — нам пришлось додумать их самим.",
-    leg_ours: "Додумано нами (21)",
-    leg_named: "Только в тексте (24)",
-    leg_finish: "Отделка и крепежи (42)",
-    leg_doc: "Из документа (101)",
+    added_note: "114 детали нет в документах — нам пришлось додумать их самим.",
+    leg_ours: "Додумано нами (114)",
+    leg_named: "Только в тексте (33)",
+    leg_finish: "Отделка и крепежи (59)",
+    leg_doc: "Из документа (116)",
     cam_label: "Вид:",
     cam_whole: "Вся ракета",
     cam_cabin: "Кабина",
@@ -325,7 +327,7 @@ const COPY = {
     dim_width: "7,2 м по кругу баков",
     dim_cabin: "2,3 м кабина",
     dim_human: "1,8 м человек",
-    mesh_note: "На превью показана модель из фильма с пылью и износом; в браузере крутится облегчённая веб-модель (5,3 МБ).",
+    mesh_note: "На превью показана модель из фильма с пылью и износом; в браузере крутится облегчённая веб-модель (13,5 МБ).",
     tour_label: "Главные узлы:",
     insp_idle: "Наведите курсор на деталь или выберите главный узел ниже.",
     insp_clear: "Сбросить ×",
@@ -343,11 +345,11 @@ const COPY = {
     toggle_added: "显示我们补充的部分",
     toggle_cabin: "打开座舱",
     toggle_sizes: "显示尺寸",
-    added_note: "有21个部件未在文件中给出，由我们自行补全。",
-    leg_ours: "我们补充 (21)",
-    leg_named: "仅文字提及 (24)",
-    leg_finish: "表面细节 (42)",
-    leg_doc: "来自文件 (101)",
+    added_note: "有114个部件未在文件中给出，由我们自行补全。",
+    leg_ours: "我们补充 (114)",
+    leg_named: "仅文字提及 (33)",
+    leg_finish: "表面细节 (59)",
+    leg_doc: "来自文件 (116)",
     cam_label: "视角：",
     cam_whole: "整体",
     cam_cabin: "座舱",
@@ -378,7 +380,7 @@ const COPY = {
     dim_width: "7.2 m 储箱包络直径",
     dim_cabin: "2.3 m 座舱",
     dim_human: "1.8 m 人物比例",
-    mesh_note: "预览图为影片中的风化积尘版本；浏览器中可交互旋转的是网页精简版3D模型（5.3 MB）。",
+    mesh_note: "预览图为影片中的风化积尘版本；浏览器中可交互旋转的是网页精简版3D模型（13.5 MB）。",
     tour_label: "核心部件：",
     insp_idle: "将鼠标移到任意部件上，或点击下方核心部件查看说明。",
     insp_clear: "清除 ×",
@@ -387,7 +389,7 @@ const COPY = {
 };
 
 let currentLang = "en";
-let modelSizeMB = 5.3;
+let modelSizeMB = 13.5;
 const partsMap = new Map();
 
 function t(key) {
@@ -601,6 +603,7 @@ let tourStops = [];
 let activeTourStop = null;
 let modelLoaded = false;
 let flyAnim = null;
+let updateCallouts = () => {};
 
 function cleanNodeName(name) {
   return (name || "").replace(/\.\d{3}$/, "").toLowerCase();
@@ -630,10 +633,10 @@ function isCabinCoverMesh(mesh) {
   let cur = mesh;
   while (cur) {
     const n = cleanNodeName(cur.name);
-    if (cur.userData && (cur.userData.cabin_wall || cur.userData.removable_wall || cur.userData.role === "cabin_wall")) {
+    if (cur.userData && (cur.userData.cabin_wall || cur.userData.cabin_front || cur.userData.removable_wall || cur.userData.role === "cabin_wall")) {
       return true;
     }
-    if (/(cabin_wall|cab_wall|wall_front|cutaway|removable)/.test(n)) return true;
+    if (/(cabin_wall|cabin_front|cab_wall|wall_front|cutaway|removable)/.test(n)) return true;
     cur = cur.parent;
   }
   return false;
@@ -920,7 +923,8 @@ function setCameraView(preset, instant = false) {
   const c = modelCenter;
   let pos, tgt;
   if (preset === "whole") {
-    pos = new THREE.Vector3(c.x + dist * 0.72, c.y + dist * 0.25, c.z + dist * 0.78);
+    const far = Math.max(dist, fitDistance(THREE, camera, modelSize));      // the whole rocket fits a narrow phone
+    pos = new THREE.Vector3(c.x + far * 0.72, c.y + far * 0.16, c.z + far * 0.67);
     tgt = c.clone();
   } else if (preset === "cabin") {
     pos = new THREE.Vector3(-0.35, 6.95, 3.60);
@@ -1227,11 +1231,33 @@ function loadModel() {
       scene.add(shadowCatcher);
 
       buildSizeOverlay();
+      updateCallouts = addCallouts({ THREE, scene, camera, viewport: document.getElementById("viewport"), loader, groundY: modelBox.min.y, figureUrl: "./mav-2022/figure_scale.glb", isHidden: () => state.cabinOpen });
       setCameraView("whole", true);
       applyVisualStates();
       enableControls();
 
       document.getElementById("poster-layer").style.display = "none";
+
+      // The rocket file holds a plain cabin; the detailed cabin comes in a second file and takes its place
+      loader.load(CABIN_URL, (g) => {
+        const isPlain = (m) => { for (let c = m; c; c = c.parent) if (cleanNodeName(c.name).startsWith("in_")) return true; return false; };
+        const plain = allMeshes.filter(isPlain);
+        if (plain.includes(selectedMesh)) clearSelection();
+        if (plain.includes(hoveredMesh)) hoveredMesh = null;
+        allMeshes = allMeshes.filter((m) => !plain.includes(m));
+        cabinRemovableMeshes = cabinRemovableMeshes.filter((m) => !plain.includes(m));
+        plain.forEach((m) => { originalMaterials.delete(m); m.removeFromParent(); });
+        scene.add(g.scene);
+        g.scene.traverse((m) => {
+          if (!m.isMesh) return;
+          allMeshes.push(m);
+          originalMaterials.set(m, m.material);
+          if (isCabinCoverMesh(m)) cabinRemovableMeshes.push(m);
+          m.castShadow = m.receiveShadow = true;
+          for (const mat of Array.isArray(m.material) ? m.material : [m.material]) if ("envMapIntensity" in mat) mat.envMapIntensity = 0.85;
+        });
+        applyVisualStates();
+      });
 
       controls.addEventListener("start", cancelFly);
 
@@ -1324,6 +1350,7 @@ function loadModel() {
           if (raw >= 1) flyAnim = null;
         }
         controls.update();
+        updateCallouts();
         renderer.render(scene, camera);
         if (state.showSizes) projectSizeLabels();
       };

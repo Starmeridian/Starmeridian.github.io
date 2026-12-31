@@ -29,10 +29,10 @@ Full list: `sizes.csv`.
 
 | Class | Parts | Meaning |
 |---|---|---|
-| `document` | 101 | printed in a paper or measured on its drawing |
-| `named` | 24 | NASA names it or shows only a schematic; the shape is ours |
-| `finish` | 42 | our seams, bolts and tape on parts that NASA drew |
-| `ours` | 21 | not in the documents |
+| `document` | 116 | printed in a paper or measured on its drawing |
+| `named` | 33 | NASA names it or shows only a schematic; the shape is ours |
+| `finish` | 59 | our seams, bolts and tape on parts that NASA drew |
+| `ours` | 114 | not in the documents |
 
 **Ours, among other things:** struts and hoses of the radiators, hatch latches, locks between the rocket and the lander, the tanks and beams inside the landing stage, equipment in its engine bays, and the left half of the cabin, which NASA's drawing cuts away.
 
@@ -40,7 +40,7 @@ Full list: `sizes.csv`.
 
 **The tank colours are not real.** Copper and grey only tell the two stages apart, as in NASA's figure 1.
 
-Every part with its source: `parts.csv`. Five of its 193 rows are not extra parts: four, with names ending in `_front`, are pieces of the cabin wall that we cut out so that the cabin can be opened, and `rk_cab_section` is the cut face.
+Every part with its source: `parts.csv`. Of its 341 rows, 19 are not extra parts: 18, with names ending in `_front`, are pieces of the cabin wall that we cut out so that the cabin can be opened, and `rk_cab_section` is the cut face.
 
 ## 3. Mass and fuel
 
