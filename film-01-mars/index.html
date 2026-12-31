@@ -6,7 +6,7 @@
   <title>NASA Mars Ascent Vehicle (2022) — Star Meridian 3D Model</title>
   <meta name="description" content="Interactive 3D model of NASA's 2022 Mars Ascent Vehicle concept, checked against NASA NTRS 20210026439. Inspect every part, sizes, and calculations.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../assets/style.css?v=11">
+  <link rel="stylesheet" href="../assets/style.css?v=13">
   <script type="importmap">
   {
     "imports": {
@@ -51,6 +51,19 @@
         <div class="canvas-host" id="canvas-host"></div>
         <div class="size-labels-layer" id="size-labels"></div>
         <div class="stage-watermark">STAR MERIDIAN &middot; CC BY-NC-SA 4.0</div>
+        <button class="recon-meter" id="recon-meter" type="button" aria-pressed="false" title="Toggle reconstructed parts highlight">
+          <div class="recon-meter-head">
+            <span class="recon-meter-label" data-i18n="meter_title">Source fidelity</span>
+            <span class="recon-meter-pct" id="meter-pct"></span>
+          </div>
+          <div class="recon-bar" aria-hidden="true">
+            <span class="recon-seg doc" id="seg-doc"></span>
+            <span class="recon-seg named" id="seg-named"></span>
+            <span class="recon-seg finish" id="seg-finish"></span>
+            <span class="recon-seg ours" id="seg-ours"></span>
+          </div>
+          <div class="recon-meter-sub" id="meter-sub"></div>
+        </button>
         <div class="stage-hint" id="stage-hint" style="display:none;" data-i18n="hint">Drag to rotate · Pinch/scroll to zoom · Tap a part to inspect</div>
         <div class="stage-hud" id="stage-hud" style="display:none;">
           <div class="hud-idle">
@@ -91,7 +104,7 @@
         <div class="toggle-grid">
           <button class="toggle-btn added" id="btn-added" type="button" aria-pressed="false" disabled>
             <span class="dot"></span>
-            <span data-i18n="toggle_added">Show what we added</span>
+            <span data-i18n="toggle_added">Show reconstructed parts</span>
           </button>
           <button class="toggle-btn" id="btn-cabin" type="button" aria-pressed="false" disabled>
             <span class="dot"></span>
@@ -104,12 +117,12 @@
         </div>
 
         <div class="added-caption" id="added-caption">
-          <span data-i18n="added_note">114 parts are not in the documents. We had to invent them.</span>
+          <span data-i18n="added_note">114 parts were not drawn in NASA's paper — reconstructed by us.</span>
           <div class="legend-pills">
-            <span class="pill"><span class="swatch" style="background:#ff9f1c;"></span><span data-i18n="leg_ours">Added by us (114)</span></span>
-            <span class="pill"><span class="swatch" style="background:#56b4e9;"></span><span data-i18n="leg_named">Named only (33)</span></span>
-            <span class="pill"><span class="swatch" style="background:#6f7889;"></span><span data-i18n="leg_finish">Finish detail (59)</span></span>
-            <span class="pill"><span class="swatch" style="background:#a5b0c4;"></span><span data-i18n="leg_doc">From document (116)</span></span>
+            <span class="pill"><span class="swatch" style="background:#ff9f1c;"></span><span data-i18n="leg_ours">Reconstructed (114)</span></span>
+            <span class="pill"><span class="swatch" style="background:#56b4e9;"></span><span data-i18n="leg_named">Named in text (33)</span></span>
+            <span class="pill"><span class="swatch" style="background:#6f7889;"></span><span data-i18n="leg_finish">Surface finish (59)</span></span>
+            <span class="pill"><span class="swatch" style="background:#a5b0c4;"></span><span data-i18n="leg_doc">From NASA docs (116)</span></span>
           </div>
         </div>
 
@@ -142,6 +155,7 @@
           </div>
         </div>
 
+        <p class="model-notes" id="model-notes" data-i18n="model_notes">Never built: 3D model reconstructed from NASA's 2022 paper. Cabin air mix is not specified in the MAV paper; we use NASA's standard Moon/Mars spacecraft atmosphere.</p>
         <p style="margin:0; font-size:12px; color:var(--muted);" data-i18n="mesh_note">Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (13.5 MB).</p>
       </div>
     </section>
@@ -202,7 +216,7 @@
     </div>
   </footer>
 
-  <script type="module" src="./viewer.js?v=12"></script>
+  <script type="module" src="./viewer.js?v=13"></script>
   <script data-goatcounter="https://starmeridian.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

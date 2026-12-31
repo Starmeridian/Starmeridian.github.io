@@ -405,6 +405,111 @@ h1 {
   pointer-events: none;
 }
 
+/* Compact Documentation / Reconstruction % Meter in bottom-right of 3D viewport */
+.recon-meter {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 4;
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 210px;
+  max-width: calc(100% - 24px);
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(11, 15, 23, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(152, 164, 186, 0.25);
+  color: var(--text);
+  font-family: var(--sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.recon-meter.visible {
+  display: flex;
+}
+
+.recon-meter:hover,
+.recon-meter[aria-pressed="true"] {
+  border-color: var(--amber);
+  background: rgba(11, 15, 23, 0.9);
+}
+
+.recon-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.recon-meter-label {
+  color: rgba(232, 237, 245, 0.85);
+  font-weight: 600;
+}
+
+.recon-meter-pct {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #ffc266;
+  white-space: nowrap;
+}
+
+.recon-bar {
+  display: flex;
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  gap: 1px;
+}
+
+.recon-seg {
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.recon-seg.doc { background: #a5b0c4; }
+.recon-seg.named { background: #56b4e9; }
+.recon-seg.finish { background: #6f7889; }
+.recon-seg.ours { background: #ff9f1c; }
+
+.recon-meter-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(178, 191, 214, 0.82);
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .stage-watermark {
+    display: none;
+  }
+  .recon-meter {
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    min-width: 0;
+    padding: 6px 9px;
+  }
+  .recon-meter-sub {
+    white-space: normal;
+  }
+}
+
+.model-notes {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 /* Glass Space-HUD overlay inside top-left corner of 3D viewport (desktop) */
 .stage-hud {
   position: absolute;

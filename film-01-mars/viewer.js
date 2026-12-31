@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { addCallouts, fitDistance } from "./callouts.js?v=12";
+import { addCallouts, fitDistance } from "./callouts.js?v=13";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
@@ -24,14 +24,20 @@ const COPY = {
     loading: "Loading 3D model...",
     missing_model: "3D file is being exported — check back soon.",
     hint: "Drag to rotate · Pinch/scroll to zoom · Tap a part to inspect",
-    toggle_added: "Show what we added",
+    toggle_added: "Show reconstructed parts",
     toggle_cabin: "Open the cabin",
     toggle_sizes: "Show sizes",
-    added_note: "114 parts are not in the documents. We had to invent them.",
-    leg_ours: "Added by us (114)",
-    leg_named: "Named only (33)",
-    leg_finish: "Finish detail (59)",
-    leg_doc: "From document (116)",
+    added_note: "114 parts were not drawn in NASA's paper — reconstructed by us.",
+    leg_ours: "Reconstructed (114)",
+    leg_named: "Named in text (33)",
+    leg_finish: "Surface finish (59)",
+    leg_doc: "From NASA docs (116)",
+    meter_title: "Source fidelity",
+    meter_rec_short: "reconstructed",
+    meter_doc_short: "docs",
+    meter_fin_short: "finish",
+    meter_tip: "Click to highlight reconstructed parts",
+    model_notes: "Never built: 3D model reconstructed from NASA's 2022 paper. Cabin air mix is not specified in the MAV paper; we use NASA's standard Moon/Mars spacecraft atmosphere.",
     cam_label: "View:",
     cam_whole: "Whole",
     cam_cabin: "Cabin",
@@ -54,10 +60,10 @@ const COPY = {
     th_where: "Where",
     footer_left: "© Star Meridian · Built in Blender from the documents, with AI-assisted scripts. Model: CC BY-NC-SA 4.0 · Tables: CC BY 4.0 · Scripts: MIT. Not affiliated with NASA.",
     report_err: "Found a mistake? Open an issue",
-    cls_document: "From document",
-    cls_named: "Named by NASA",
-    cls_finish: "Finish detail",
-    cls_ours: "Added by us",
+    cls_document: "From NASA docs",
+    cls_named: "Named in NASA text",
+    cls_finish: "Surface finish",
+    cls_ours: "Reconstructed",
     dim_height: "4.5 m nozzle to docking ring",
     dim_width: "7.2 m tank circle",
     dim_cabin: "2.3 m cabin",
@@ -77,14 +83,20 @@ const COPY = {
     loading: "3D-Modell wird geladen...",
     missing_model: "3D-Datei wird gerade exportiert — bitte später erneut versuchen.",
     hint: "Ziehen zum Drehen · Scrollen/Zoomen · Teil antippen für Details",
-    toggle_added: "Zeigen, was wir ergänzt haben",
+    toggle_added: "Rekonstruierte Teile zeigen",
     toggle_cabin: "Kabine öffnen",
     toggle_sizes: "Maße zeigen",
-    added_note: "114 Teile stehen nicht in den Dokumenten. Wir mussten sie selbst ergänzen.",
-    leg_ours: "Von uns ergänzt (114)",
-    leg_named: "Nur genannt (33)",
-    leg_finish: "Detailausführung (59)",
-    leg_doc: "Aus Dokument (116)",
+    added_note: "114 Teile waren in den NASA-Plänen nicht gezeichnet — von uns rekonstruiert.",
+    leg_ours: "Rekonstruiert (114)",
+    leg_named: "Im Text genannt (33)",
+    leg_finish: "Oberflächendetails (59)",
+    leg_doc: "Aus NASA-Dokument (116)",
+    meter_title: "Quellenbasis",
+    meter_rec_short: "rekonstruiert",
+    meter_doc_short: "Doku",
+    meter_fin_short: "Detail",
+    meter_tip: "Klicken, um rekonstruierte Teile hervorzuheben",
+    model_notes: "Nie gebaut: 3D-Modell nach dem NASA-Dokument von 2022. Die Kabinenluft nennt das Dokument nicht; wir nutzen die NASA-Standardatmosphäre für Mond- und Marsraumschiffe.",
     cam_label: "Ansicht:",
     cam_whole: "Ganz",
     cam_cabin: "Kabine",
@@ -107,10 +119,10 @@ const COPY = {
     th_where: "Fundstelle",
     footer_left: "© Star Meridian · In Blender nach den Dokumenten gebaut, mit KI-gestützten Skripten. Modell: CC BY-NC-SA 4.0 · Tabellen: CC BY 4.0 · Skripte: MIT. Nicht verbunden mit der NASA.",
     report_err: "Fehler gefunden? Issue öffnen",
-    cls_document: "Aus Dokument",
-    cls_named: "Von NASA genannt",
-    cls_finish: "Detailausführung",
-    cls_ours: "Von uns ergänzt",
+    cls_document: "Aus NASA-Dokument",
+    cls_named: "Im NASA-Text genannt",
+    cls_finish: "Oberflächendetail",
+    cls_ours: "Rekonstruiert",
     dim_height: "4,5 m Düse bis Kopplungsring",
     dim_width: "7,2 m Tankkreis",
     dim_cabin: "2,3 m Kabine",
@@ -130,14 +142,20 @@ const COPY = {
     loading: "Cargando modelo 3D...",
     missing_model: "El archivo 3D se está exportando — vuelve pronto.",
     hint: "Arrastra para girar · Pellizca/desplaza para zoom · Toca una pieza",
-    toggle_added: "Mostrar lo que añadimos",
+    toggle_added: "Ver partes reconstruidas",
     toggle_cabin: "Abrir la cabina",
     toggle_sizes: "Mostrar medidas",
-    added_note: "114 piezas no aparecen en los documentos. Tuvimos que diseñarlas nosotros.",
-    leg_ours: "Añadido por nosotros (114)",
-    leg_named: "Solo citado (33)",
-    leg_finish: "Detalle de acabado (59)",
-    leg_doc: "Del documento (116)",
+    added_note: "114 piezas no estaban dibujadas en el estudio de la NASA: las reconstruimos nosotros.",
+    leg_ours: "Reconstruido (114)",
+    leg_named: "Citado en texto (33)",
+    leg_finish: "Acabado exterior (59)",
+    leg_doc: "Del documento NASA (116)",
+    meter_title: "Base documental",
+    meter_rec_short: "reconstruido",
+    meter_doc_short: "docs",
+    meter_fin_short: "acabado",
+    meter_tip: "Haz clic para resaltar las partes reconstruidas",
+    model_notes: "Nunca se construyó: modelo 3D según el estudio de la NASA de 2022. El documento no detalla el aire de la cabina; usamos la atmósfera estándar de la NASA para naves lunares y marcianas.",
     cam_label: "Vista:",
     cam_whole: "Completo",
     cam_cabin: "Cabina",
@@ -160,10 +178,10 @@ const COPY = {
     th_where: "Dónde",
     footer_left: "© Star Meridian · Hecho en Blender a partir de los documentos, con scripts escritos con ayuda de IA. Modelo: CC BY-NC-SA 4.0 · Tablas: CC BY 4.0 · Código: MIT. Sin afiliación con la NASA.",
     report_err: "¿Encontraste un error? Abre un issue",
-    cls_document: "Del documento",
+    cls_document: "Del documento NASA",
     cls_named: "Citado por la NASA",
-    cls_finish: "Detalle de acabado",
-    cls_ours: "Añadido por nosotros",
+    cls_finish: "Acabado exterior",
+    cls_ours: "Reconstruido",
     dim_height: "4,5 m tobera a anillo",
     dim_width: "7,2 m círculo de tanques",
     dim_cabin: "2,3 m cabina",
@@ -183,14 +201,20 @@ const COPY = {
     loading: "3Dモデルを読み込み中...",
     missing_model: "3Dファイルは現在書き出し中です。",
     hint: "ドラッグで回転 · スクロール/ピンチで拡大 · 部品タップで詳細",
-    toggle_added: "私たちが補った部分を表示",
+    toggle_added: "復元・補完部分を表示",
     toggle_cabin: "船室を開く",
     toggle_sizes: "寸法を表示",
-    added_note: "114個の部品は資料に記載がないため、私たちが補完しました。",
-    leg_ours: "独自補完 (114)",
-    leg_named: "名称のみ記載 (33)",
-    leg_finish: "仕上げ詳細 (59)",
-    leg_doc: "資料に記載 (116)",
+    added_note: "114個の部品はNASAの図面に描かれておらず、欠落部分を独自に復元しました。",
+    leg_ours: "復元部品 (114)",
+    leg_named: "本文のみ記載 (33)",
+    leg_finish: "表面仕上げ (59)",
+    leg_doc: "NASA資料より (116)",
+    meter_title: "出典内訳",
+    meter_rec_short: "復元",
+    meter_doc_short: "資料",
+    meter_fin_short: "仕上げ",
+    meter_tip: "クリックして復元部品を強調表示",
+    model_notes: "実機は未製造：2022年のNASA論文に基づく3D復元モデルです。船内の空気組成は論文に未記載のため、NASAの月・火星宇宙船向け標準組成を採用しています。",
     cam_label: "視点:",
     cam_whole: "全体",
     cam_cabin: "船室",
@@ -213,10 +237,10 @@ const COPY = {
     th_where: "出典箇所",
     footer_left: "© Star Meridian · 公表資料をもとにBlenderで制作（スクリプト作成にAIを使用）。モデル：CC BY-NC-SA 4.0 · 表：CC BY 4.0 · コード：MIT。NASAとは無関係です。",
     report_err: "誤りを発見したら Issue へ",
-    cls_document: "資料に記載",
+    cls_document: "NASA資料より",
     cls_named: "NASA本文に記載",
-    cls_finish: "仕上げ詳細",
-    cls_ours: "独自補完",
+    cls_finish: "表面仕上げ",
+    cls_ours: "復元部品",
     dim_height: "4.5 m ノズル〜ドッキングリング",
     dim_width: "7.2 m タンク外径",
     dim_cabin: "2.3 m 船室",
@@ -236,14 +260,20 @@ const COPY = {
     loading: "3D 모델 불러오는 중...",
     missing_model: "3D 파일을 준비 중입니다.",
     hint: "드래그하여 회전 · 스크롤/핀치로 확대 · 부품을 탭해 출처 확인",
-    toggle_added: "우리가 보완한 부분 보기",
+    toggle_added: "복원된 부품 표시",
     toggle_cabin: "선실 열기",
     toggle_sizes: "치수 보기",
-    added_note: "114개 부품은 문서에 나오지 않아 우리가 직접 설계해 채웠습니다.",
-    leg_ours: "자체 보완 (114)",
-    leg_named: "이름만 언급 (33)",
-    leg_finish: "마감 디테일 (59)",
-    leg_doc: "문서 수록 (116)",
+    added_note: "114개 부품은 NASA 도면에 그려져 있지 않아 빠진 부분을 직접 복원했습니다.",
+    leg_ours: "복원 부품 (114)",
+    leg_named: "본문 언급 (33)",
+    leg_finish: "표면 마감 (59)",
+    leg_doc: "NASA 문서 (116)",
+    meter_title: "출처 비율",
+    meter_rec_short: "복원",
+    meter_doc_short: "문서",
+    meter_fin_short: "마감",
+    meter_tip: "클릭하여 복원된 부품 강조",
+    model_notes: "실제 미제작: 2022년 NASA 논문 기반 3D 복원 모델입니다. 선실 공기 조성은 논문에 명시되지 않아 NASA의 달·화성 우주선 표준 기준을 적용했습니다.",
     cam_label: "시점:",
     cam_whole: "전체",
     cam_cabin: "선실",
@@ -266,10 +296,10 @@ const COPY = {
     th_where: "출처 위치",
     footer_left: "© Star Meridian · 공개 문서를 바탕으로 Blender로 제작 (스크립트 작성에 AI 활용). 모델: CC BY-NC-SA 4.0 · 표: CC BY 4.0 · 코드: MIT. NASA와 무관합니다.",
     report_err: "오류를 찾으셨나요? Issue 열기",
-    cls_document: "문서 수록",
+    cls_document: "NASA 문서",
     cls_named: "NASA 본문 언급",
-    cls_finish: "마감 디테일",
-    cls_ours: "자체 보완",
+    cls_finish: "표면 마감",
+    cls_ours: "복원 부품",
     dim_height: "4.5 m 노즐~도킹 링",
     dim_width: "7.2 m 탱크 외경",
     dim_cabin: "2.3 m 선실",
@@ -289,14 +319,20 @@ const COPY = {
     loading: "Загружаем 3D-модель...",
     missing_model: "3D-файл ещё выгружается — загляните чуть позже.",
     hint: "Тяните для вращения · Колёсико/щипок — масштаб · Нажмите на деталь для справки",
-    toggle_added: "Показать, что додумали мы",
+    toggle_added: "Показать реконструкцию",
     toggle_cabin: "Открыть кабину",
     toggle_sizes: "Показать размеры",
-    added_note: "114 детали нет в документах — нам пришлось додумать их самим.",
-    leg_ours: "Додумано нами (114)",
-    leg_named: "Только в тексте (33)",
+    added_note: "114 деталей не было на чертежах NASA — мы восстановили недостающее сами.",
+    leg_ours: "Реконструкция (114)",
+    leg_named: "Названо в тексте (33)",
     leg_finish: "Отделка и крепежи (59)",
-    leg_doc: "Из документа (116)",
+    leg_doc: "По чертежам NASA (116)",
+    meter_title: "Документальность",
+    meter_rec_short: "реконструкция",
+    meter_doc_short: "док.",
+    meter_fin_short: "отделка",
+    meter_tip: "Нажмите, чтобы подсветить восстановленные детали",
+    model_notes: "Построено не было: 3D-модель по документу NASA 2022 года. Состав воздуха в кабине в статье не указан — взят стандарт NASA для лунных и марсианских кораблей.",
     cam_label: "Вид:",
     cam_whole: "Вся ракета",
     cam_cabin: "Кабина",
@@ -319,10 +355,10 @@ const COPY = {
     th_where: "Откуда",
     footer_left: "© Star Meridian · Собрано в Blender по документам, скрипты написаны с помощью ИИ. Модель: CC BY-NC-SA 4.0 · Таблицы: CC BY 4.0 · Код: MIT. Не связано с NASA.",
     report_err: "Нашли ошибку? Открыть issue",
-    cls_document: "Из документа",
-    cls_named: "Названо NASA",
-    cls_finish: "Отделка",
-    cls_ours: "Додумано нами",
+    cls_document: "По чертежам NASA",
+    cls_named: "Названо в тексте NASA",
+    cls_finish: "Отделка и крепежи",
+    cls_ours: "Реконструкция",
     dim_height: "4,5 м от сопла до кольца",
     dim_width: "7,2 м по кругу баков",
     dim_cabin: "2,3 м кабина",
@@ -342,14 +378,20 @@ const COPY = {
     loading: "正在加载3D模型...",
     missing_model: "3D文件正在导出，请稍后查看。",
     hint: "拖动旋转 · 滚轮/双指缩放 · 点击部件查看来源",
-    toggle_added: "显示我们补充的部分",
+    toggle_added: "显示复原部件",
     toggle_cabin: "打开座舱",
     toggle_sizes: "显示尺寸",
-    added_note: "有114个部件未在文件中给出，由我们自行补全。",
-    leg_ours: "我们补充 (114)",
-    leg_named: "仅文字提及 (33)",
+    added_note: "114个部件未在NASA图纸中画出，由我们据工程资料自行复原补全。",
+    leg_ours: "复原部件 (114)",
+    leg_named: "仅正文提及 (33)",
     leg_finish: "表面细节 (59)",
-    leg_doc: "来自文件 (116)",
+    leg_doc: "源自NASA图纸 (116)",
+    meter_title: "文献依据",
+    meter_rec_short: "复原",
+    meter_doc_short: "文献",
+    meter_fin_short: "细节",
+    meter_tip: "点击高亮显示复原部件",
+    model_notes: "从未建造：依据2022年NASA论文复原的3D模型。论文未注明座舱空气成分，此处采用NASA为月球和火星飞船建议的标准气体配置。",
     cam_label: "视角：",
     cam_whole: "整体",
     cam_cabin: "座舱",
@@ -372,10 +414,10 @@ const COPY = {
     th_where: "出处",
     footer_left: "© Star Meridian · 依据公开文件在Blender中制作，脚本借助AI编写。模型：CC BY-NC-SA 4.0 · 表格：CC BY 4.0 · 代码：MIT。与NASA无关。",
     report_err: "发现错误？提交 Issue",
-    cls_document: "来自文件",
+    cls_document: "源自NASA图纸",
     cls_named: "NASA正文提及",
     cls_finish: "表面细节",
-    cls_ours: "我们补充",
+    cls_ours: "复原部件",
     dim_height: "4.5 m 喷口至对接环",
     dim_width: "7.2 m 储箱包络直径",
     dim_cabin: "2.3 m 座舱",
@@ -391,6 +433,43 @@ const COPY = {
 let currentLang = "en";
 let modelSizeMB = 13.5;
 const partsMap = new Map();
+let partClassCounts = { document: 116, named: 33, finish: 59, ours: 114 };
+
+function updateReconMeter() {
+  const meter = document.getElementById("recon-meter");
+  if (!meter) return;
+  const c = partClassCounts;
+  const total = c.document + c.named + c.finish + c.ours;
+  if (!total) return;
+
+  const setW = (id, count) => {
+    const el = document.getElementById(id);
+    if (el) el.style.width = `${((count / total) * 100).toFixed(2)}%`;
+  };
+  setW("seg-doc", c.document);
+  setW("seg-named", c.named);
+  setW("seg-finish", c.finish);
+  setW("seg-ours", c.ours);
+
+  // Largest-remainder integer percentages summing to 100% across 3 viewer buckets
+  const exact = [
+    ((c.document + c.named) / total) * 100,
+    (c.finish / total) * 100,
+    (c.ours / total) * 100
+  ];
+  const floors = exact.map((v) => Math.floor(v));
+  const rem = 100 - floors.reduce((a, b) => a + b, 0);
+  const order = exact.map((v, i) => ({ i, frac: v - floors[i] })).sort((a, b) => b.frac - a.frac);
+  for (let k = 0; k < rem; k++) floors[order[k].i] += 1;
+  const [docPct, finPct, oursPct] = floors;
+
+  const pctEl = document.getElementById("meter-pct");
+  const subEl = document.getElementById("meter-sub");
+  if (pctEl) pctEl.textContent = `${oursPct}% ${t("meter_rec_short")}`;
+  if (subEl) subEl.textContent = `${docPct}% ${t("meter_doc_short")} · ${finPct}% ${t("meter_fin_short")} · ${oursPct}% ${t("meter_rec_short")}`;
+  meter.title = `${t("meter_tip")} (${c.document + c.named} + ${c.finish} + ${c.ours} = ${total})`;
+  if (modelLoaded) meter.classList.add("visible");
+}
 
 function t(key) {
   return (COPY[currentLang] && COPY[currentLang][key]) || COPY.en[key] || key;
@@ -437,6 +516,7 @@ function setLang(lang) {
   updateLoadBtnLabel();
   updateSizeLabelTexts();
   updateTourLabels();
+  updateReconMeter();
   refreshInspector();
   try { localStorage.setItem("sm_lang", currentLang); } catch (_) {}
 }
@@ -525,13 +605,25 @@ async function initMetadata() {
     fallback.style.display = "block";
   });
 
-  // Load parts.csv for part inspector and fallback class lookup
+  // Load parts.csv for part inspector and dynamic reconstruction % meter
   try {
     const resp = await fetch(PARTS_CSV_URL);
     if (resp.ok) {
       const rows = parseCSV(await resp.text());
+      const counts = { document: 0, named: 0, finish: 0, ours: 0 };
       for (const r of rows) {
-        if (r.object) partsMap.set(r.object.toLowerCase(), r);
+        if (r.object) {
+          const objKey = r.object.toLowerCase();
+          partsMap.set(objKey, r);
+          if (!objKey.endsWith("_front") && objKey !== "rk_cab_section") {
+            const cls = (r.class || "").toLowerCase();
+            if (cls in counts) counts[cls] += 1;
+          }
+        }
+      }
+      if (counts.document + counts.named + counts.finish + counts.ours > 0) {
+        partClassCounts = counts;
+        updateReconMeter();
       }
     }
   } catch (_) {}
@@ -1081,6 +1173,7 @@ function enableControls() {
   document.getElementById("stage-hint").style.display = "block";
   const hud = document.getElementById("stage-hud");
   if (hud) hud.style.display = "block";
+  updateReconMeter();
 }
 
 function loadModel() {
@@ -1387,13 +1480,21 @@ document.getElementById("load-btn").addEventListener("click", () => {
   loadModel();
 });
 
-document.getElementById("btn-added").addEventListener("click", (e) => {
+function toggleReconstructedMode() {
+  if (!modelLoaded) return;
   state.added = !state.added;
-  if (state.added) trackEvent("ev-show-added-mav-2022", "MAV 2022: Show what we added");
-  e.currentTarget.setAttribute("aria-pressed", String(state.added));
+  if (state.added) trackEvent("ev-show-added-mav-2022", "MAV 2022: Show reconstructed parts");
+  const btn = document.getElementById("btn-added");
+  const meter = document.getElementById("recon-meter");
+  if (btn) btn.setAttribute("aria-pressed", String(state.added));
+  if (meter) meter.setAttribute("aria-pressed", String(state.added));
   document.getElementById("added-caption").classList.toggle("visible", state.added);
   applyVisualStates();
-});
+}
+
+document.getElementById("btn-added").addEventListener("click", toggleReconstructedMode);
+const reconMeterBtn = document.getElementById("recon-meter");
+if (reconMeterBtn) reconMeterBtn.addEventListener("click", toggleReconstructedMode);
 
 document.getElementById("btn-cabin").addEventListener("click", (e) => {
   state.cabinOpen = !state.cabinOpen;
