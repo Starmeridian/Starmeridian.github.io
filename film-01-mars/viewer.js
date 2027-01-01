@@ -566,6 +566,49 @@ function parseCSV(text) {
   });
 }
 
+// Auto-detect NASA NTRS availability on page load; seamlessly route to Wayback Machine if NTRS is down
+let ntrsOnline = true;
+function resolveSourceHref(url) {
+  if (!url) return "#";
+  if (!ntrsOnline && url.includes("ntrs.nasa.gov")) {
+    return `https://web.archive.org/web/${url}`;
+  }
+  return url;
+}
+
+function syncNtrsLinks() {
+  document.querySelectorAll("a.src-link[data-orig-href]").forEach((a) => {
+    const orig = a.dataset.origHref;
+    a.href = resolveSourceHref(orig);
+    if (!ntrsOnline && orig.includes("ntrs.nasa.gov")) {
+      a.title = `${orig} (opened via Web Archive while NASA NTRS is down)`;
+    } else if (a.dataset.origTitle) {
+      a.title = a.dataset.origTitle;
+    } else {
+      a.removeAttribute("title");
+    }
+  });
+}
+
+async function checkNtrsHealth() {
+  const probe = async (url, mode) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2600);
+    try {
+      const res = await fetch(url, { mode, cache: "no-store", signal: ctrl.signal });
+      clearTimeout(timer);
+      return mode === "cors" ? res.ok : true;
+    } catch (_) {
+      clearTimeout(timer);
+      return false;
+    }
+  };
+  const ok = (await probe("https://ntrs.nasa.gov/api/citations/20210026439", "cors"))
+    || (await probe("https://ntrs.nasa.gov/favicon.ico", "no-cors"));
+  ntrsOnline = ok;
+  syncNtrsLinks();
+}
+
 // Render citations safely with clearly visible clickable links (NTRS IDs & URLs)
 function renderSourceLinks(container, text) {
   container.textContent = "";
@@ -582,10 +625,14 @@ function renderSourceLinks(container, text) {
     a.target = "_blank";
     a.rel = "noopener";
     if (m[2]) {
-      a.href = `https://ntrs.nasa.gov/citations/${m[2]}`;
+      const ntrsUrl = `https://ntrs.nasa.gov/citations/${m[2]}`;
+      a.dataset.origHref = ntrsUrl;
+      a.href = resolveSourceHref(ntrsUrl);
+      if (!ntrsOnline) a.title = `${ntrsUrl} (opened via Web Archive while NASA NTRS is down)`;
       a.textContent = m[1];
     } else {
-      a.href = m[1];
+      a.dataset.origHref = m[1];
+      a.href = resolveSourceHref(m[1]);
       a.textContent = m[1].replace(/^https?:\/\//, "");
     }
     container.appendChild(a);
@@ -649,10 +696,14 @@ async function initMetadata() {
         if (r["where"]) {
           const a = document.createElement("a");
           a.className = "src-link";
-          a.href = PRIMARY_SOURCE_URL;
+          a.dataset.origHref = PRIMARY_SOURCE_URL;
+          a.dataset.origTitle = PRIMARY_SOURCE_LABEL;
+          a.href = resolveSourceHref(PRIMARY_SOURCE_URL);
           a.target = "_blank";
           a.rel = "noopener";
-          a.title = PRIMARY_SOURCE_LABEL;
+          a.title = !ntrsOnline && PRIMARY_SOURCE_URL.includes("ntrs.nasa.gov")
+            ? `${PRIMARY_SOURCE_URL} (opened via Web Archive while NASA NTRS is down)`
+            : PRIMARY_SOURCE_LABEL;
           a.textContent = r["where"];
           whereTd.appendChild(a);
         }
@@ -1133,7 +1184,7 @@ function refreshInspector() {
     }
   ];
 
-  const meshToShow = hoveredMesh || selectedMesh;
+  const meshToShow = selectedMesh || hoveredMesh;
   for (const ui of targets) {
     if (!ui.box) continue;
     if (meshToShow) {
@@ -1143,7 +1194,7 @@ function refreshInspector() {
       ui.clsEl.className = `class-tag class-${info.cls}`;
       ui.descEl.textContent = info.note || "";
       renderSourceLinks(ui.metaEl, info.source || "");
-      const pinned = Boolean(selectedMesh && !hoveredMesh);
+      const pinned = Boolean(selectedMesh);
       ui.clearEl.classList.toggle("visible", pinned);
       ui.box.classList.add("active");
       if (ui.isHud) ui.box.classList.toggle("pinned", pinned);
@@ -1536,4 +1587,5 @@ document.querySelectorAll(".lang-btn").forEach((b) => {
   b.addEventListener("click", () => setLang(b.getAttribute("data-lang")));
 });
 setLang(detectLang());
+checkNtrsHealth();
 initMetadata();

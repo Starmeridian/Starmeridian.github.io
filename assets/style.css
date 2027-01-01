@@ -618,6 +618,11 @@ h1 {
   opacity: 0.88;
 }
 
+.stage-hud.active .src-link,
+.stage-hud.active .inspector-clear {
+  pointer-events: auto;
+}
+
 /* On desktop, show HUD in the 3D corner and hide the bottom duplicate card */
 @media (min-width: 681px) {
   .inspector-box {
