@@ -6,7 +6,7 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const CATALOG_URL = document.body.dataset.catalog || "../catalog.json?v=21";
+const CATALOG_URL = document.body.dataset.catalog || "../catalog.json?v=22";
 const HORIZON_PDF_URL = "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB479/docs/EBB-Moon01A_sm.pdf";
 
 const UI = {
@@ -15,7 +15,16 @@ const UI = {
     load_btn: "Turn the model",
     loading: "Loading 3D model...",
     missing_model: "3D file is being exported — check back soon.",
-    hint: "Drag to rotate · Pinch/scroll to zoom · Tap a part to inspect",
+    hint: "Drag: rotate · Right-drag / Shift+drag / pad: move · Scroll: zoom",
+    nav_rotate: "Rotate (drag)",
+    nav_pan: "Move / Pan (drag)",
+    nav_up: "Move up",
+    nav_down: "Move down",
+    nav_left: "Move left",
+    nav_right: "Move right",
+    nav_reset: "Reset view",
+    nav_zin: "Zoom in",
+    nav_zout: "Zoom out",
     toggle_added: "Show reconstructed parts",
     toggle_cabin: "Open interior",
     toggle_canopy: "Lift the canopy",
@@ -69,7 +78,16 @@ const UI = {
     load_btn: "Modell drehen",
     loading: "3D-Modell wird geladen...",
     missing_model: "3D-Datei wird gerade exportiert — bitte später erneut versuchen.",
-    hint: "Ziehen zum Drehen · Scrollen/Zoomen · Teil antippen für Details",
+    hint: "Ziehen: drehen · Rechtsklick / Shift / Pfeile: verschieben · Scroll: Zoom",
+    nav_rotate: "Drehen (Ziehen)",
+    nav_pan: "Verschieben (Ziehen)",
+    nav_up: "Nach oben",
+    nav_down: "Nach unten",
+    nav_left: "Nach links",
+    nav_right: "Nach rechts",
+    nav_reset: "Ansicht zurücksetzen",
+    nav_zin: "Vergrößern",
+    nav_zout: "Verkleinern",
     toggle_added: "Rekonstruierte Teile zeigen",
     toggle_cabin: "Innenraum öffnen",
     toggle_canopy: "Haube anheben",
@@ -123,7 +141,16 @@ const UI = {
     load_btn: "Girar el modelo",
     loading: "Cargando modelo 3D...",
     missing_model: "El archivo 3D se está exportando — vuelve pronto.",
-    hint: "Arrastra para girar · Pellizca/desplaza para zoom · Toca una pieza",
+    hint: "Arrastra: girar · Clic der. / Shift / flechas: mover · Rueda: zoom",
+    nav_rotate: "Girar (arrastrar)",
+    nav_pan: "Mover cámara (arrastrar)",
+    nav_up: "Subir",
+    nav_down: "Bajar",
+    nav_left: "Izquierda",
+    nav_right: "Derecha",
+    nav_reset: "Restablecer vista",
+    nav_zin: "Acercar",
+    nav_zout: "Alejar",
     toggle_added: "Ver partes reconstruidas",
     toggle_cabin: "Abrir el interior",
     toggle_canopy: "Levantar la cúpula",
@@ -177,7 +204,16 @@ const UI = {
     load_btn: "モデルを回す",
     loading: "3Dモデルを読み込み中...",
     missing_model: "3Dファイルは現在書き出し中です。",
-    hint: "ドラッグで回転 · スクロール/ピンチで拡大 · 部品タップで詳細",
+    hint: "ドラッグ: 回転 · 右ドラッグ/Shift/矢印: 移動 · スクロール: 拡大",
+    nav_rotate: "回転モード",
+    nav_pan: "平行移動モード",
+    nav_up: "上へ移動",
+    nav_down: "下へ移動",
+    nav_left: "左へ移動",
+    nav_right: "右へ移動",
+    nav_reset: "視点をリセット",
+    nav_zin: "拡大",
+    nav_zout: "縮小",
     toggle_added: "復元・補完部分を表示",
     toggle_cabin: "内部を開く",
     toggle_canopy: "キャノピーを開く",
@@ -231,7 +267,16 @@ const UI = {
     load_btn: "모델 돌려 보기",
     loading: "3D 모델 불러오는 중...",
     missing_model: "3D 파일을 준비 중입니다.",
-    hint: "드래그하여 회전 · 스크롤/핀치로 확대 · 부품을 탭해 출처 확인",
+    hint: "드래그: 회전 · 우클릭/Shift/화살표: 이동 · 스크롤: 확대",
+    nav_rotate: "회전 모드",
+    nav_pan: "이동 모드",
+    nav_up: "위로 이동",
+    nav_down: "아래로 이동",
+    nav_left: "왼쪽으로 이동",
+    nav_right: "오른쪽으로 이동",
+    nav_reset: "시점 초기화",
+    nav_zin: "확대",
+    nav_zout: "축소",
     toggle_added: "복원된 부품 표시",
     toggle_cabin: "내부 열기",
     toggle_canopy: "덮개 열기",
@@ -285,7 +330,16 @@ const UI = {
     load_btn: "Покрутить модель",
     loading: "Загружаем 3D-модель...",
     missing_model: "3D-файл ещё выгружается — загляните чуть позже.",
-    hint: "Тяните для вращения · Колёсико/щипок — масштаб · Нажмите на деталь для справки",
+    hint: "Тяните: вращать · ПКМ / Shift / стрелки: сдвиг · Колёсико: масштаб",
+    nav_rotate: "Режим вращения",
+    nav_pan: "Режим сдвига (двигать мышью)",
+    nav_up: "Сдвинуть вверх",
+    nav_down: "Сдвинуть вниз",
+    nav_left: "Сдвинуть влево",
+    nav_right: "Сдвинуть вправо",
+    nav_reset: "Сбросить вид",
+    nav_zin: "Приблизить",
+    nav_zout: "Отдалить",
     toggle_added: "Показать реконструкцию",
     toggle_cabin: "Открыть разрез",
     toggle_canopy: "Поднять колпак",
@@ -339,7 +393,16 @@ const UI = {
     load_btn: "旋转查看模型",
     loading: "正在加载3D模型...",
     missing_model: "3D文件正在导出，请稍后查看。",
-    hint: "拖动旋转 · 滚轮/双指缩放 · 点击部件查看来源",
+    hint: "拖动旋转 · 右键/Shift/方向键平移 · 滚轮缩放",
+    nav_rotate: "旋转模式",
+    nav_pan: "平移模式",
+    nav_up: "向上移动",
+    nav_down: "向下移动",
+    nav_left: "向左移动",
+    nav_right: "向右移动",
+    nav_reset: "重置视角",
+    nav_zin: "放大",
+    nav_zout: "缩小",
     toggle_added: "显示复原部件",
     toggle_cabin: "打开内部剖面",
     toggle_canopy: "升起透明罩",
@@ -437,6 +500,9 @@ let hoveredMesh = null;
 let selectedMesh = null;
 let modelLoaded = false;
 let flyAnim = null;
+let dragMode = "rotate";
+let navHold = null;
+let viewportActive = false;
 let lastFrameTime = 0;
 
 const matOurs = new THREE.MeshStandardMaterial({ color: 0xff9f1c, emissive: 0x6b3b00, emissiveIntensity: 0.45, roughness: 0.45, metalness: 0.1 });
@@ -647,15 +713,26 @@ function updateReconMeter() {
   const pctEl = document.getElementById("meter-pct");
   const subEl = document.getElementById("meter-sub");
   if (pctEl) pctEl.textContent = `${oursPct}% ${t("meter_rec_short")}`;
-  if (subEl) subEl.textContent = `${docPct}% ${t("meter_doc_short")} · ${finPct}% ${t("meter_fin_short")} · ${oursPct}% ${t("meter_rec_short")}`;
+  if (subEl) {
+    const subParts = [`${docPct}% ${t("meter_doc_short")}`];
+    if (finPct > 0) subParts.push(`${finPct}% ${t("meter_fin_short")}`);
+    subParts.push(`${oursPct}% ${t("meter_rec_short")}`);
+    subEl.textContent = subParts.join(" · ");
+  }
   meter.title = `${t("meter_tip")} (${c.document + c.named} + ${c.finish} + ${c.ours} = ${total})`;
 
-  // Sync dynamic legend counts
-  const setTxt = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
-  setTxt("leg-ours", `${t("leg_ours_lbl")} (${c.ours})`);
-  setTxt("leg-named", `${t("leg_named_lbl")} (${c.named})`);
-  setTxt("leg-finish", `${t("leg_finish_lbl")} (${c.finish})`);
-  setTxt("leg-doc", `${t("leg_doc_lbl")} (${c.document})`);
+  // Sync dynamic legend counts & hide empty categories
+  const setPill = (id, text, count) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    const pill = el.closest(".pill");
+    if (pill) pill.style.display = count > 0 ? "" : "none";
+  };
+  setPill("leg-ours", `${t("leg_ours_lbl")} (${c.ours})`, c.ours);
+  setPill("leg-named", `${t("leg_named_lbl")} (${c.named})`, c.named);
+  setPill("leg-finish", `${t("leg_finish_lbl")} (${c.finish})`, c.finish);
+  setPill("leg-doc", `${t("leg_doc_lbl")} (${c.document})`, c.document);
 
   if (modelLoaded) meter.classList.add("visible");
 }
@@ -705,6 +782,14 @@ function disposeScene() {
   activeTourStop = null;
   modelLoaded = false;
   flyAnim = null;
+  navHold = null;
+  dragMode = "rotate";
+  const stageNav = document.getElementById("stage-nav");
+  if (stageNav) stageNav.classList.remove("visible");
+  const rBtn = document.getElementById("nav-mode-rotate");
+  const pBtn = document.getElementById("nav-mode-pan");
+  if (rBtn) rBtn.setAttribute("aria-pressed", "true");
+  if (pBtn) pBtn.setAttribute("aria-pressed", "false");
   state = { added: false, cabinOpen: false, showSizes: false, spinCentrifuge: false, laddersClosed: false };
 }
 
@@ -892,7 +977,7 @@ async function selectModel(model) {
         partsMap.set(key, r);
         const st = (r.state || "").toLowerCase();
         if (st === "cover" || st === "cut" || st === "ground") continue;
-        if (key.endsWith("_front") || key.endsWith("_cover") || key.endsWith("_cut") || key === "rk_cab_section" || key === "figure_1_80_m" || key === "figure_suit") continue;
+        if (/(cabin_front|wall_front|cab_front)$/.test(key) || key.endsWith("_cover") || key.endsWith("_cut") || key === "rk_cab_section" || key === "figure_1_80_m" || key === "figure_suit") continue;
         const cls = (r.class || "").toLowerCase();
         if (cls in counts) counts[cls] += 1;
       }
@@ -981,8 +1066,8 @@ function isCabinCoverMesh(mesh) {
   let cur = mesh;
   while (cur) {
     const n = cleanNodeName(cur.name);
-    if (cur.userData && (cur.userData.cabin_wall || cur.userData.cabin_front || cur.userData.removable_wall || cur.userData.role === "cabin_wall")) return true;
-    if (/(cabin_wall|cabin_front|cab_wall|wall_front|cutaway|removable|_shell_cut|_front$)/.test(n)) return true;
+    if (cur.userData && (cur.userData.cabin_wall || cur.userData.cabin_front || cur.userData.removable_wall || cur.userData.role === "cabin_wall" || cur.userData.state === "cover")) return true;
+    if (/(cabin_wall|cabin_front|cab_wall|wall_front|cutaway|removable|_cover$)/.test(n)) return true;
     cur = cur.parent;
   }
   return false;
@@ -1165,6 +1250,9 @@ function meshMatchesAnyPrefix(mesh, prefixes) {
 
 function applyVisualStates() {
   const cut = activeModel && activeModel.cutaway;
+  const keepClosed = (activeModel && activeModel.keepClosedPrefixes) || null;
+  const selectedKey = selectedMesh ? getMeshInfo(selectedMesh).key : null;
+  const hoveredKey = hoveredMesh ? getMeshInfo(hoveredMesh).key : null;
   for (const m of allMeshes) {
     if (bakedScaleMeshes.includes(m)) {
       m.visible = activeModel && activeModel.alwaysShowScale ? true : state.showSizes;
@@ -1174,7 +1262,9 @@ function applyVisualStates() {
       m.visible = true;
       continue;
     }
-    if (cut) {
+    if (keepClosed && meshMatchesAnyPrefix(m, keepClosed)) {
+      m.visible = !cabinSectionMeshes.includes(m);
+    } else if (cut) {
       const isOut = meshMatchesAnyPrefix(m, cut.outside);
       const isCutShell = meshMatchesAnyPrefix(m, cut.cutShell);
       const isRoomAny = meshMatchesAnyPrefix(m, cut.roomPrefix ? [cut.roomPrefix] : []);
@@ -1196,15 +1286,15 @@ function applyVisualStates() {
 
     const orig = originalMaterials.get(m);
     let baseMat = orig;
-    if (state.added) {
-      const info = getMeshInfo(m);
+    const info = (state.added || selectedKey || hoveredKey) ? getMeshInfo(m) : null;
+    if (state.added && info) {
       if (info.cls === "ours") baseMat = matOurs;
       else if (info.cls === "named") baseMat = matNamed;
       else baseMat = matDim;
     }
 
-    const isPinned = selectedMesh === m;
-    const isHovered = hoveredMesh === m;
+    const isPinned = Boolean(selectedKey && info && info.key === selectedKey);
+    const isHovered = Boolean(hoveredKey && info && info.key === hoveredKey);
     const isTourHit = activeTourStop && meshMatchesTour(m, activeTourStop);
     if (isPinned || isTourHit) m.material = getHighlightMaterial(baseMat, true);
     else if (isHovered) m.material = getHighlightMaterial(baseMat, false);
@@ -1442,6 +1532,8 @@ function loadActiveModel3D() {
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.07;
+  controls.screenSpacePanning = true;
+  applyDragMode();
 
   const loader = new GLTFLoader();
   const draco = new DRACOLoader();
@@ -1458,6 +1550,17 @@ function loadActiveModel3D() {
 
       modelRoot.traverse((obj) => {
         const cn = cleanNodeName(obj.name);
+        if (obj.isMesh && /marking/i.test(obj.name) && obj.material) {
+          const fixMark = (mt) => {
+            if (!mt || typeof mt.clone !== "function") return mt;
+            const c = mt.clone();
+            c.polygonOffset = true;
+            c.polygonOffsetFactor = -8;
+            c.polygonOffsetUnits = -8;
+            return c;
+          };
+          obj.material = Array.isArray(obj.material) ? obj.material.map(fixMark) : fixMark(obj.material);
+        }
         if (cn === "hab_centrifuge_rotor") centrifugeRotor = obj;
         if (cn === "hab_centrifuge_counterweight") centrifugeCounter = obj;
         if (m.hinge && cn === m.hinge.node.toLowerCase()) {
@@ -1553,6 +1656,8 @@ function loadActiveModel3D() {
       renderRoomButtons();
       document.getElementById("stage-hint").style.display = "block";
       document.getElementById("stage-hud").style.display = "block";
+      const stageNav = document.getElementById("stage-nav");
+      if (stageNav) stageNav.classList.add("visible");
       document.getElementById("poster-layer").style.display = "none";
       updateReconMeter();
 
@@ -1609,7 +1714,7 @@ function loadActiveModel3D() {
         const hit = pickMeshAt(e.clientX, e.clientY);
         if (hit !== hoveredMesh) {
           hoveredMesh = hit;
-          renderer.domElement.style.cursor = hit ? "pointer" : "grab";
+          renderer.domElement.style.cursor = hit ? "pointer" : (dragMode === "pan" ? "move" : "grab");
           applyVisualStates();
           refreshInspector();
         }
@@ -1617,7 +1722,7 @@ function loadActiveModel3D() {
       renderer.domElement.addEventListener("pointerleave", () => {
         if (hoveredMesh) {
           hoveredMesh = null;
-          renderer.domElement.style.cursor = "grab";
+          renderer.domElement.style.cursor = dragMode === "pan" ? "move" : "grab";
           applyVisualStates();
           refreshInspector();
         }
@@ -1629,7 +1734,8 @@ function loadActiveModel3D() {
         if (hit) {
           activeTourStop = null;
           syncTourButtonsUI();
-          selectedMesh = selectedMesh === hit ? null : hit;
+          const samePart = selectedMesh && getMeshInfo(selectedMesh).key === getMeshInfo(hit).key;
+          selectedMesh = samePart ? null : hit;
         } else {
           selectedMesh = null;
           activeTourStop = null;
@@ -1666,6 +1772,10 @@ function loadActiveModel3D() {
           controls.target.lerpVectors(flyAnim.startTarget, flyAnim.endTarget, ease);
           if (raw >= 1) flyAnim = null;
         }
+        if (navHold) {
+          if (navHold.pan) panCameraScreen(navHold.pan[0] * dt * 0.72, navHold.pan[1] * dt * 0.72);
+          if (navHold.zoom) zoomCameraFactor(Math.pow(navHold.zoom, dt * 3.2));
+        }
         controls.update();
         renderer.render(scene, camera);
         if (state.showSizes) projectSizeLabels();
@@ -1685,6 +1795,65 @@ function loadActiveModel3D() {
       loadBtn.disabled = false;
     }
   );
+}
+
+function applyDragMode() {
+  if (!controls) return;
+  const isPan = dragMode === "pan";
+  controls.mouseButtons.LEFT = isPan ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+  controls.touches.ONE = isPan ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+  if (renderer && renderer.domElement) {
+    renderer.domElement.style.cursor = isPan ? "move" : "grab";
+  }
+  const rBtn = document.getElementById("nav-mode-rotate");
+  const pBtn = document.getElementById("nav-mode-pan");
+  if (rBtn) rBtn.setAttribute("aria-pressed", String(!isPan));
+  if (pBtn) pBtn.setAttribute("aria-pressed", String(isPan));
+}
+
+function panCameraScreen(dxFrac, dyFrac) {
+  if (!camera || !controls) return;
+  flyAnim = null;
+  const dist = Math.max(0.4, camera.position.distanceTo(controls.target));
+  camera.updateMatrix();
+  const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+  const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+  const offset = new THREE.Vector3()
+    .addScaledVector(right, dxFrac * dist)
+    .addScaledVector(up, dyFrac * dist);
+  camera.position.add(offset);
+  controls.target.add(offset);
+}
+
+function zoomCameraFactor(scale) {
+  if (!camera || !controls) return;
+  flyAnim = null;
+  const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+  const curDist = dir.length();
+  const minD = controls.minDistance || 0.25;
+  const maxD = controls.maxDistance || 400;
+  const nextDist = Math.min(maxD, Math.max(minD, curDist * scale));
+  dir.setLength(nextDist);
+  camera.position.copy(controls.target).add(dir);
+}
+
+function updateNavTooltips() {
+  const setTip = (sel, key) => {
+    const el = document.querySelector(sel);
+    if (el && UI[currentLang][key]) {
+      el.title = UI[currentLang][key];
+      el.setAttribute("aria-label", UI[currentLang][key]);
+    }
+  };
+  setTip("#nav-mode-rotate", "nav_rotate");
+  setTip("#nav-mode-pan", "nav_pan");
+  setTip('[data-pan="up"]', "nav_up");
+  setTip('[data-pan="down"]', "nav_down");
+  setTip('[data-pan="left"]', "nav_left");
+  setTip('[data-pan="right"]', "nav_right");
+  setTip("#nav-reset", "nav_reset");
+  setTip('[data-zoom="in"]', "nav_zin");
+  setTip('[data-zoom="out"]', "nav_zout");
 }
 
 function toggleReconstructedMode() {
@@ -1709,6 +1878,7 @@ function setLang(code) {
     b.setAttribute("aria-pressed", String(b.dataset.lang === currentLang));
   });
   try { localStorage.setItem("sm_lang", currentLang); } catch (_) {}
+  updateNavTooltips();
   renderTabs();
   renderModelCopy();
 }
@@ -1784,6 +1954,61 @@ async function init() {
 
   document.getElementById("insp-clear").addEventListener("click", clearSelection);
   document.getElementById("hud-clear").addEventListener("click", clearSelection);
+
+  // On-canvas 3D camera navigation pad (rotate/pan toggle, D-pad, zoom, reset, keyboard)
+  const navRotBtn = document.getElementById("nav-mode-rotate");
+  const navPanBtn = document.getElementById("nav-mode-pan");
+  if (navRotBtn) navRotBtn.addEventListener("click", () => { dragMode = "rotate"; applyDragMode(); });
+  if (navPanBtn) navPanBtn.addEventListener("click", () => { dragMode = "pan"; applyDragMode(); });
+  const navResetBtn = document.getElementById("nav-reset");
+  if (navResetBtn) navResetBtn.addEventListener("click", () => { if (modelLoaded) setCameraView("whole"); });
+
+  const panVectors = { up: [0, 1], down: [0, -1], left: [-1, 0], right: [1, 0] };
+  const stopNavHold = () => { navHold = null; };
+  window.addEventListener("pointerup", stopNavHold);
+  window.addEventListener("pointercancel", stopNavHold);
+  window.addEventListener("blur", stopNavHold);
+
+  document.querySelectorAll(".stage-nav [data-pan]").forEach((btn) => {
+    const vec = panVectors[btn.dataset.pan];
+    if (!vec) return;
+    btn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (!modelLoaded) return;
+      panCameraScreen(vec[0] * 0.12, vec[1] * 0.12);
+      navHold = { pan: vec };
+    });
+    btn.addEventListener("pointerleave", stopNavHold);
+  });
+
+  document.querySelectorAll(".stage-nav [data-zoom]").forEach((btn) => {
+    const fac = btn.dataset.zoom === "in" ? 0.82 : 1.22;
+    btn.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (!modelLoaded) return;
+      zoomCameraFactor(fac);
+      navHold = { zoom: fac };
+    });
+    btn.addEventListener("pointerleave", stopNavHold);
+  });
+
+  const vp = document.querySelector(".viewport");
+  if (vp) {
+    vp.addEventListener("pointerenter", () => { viewportActive = true; });
+    vp.addEventListener("pointerleave", () => { viewportActive = false; });
+  }
+  window.addEventListener("keydown", (e) => {
+    if (!modelLoaded || !viewportActive) return;
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    const k = e.key;
+    if (k === "ArrowLeft" || k === "a" || k === "A") { e.preventDefault(); panCameraScreen(-0.14, 0); }
+    else if (k === "ArrowRight" || k === "d" || k === "D") { e.preventDefault(); panCameraScreen(0.14, 0); }
+    else if (k === "ArrowUp" || k === "w" || k === "W") { e.preventDefault(); panCameraScreen(0, 0.14); }
+    else if (k === "ArrowDown" || k === "s" || k === "S") { e.preventDefault(); panCameraScreen(0, -0.14); }
+    else if (k === "+" || k === "=") { e.preventDefault(); zoomCameraFactor(0.84); }
+    else if (k === "-" || k === "_") { e.preventDefault(); zoomCameraFactor(1.19); }
+    else if (k === "0") { e.preventDefault(); setCameraView("whole"); }
+  });
 
   document.querySelectorAll(".cam-btn[data-view]").forEach((b) => {
     b.addEventListener("click", () => {

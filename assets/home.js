@@ -1,5 +1,5 @@
 // Star Meridian — 7-language Homepage Catalog & Multi-Filter Engine (v2)
-const CATALOG_URL = "./catalog.json?v=21";
+const CATALOG_URL = "./catalog.json?v=22";
 
 const UI = {
   en: {
@@ -559,7 +559,10 @@ function renderModelsView(host, models) {
       bar.innerHTML = `<span class="recon-seg doc" style="width:${pcts.docW.toFixed(1)}%"></span><span class="recon-seg named" style="width:${pcts.namedW.toFixed(1)}%"></span><span class="recon-seg finish" style="width:${pcts.finW.toFixed(1)}%"></span><span class="recon-seg ours" style="width:${pcts.oursW.toFixed(1)}%"></span>`;
       const lbl = document.createElement("span");
       lbl.className = "mini-recon-label";
-      lbl.textContent = `${pcts.docPct}% ${t("recon_docs")} · ${pcts.finPct}% ${t("recon_fin")} · ${pcts.oursPct}% ${t("recon_ours")}`;
+      const recParts = [`${pcts.docPct}% ${t("recon_docs")}`];
+      if (pcts.finPct > 0) recParts.push(`${pcts.finPct}% ${t("recon_fin")}`);
+      recParts.push(`${pcts.oursPct}% ${t("recon_ours")}`);
+      lbl.textContent = recParts.join(" · ");
       rw.append(bar, lbl);
       body.appendChild(rw);
     }

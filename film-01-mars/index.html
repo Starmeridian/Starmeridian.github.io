@@ -6,7 +6,7 @@
   <title>Why Aren't We on Mars Yet? — Star Meridian 3D Models</title>
   <meta name="description" content="Interactive 3D engineering models behind Star Meridian's Mars documentary: NASA MAV 2022, ESA 2004 Mars Ship & standing Mars House, dimension checks, and sources.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../assets/style.css?v=21">
+  <link rel="stylesheet" href="../assets/style.css?v=22">
   <script type="importmap">
   {
     "imports": {
@@ -87,6 +87,24 @@
             </div>
             <p class="hud-desc" id="hud-desc"></p>
             <div class="hud-meta" id="hud-meta"></div>
+          </div>
+        </div>
+
+        <div class="stage-nav" id="stage-nav" aria-label="3D camera controls">
+          <div class="nav-mode-row">
+            <button class="nav-btn nav-btn-mode" id="nav-mode-rotate" type="button" aria-pressed="true" title="Rotate (drag)">↻</button>
+            <button class="nav-btn nav-btn-mode" id="nav-mode-pan" type="button" aria-pressed="false" title="Move / Pan (drag)">✥</button>
+          </div>
+          <div class="nav-dpad">
+            <button class="nav-btn nav-btn-up" data-pan="up" type="button" title="Move up">▲</button>
+            <button class="nav-btn nav-btn-left" data-pan="left" type="button" title="Move left">◀</button>
+            <button class="nav-btn nav-btn-reset" id="nav-reset" type="button" title="Reset view">⌂</button>
+            <button class="nav-btn nav-btn-right" data-pan="right" type="button" title="Move right">▶</button>
+            <button class="nav-btn nav-btn-down" data-pan="down" type="button" title="Move down">▼</button>
+          </div>
+          <div class="nav-zoom-row">
+            <button class="nav-btn" data-zoom="out" type="button" title="Zoom out">−</button>
+            <button class="nav-btn" data-zoom="in" type="button" title="Zoom in">+</button>
           </div>
         </div>
 
@@ -221,7 +239,7 @@
     </div>
   </footer>
 
-  <script type="module" src="../assets/film-viewer.js?v=21"></script>
+  <script type="module" src="../assets/film-viewer.js?v=22"></script>
   <script data-goatcounter="https://starmeridian.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
