@@ -418,8 +418,10 @@ function renderFilmsView(host, models) {
     const card = document.createElement("section");
     card.className = "hub-card";
 
-    const media = document.createElement("div");
+    const filmHref = `${film.pageUrl}${previewSuffix}${fModels[0].hash}`;
+    const media = document.createElement("a");
     media.className = "hub-preview";
+    media.href = filmHref;
     const img = document.createElement("img");
     img.src = film.preview;
     img.alt = loc(film.title);
@@ -435,7 +437,11 @@ function renderFilmsView(host, models) {
 
     const h2 = document.createElement("h2");
     h2.style.cssText = "margin:0 0 8px; font-size:24px; line-height:1.25;";
-    h2.textContent = loc(film.title);
+    const h2Link = document.createElement("a");
+    h2Link.className = "card-title-link";
+    h2Link.href = filmHref;
+    h2Link.textContent = loc(film.title);
+    h2.appendChild(h2Link);
 
     const desc = document.createElement("p");
     desc.style.cssText = "margin:0; color:var(--muted); font-size:14.5px;";
@@ -515,11 +521,13 @@ function renderModelsView(host, models) {
   const previewSuffix = previewAll ? "?preview=all" : "";
 
   for (const m of filtered) {
+    const modelHref = `${m.pageUrl}${previewSuffix}${m.hash}`;
     const card = document.createElement("article");
     card.className = "model-card";
 
-    const media = document.createElement("div");
+    const media = document.createElement("a");
     media.className = "model-card-media";
+    media.href = modelHref;
     const img = document.createElement("img");
     img.src = m.preview;
     img.alt = loc(m.cardTitle);
@@ -542,7 +550,11 @@ function renderModelsView(host, models) {
 
     const title = document.createElement("h2");
     title.className = "model-card-title";
-    title.textContent = loc(m.cardTitle);
+    const titleLink = document.createElement("a");
+    titleLink.className = "card-title-link";
+    titleLink.href = modelHref;
+    titleLink.textContent = loc(m.cardTitle);
+    title.appendChild(titleLink);
 
     const desc = document.createElement("p");
     desc.className = "model-card-desc";

@@ -1588,13 +1588,40 @@ footer a::after {
   display: grid;
   place-items: center;
   overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
-.model-card-media img {
+.model-card-media img,
+a.hub-preview img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   background: #07090e;
+  transition: transform 0.24s ease;
+}
+
+a.hub-preview {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+a.model-card-media:hover img,
+a.hub-preview:hover img {
+  transform: scale(1.03);
+}
+
+.card-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+
+.card-title-link:hover {
+  color: var(--gold);
 }
 
 .model-card-badges {
@@ -1607,6 +1634,13 @@ footer a::after {
   justify-content: space-between;
   gap: 6px;
   pointer-events: none;
+}
+
+.model-card-badges .nature-badge,
+.model-card-badges .type-badge {
+  background: rgba(11, 14, 21, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .model-card-body {
