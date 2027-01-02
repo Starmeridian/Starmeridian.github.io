@@ -1,5 +1,5 @@
 // Star Meridian — 7-language Homepage Catalog & Multi-Filter Engine (v2)
-const CATALOG_URL = "./catalog.json?v=25";
+const CATALOG_URL = "./catalog.json?v=27";
 
 const UI = {
   en: {
@@ -26,6 +26,7 @@ const UI = {
     films_count: "films",
     film_singular: "film",
     recon_docs: "docs",
+    recon_named: "named",
     recon_fin: "finish",
     recon_ours: "reconstructed",
     soon_badge: "In preparation",
@@ -63,6 +64,7 @@ const UI = {
     films_count: "Filme",
     film_singular: "Film",
     recon_docs: "Doku",
+    recon_named: "erwähnt",
     recon_fin: "Detail",
     recon_ours: "rekonstruiert",
     soon_badge: "In Vorbereitung",
@@ -100,6 +102,7 @@ const UI = {
     films_count: "filmes",
     film_singular: "filme",
     recon_docs: "docs",
+    recon_named: "citado",
     recon_fin: "acabado",
     recon_ours: "reconstruido",
     soon_badge: "En preparación",
@@ -137,6 +140,7 @@ const UI = {
     films_count: "作品",
     film_singular: "作品",
     recon_docs: "資料",
+    recon_named: "記載のみ",
     recon_fin: "仕上げ",
     recon_ours: "復元",
     soon_badge: "準備中",
@@ -174,6 +178,7 @@ const UI = {
     films_count: "편",
     film_singular: "편",
     recon_docs: "문서",
+    recon_named: "언급",
     recon_fin: "마감",
     recon_ours: "복원",
     soon_badge: "준비 중",
@@ -211,6 +216,7 @@ const UI = {
     films_count: "фильмов",
     film_singular: "фильм",
     recon_docs: "док.",
+    recon_named: "по тексту",
     recon_fin: "отделка",
     recon_ours: "реконструкция",
     soon_badge: "Готовится",
@@ -248,6 +254,7 @@ const UI = {
     films_count: "部影片",
     film_singular: "部影片",
     recon_docs: "文献",
+    recon_named: "仅提及",
     recon_fin: "细节",
     recon_ours: "复原",
     soon_badge: "制作中",
@@ -268,7 +275,7 @@ const NATURES = ["all", "real", "concept", "scifi"];
 
 let lang = "en";
 let catalog = { films: [], models: [] };
-let viewMode = "films";
+let viewMode = "models";
 let activeCat = "all";
 let activeNature = "all";
 const previewAll = new URLSearchParams(window.location.search).get("preview") === "all";
@@ -305,7 +312,8 @@ function computePcts(c) {
   const total = (c.document || 0) + (c.named || 0) + (c.finish || 0) + (c.ours || 0);
   if (!total) return null;
   const exact = [
-    (((c.document || 0) + (c.named || 0)) / total) * 100,
+    ((c.document || 0) / total) * 100,
+    ((c.named || 0) / total) * 100,
     ((c.finish || 0) / total) * 100,
     ((c.ours || 0) / total) * 100
   ];
@@ -319,8 +327,9 @@ function computePcts(c) {
     finW: ((c.finish || 0) / total) * 100,
     oursW: ((c.ours || 0) / total) * 100,
     docPct: floors[0],
-    finPct: floors[1],
-    oursPct: floors[2]
+    namedPct: floors[1],
+    finPct: floors[2],
+    oursPct: floors[3]
   };
 }
 
@@ -571,9 +580,11 @@ function renderModelsView(host, models) {
       bar.innerHTML = `<span class="recon-seg doc" style="width:${pcts.docW.toFixed(1)}%"></span><span class="recon-seg named" style="width:${pcts.namedW.toFixed(1)}%"></span><span class="recon-seg finish" style="width:${pcts.finW.toFixed(1)}%"></span><span class="recon-seg ours" style="width:${pcts.oursW.toFixed(1)}%"></span>`;
       const lbl = document.createElement("span");
       lbl.className = "mini-recon-label";
-      const recParts = [`${pcts.docPct}% ${t("recon_docs")}`];
+      const recParts = [];
+      if (pcts.docPct > 0) recParts.push(`${pcts.docPct}% ${t("recon_docs")}`);
+      if (pcts.namedPct > 0) recParts.push(`${pcts.namedPct}% ${t("recon_named")}`);
       if (pcts.finPct > 0) recParts.push(`${pcts.finPct}% ${t("recon_fin")}`);
-      recParts.push(`${pcts.oursPct}% ${t("recon_ours")}`);
+      if (pcts.oursPct > 0) recParts.push(`${pcts.oursPct}% ${t("recon_ours")}`);
       lbl.textContent = recParts.join(" · ");
       rw.append(bar, lbl);
       body.appendChild(rw);
@@ -641,7 +652,8 @@ function setLang(code) {
 
 async function init() {
   const params = new URLSearchParams(window.location.search);
-  if (params.get("view") === "models") viewMode = "models";
+  if (params.get("view") === "films") viewMode = "films";
+  else if (params.get("view") === "models") viewMode = "models";
   if (params.get("cat") && CATS.includes(params.get("cat"))) activeCat = params.get("cat");
   if (params.get("nature") && NATURES.includes(params.get("nature"))) activeNature = params.get("nature");
 

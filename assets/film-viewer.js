@@ -6,7 +6,7 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const CATALOG_URL = document.body.dataset.catalog || "../catalog.json?v=25";
+const CATALOG_URL = document.body.dataset.catalog || "../catalog.json?v=27";
 const HORIZON_PDF_URL = "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB479/docs/EBB-Moon01A_sm.pdf";
 
 const UI = {
@@ -41,6 +41,7 @@ const UI = {
     meter_title: "Source fidelity",
     meter_rec_short: "reconstructed",
     meter_doc_short: "docs",
+    meter_named_short: "named",
     meter_fin_short: "finish",
     meter_tip: "Click to highlight reconstructed parts",
     cam_label: "View:",
@@ -105,6 +106,7 @@ const UI = {
     meter_title: "Quellenbasis",
     meter_rec_short: "rekonstruiert",
     meter_doc_short: "Doku",
+    meter_named_short: "erwähnt",
     meter_fin_short: "Detail",
     meter_tip: "Klicken, um rekonstruierte Teile hervorzuheben",
     cam_label: "Ansicht:",
@@ -169,6 +171,7 @@ const UI = {
     meter_title: "Base documental",
     meter_rec_short: "reconstruido",
     meter_doc_short: "docs",
+    meter_named_short: "citado",
     meter_fin_short: "acabado",
     meter_tip: "Haz clic para resaltar las partes reconstruidas",
     cam_label: "Vista:",
@@ -233,6 +236,7 @@ const UI = {
     meter_title: "出典内訳",
     meter_rec_short: "復元",
     meter_doc_short: "資料",
+    meter_named_short: "記載のみ",
     meter_fin_short: "仕上げ",
     meter_tip: "クリックして復元部品を強調表示",
     cam_label: "視点:",
@@ -297,6 +301,7 @@ const UI = {
     meter_title: "출처 비율",
     meter_rec_short: "복원",
     meter_doc_short: "문서",
+    meter_named_short: "언급",
     meter_fin_short: "마감",
     meter_tip: "클릭하여 복원된 부품 강조",
     cam_label: "시점:",
@@ -361,6 +366,7 @@ const UI = {
     meter_title: "Документальность",
     meter_rec_short: "реконструкция",
     meter_doc_short: "док.",
+    meter_named_short: "по тексту",
     meter_fin_short: "отделка",
     meter_tip: "Нажмите, чтобы подсветить восстановленные детали",
     cam_label: "Вид:",
@@ -425,6 +431,7 @@ const UI = {
     meter_title: "文献依据",
     meter_rec_short: "复原",
     meter_doc_short: "文献",
+    meter_named_short: "仅提及",
     meter_fin_short: "细节",
     meter_tip: "点击高亮显示复原部件",
     cam_label: "视角：",
@@ -730,7 +737,8 @@ function updateReconMeter() {
   setW("seg-ours", c.ours);
 
   const exact = [
-    ((c.document + c.named) / total) * 100,
+    (c.document / total) * 100,
+    (c.named / total) * 100,
     (c.finish / total) * 100,
     (c.ours / total) * 100
   ];
@@ -738,18 +746,20 @@ function updateReconMeter() {
   const rem = 100 - floors.reduce((a, b) => a + b, 0);
   const order = exact.map((v, i) => ({ i, frac: v - floors[i] })).sort((a, b) => b.frac - a.frac);
   for (let k = 0; k < rem; k++) floors[order[k].i] += 1;
-  const [docPct, finPct, oursPct] = floors;
+  const [docPct, namedPct, finPct, oursPct] = floors;
 
   const pctEl = document.getElementById("meter-pct");
   const subEl = document.getElementById("meter-sub");
   if (pctEl) pctEl.textContent = `${oursPct}% ${t("meter_rec_short")}`;
   if (subEl) {
-    const subParts = [`${docPct}% ${t("meter_doc_short")}`];
+    const subParts = [];
+    if (docPct > 0) subParts.push(`${docPct}% ${t("meter_doc_short")}`);
+    if (namedPct > 0) subParts.push(`${namedPct}% ${t("meter_named_short")}`);
     if (finPct > 0) subParts.push(`${finPct}% ${t("meter_fin_short")}`);
-    subParts.push(`${oursPct}% ${t("meter_rec_short")}`);
+    if (oursPct > 0) subParts.push(`${oursPct}% ${t("meter_rec_short")}`);
     subEl.textContent = subParts.join(" · ");
   }
-  meter.title = `${t("meter_tip")} (${c.document + c.named} + ${c.finish} + ${c.ours} = ${total})`;
+  meter.title = `${t("meter_tip")} (${c.document} + ${c.named} + ${c.finish} + ${c.ours} = ${total})`;
 
   // Sync dynamic legend counts & hide empty categories
   const setPill = (id, text, count) => {
