@@ -500,8 +500,12 @@ let hoveredMesh = null;
 let selectedMesh = null;
 let modelLoaded = false;
 let flyAnim = null;
+let panBounds = null;
 let dragMode = "rotate";
 let navHold = null;
+let panVelX = 0;
+let panVelY = 0;
+let zoomVel = 0;
 let viewportActive = false;
 let lastFrameTime = 0;
 
@@ -782,7 +786,11 @@ function disposeScene() {
   activeTourStop = null;
   modelLoaded = false;
   flyAnim = null;
+  panBounds = null;
   navHold = null;
+  panVelX = 0;
+  panVelY = 0;
+  zoomVel = 0;
   dragMode = "rotate";
   const stageNav = document.getElementById("stage-nav");
   if (stageNav) stageNav.classList.remove("visible");
@@ -1607,8 +1615,16 @@ function loadActiveModel3D() {
       modelBox.getSize(modelSize);
 
       const maxDim = Math.max(modelSize.x, modelSize.y, modelSize.z);
-      controls.minDistance = Math.max(0.8, maxDim * 0.05);
+      controls.minDistance = Math.max(0.8, Math.min(2.2, maxDim * 0.04));
       controls.maxDistance = Math.max(42, maxDim * 3.2);
+      panBounds = modelBox.clone();
+      const panPad = new THREE.Vector3(
+        Math.max(0.6, modelSize.x * 0.08),
+        Math.max(0.6, modelSize.y * 0.12),
+        Math.max(0.6, modelSize.z * 0.12)
+      );
+      panBounds.min.sub(panPad);
+      panBounds.max.add(panPad);
       cabinLight.position.set(modelCenter.x, modelCenter.y + modelSize.y * 0.25, modelCenter.z + 0.25);
 
       const sr = Math.max(9, maxDim * 1.1);
@@ -1772,11 +1788,36 @@ function loadActiveModel3D() {
           controls.target.lerpVectors(flyAnim.startTarget, flyAnim.endTarget, ease);
           if (raw >= 1) flyAnim = null;
         }
-        if (navHold) {
-          if (navHold.pan) panCameraScreen(navHold.pan[0] * dt * 0.72, navHold.pan[1] * dt * 0.72);
-          if (navHold.zoom) zoomCameraFactor(Math.pow(navHold.zoom, dt * 3.2));
+        if (navHold && navHold.pan) {
+          const blend = Math.min(1, dt * 8);
+          panVelX += (navHold.pan[0] * 0.26 - panVelX) * blend;
+          panVelY += (navHold.pan[1] * 0.26 - panVelY) * blend;
+        } else if (Math.abs(panVelX) > 1e-4 || Math.abs(panVelY) > 1e-4) {
+          const decay = Math.exp(-12 * dt);
+          panVelX *= decay;
+          panVelY *= decay;
+        } else {
+          panVelX = 0;
+          panVelY = 0;
         }
+        if (Math.abs(panVelX) > 1e-4 || Math.abs(panVelY) > 1e-4) {
+          panCameraScreen(panVelX * dt, panVelY * dt);
+        }
+
+        if (navHold && navHold.zoomDir) {
+          const blend = Math.min(1, dt * 8);
+          zoomVel += (navHold.zoomDir * 0.55 - zoomVel) * blend;
+        } else if (Math.abs(zoomVel) > 1e-4) {
+          zoomVel *= Math.exp(-12 * dt);
+        } else {
+          zoomVel = 0;
+        }
+        if (Math.abs(zoomVel) > 1e-4) {
+          zoomCameraFactor(Math.exp(zoomVel * dt));
+        }
+
         controls.update();
+        if (!flyAnim) clampTargetToModel();
         renderer.render(scene, camera);
         if (state.showSizes) projectSizeLabels();
       };
@@ -1811,6 +1852,16 @@ function applyDragMode() {
   if (pBtn) pBtn.setAttribute("aria-pressed", String(isPan));
 }
 
+function clampTargetToModel() {
+  if (!controls || !camera || !panBounds) return;
+  const clamped = controls.target.clone().clamp(panBounds.min, panBounds.max);
+  if (!clamped.equals(controls.target)) {
+    const delta = clamped.sub(controls.target);
+    controls.target.add(delta);
+    camera.position.add(delta);
+  }
+}
+
 function panCameraScreen(dxFrac, dyFrac) {
   if (!camera || !controls) return;
   flyAnim = null;
@@ -1823,6 +1874,7 @@ function panCameraScreen(dxFrac, dyFrac) {
     .addScaledVector(up, dyFrac * dist);
   camera.position.add(offset);
   controls.target.add(offset);
+  clampTargetToModel();
 }
 
 function zoomCameraFactor(scale) {
@@ -1975,19 +2027,22 @@ async function init() {
     btn.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       if (!modelLoaded) return;
-      panCameraScreen(vec[0] * 0.12, vec[1] * 0.12);
+      flyAnim = null;
+      panVelX = vec[0] * 0.16;
+      panVelY = vec[1] * 0.16;
       navHold = { pan: vec };
     });
     btn.addEventListener("pointerleave", stopNavHold);
   });
 
   document.querySelectorAll(".stage-nav [data-zoom]").forEach((btn) => {
-    const fac = btn.dataset.zoom === "in" ? 0.82 : 1.22;
+    const dir = btn.dataset.zoom === "in" ? -1 : 1;
     btn.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       if (!modelLoaded) return;
-      zoomCameraFactor(fac);
-      navHold = { zoom: fac };
+      flyAnim = null;
+      zoomVel = dir * 0.30;
+      navHold = { zoomDir: dir };
     });
     btn.addEventListener("pointerleave", stopNavHold);
   });
@@ -2001,12 +2056,12 @@ async function init() {
     if (!modelLoaded || !viewportActive) return;
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     const k = e.key;
-    if (k === "ArrowLeft" || k === "a" || k === "A") { e.preventDefault(); panCameraScreen(-0.14, 0); }
-    else if (k === "ArrowRight" || k === "d" || k === "D") { e.preventDefault(); panCameraScreen(0.14, 0); }
-    else if (k === "ArrowUp" || k === "w" || k === "W") { e.preventDefault(); panCameraScreen(0, 0.14); }
-    else if (k === "ArrowDown" || k === "s" || k === "S") { e.preventDefault(); panCameraScreen(0, -0.14); }
-    else if (k === "+" || k === "=") { e.preventDefault(); zoomCameraFactor(0.84); }
-    else if (k === "-" || k === "_") { e.preventDefault(); zoomCameraFactor(1.19); }
+    if (k === "ArrowLeft" || k === "a" || k === "A") { e.preventDefault(); panVelX = -0.32; }
+    else if (k === "ArrowRight" || k === "d" || k === "D") { e.preventDefault(); panVelX = 0.32; }
+    else if (k === "ArrowUp" || k === "w" || k === "W") { e.preventDefault(); panVelY = 0.32; }
+    else if (k === "ArrowDown" || k === "s" || k === "S") { e.preventDefault(); panVelY = -0.32; }
+    else if (k === "+" || k === "=") { e.preventDefault(); zoomVel = -0.55; }
+    else if (k === "-" || k === "_") { e.preventDefault(); zoomVel = 0.55; }
     else if (k === "0") { e.preventDefault(); setCameraView("whole"); }
   });
 
