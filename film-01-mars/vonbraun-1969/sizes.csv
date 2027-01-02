@@ -1,0 +1,29 @@
+size,"NASA, m",how we know,where,"our model, m","difference, %",over 3 %,note
+"whole ship, length",82.30,printed,"p. 12, 270 ft",82.30,+0.0,,
+"three stages, width",30.48,printed,"p. 12, 100 ft",30.48,+0.0,,
+"nuclear stage, length",48.77,printed,"p. 12, 160 ft",48.77,+0.0,,
+"crew spacecraft, length",33.53,printed,"p. 12, 110 ft",33.53,+0.0,,
+"lander, height",7.60 ± 0.5,measured on a slide,p. 50,7.60,+0.0,,
+"lander, base",9.14,printed,"p. 23, 30 ft",9.14,+0.0,,
+"nuclear stage, diameter",10.06,printed,"p. 12, 33 ft",10.06,+0.0,,
+"crew spacecraft, narrow part, diameter",6.71,printed,"p. 12, 22 ft",6.71,+0.0,,
+"crew spacecraft, wide front, diameter",10.06,printed,"p. 12, 33 ft",10.06,+0.0,,
+"engine nozzle, exit",2.40 ± 0.4,measured on a slide,"p. 14, 52",2.46,+2.6,,
+"engine with nozzle, length",7.60 ± 0.8,measured on a slide,"p. 14, 52",7.60,+0.0,,
+"engine, cylinder, diameter",2.00 ± 0.5,measured on a slide,"p. 14, 18, 54",2.00,+0.0,,
+"round tanks at the engine, diameter",1.50 ± 0.5,measured on a slide,"p. 14, 16, 54",1.50,+0.0,,
+"ribbed cone, length",7.70 ± 1,measured on a slide,"p. 14, 52",7.70,+0.0,,
+"narrow part, length",16.50 ± 1,measured on a slide,"p. 12, 14, 38, 50",16.53,+0.2,,
+"widening part, length",11.50 ± 1.7,measured on a slide,"p. 12, 14, 38, 50",11.50,+0.0,,
+"front cylinder, length",5.50 ± 1.5,measured on a slide,"p. 12, 14, 38, 50",5.50,+0.0,,
+"letters USA, height",3.20 ± 0.4,measured on a slide,p. 14,3.20,+0.0,,
+"living module, length",13.50 ± 1,measured on a slide,p. 14,13.50,+0.0,,
+"living module, diameter",6.30 ± 0.2,measured on a slide,p. 14,6.30,+0.0,,
+"second deck, floor to floor",2.90 ± 0.3,measured on a slide,p. 14,2.90,+0.0,,
+"third deck, floor to floor",2.90 ± 0.3,measured on a slide,p. 14,2.90,+0.0,,
+"fourth deck, floor to top of the module",3.20 ± 0.5,measured on a slide,p. 14,3.10,-3.2,yes,inside the error of the drawing
+"first deck, bottom of the module to next floor",4.50 ± 0.5,measured on a slide,p. 14,4.60,+2.3,,
+"biological laboratory, diameter",2.70 ± 0.2,measured on a slide,p. 14,2.70,+0.0,,
+"biological laboratory, length",3.20 ± 1,measured on a slide,p. 14,2.97,-7.2,yes,inside the error of the drawing
+"shelter, outer diameter",,our own choice,,3.06,,,wanted 3.00 m
+"shelter, height",,our own choice,,2.10,,,wanted 2.10 m

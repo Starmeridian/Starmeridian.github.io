@@ -1,0 +1,134 @@
+{
+  "stops": [
+    {
+      "id": "stages",
+      "openCabin": false,
+      "camera": [28, 22, 46],
+      "target": [0, 22, 0],
+      "matchPrefixes": ["vb_stage_", "vb_letters_usa", "vb_links_ours"],
+      "label": {
+        "en": "3 nuclear stages",
+        "de": "3 Kernstufen",
+        "es": "3 etapas nucleares",
+        "ja": "原子力推進段×3",
+        "ko": "원자력 추진단 3기",
+        "ru": "3 ядерные ступени",
+        "zh": "3枚核热推进级"
+      },
+      "desc": {
+        "en": "Three 48.8 m nuclear-thermal stages (726 t total at departure); the two outer stages separate and fly back to Earth orbit for reuse.",
+        "de": "Drei 48,8 m lange Kernstufen (726 t Startmasse); die beiden äußeren Stufen kehren zur Wiederverwendung in den Erdorbit zurück.",
+        "es": "Tres etapas nucleares de 48,8 m (726 t al partir); las dos exteriores regresan a la órbita terrestre para reutilizarse.",
+        "ja": "全長48.8 mの原子力推進段3基（出発時726 t）。外側の2基は分離後、地球軌道へ帰還し再使用されます。",
+        "ko": "길이 48.8 m 원자력 추진단 3기(출발 질량 726 t). 양옆 2기는 분리 후 재사용을 위해 지구 궤도로 귀환합니다.",
+        "ru": "Три ядерные ступени по 48,8 м (стартовая масса 726 т); две боковые отделяются и возвращаются на орбиту Земли для повторного использования.",
+        "zh": "三枚48.8米核热推进级（出发总重726吨）；两侧两枚分离后返回地球轨道重复使用。"
+      },
+      "source": "NASA NTRS 20240011937 (1969), p. 8, 9, 12, 14"
+    },
+    {
+      "id": "biolab",
+      "openCabin": true,
+      "camera": [8.5, 55.2, 11.5],
+      "target": [0, 54.6, 0],
+      "matchPrefixes": ["vb_biolab"],
+      "label": {
+        "en": "Sealed biolab",
+        "de": "Versiegeltes Biolabor",
+        "es": "Biolaboratorio sellado",
+        "ja": "密閉生物実験室",
+        "ko": "밀폐 생물실험실",
+        "ru": "Биолаборатория",
+        "zh": "密封生物实验室"
+      },
+      "desc": {
+        "en": "Isolated 2.7 m biological laboratory next to the nuclear stage, kept sealed until Martian soil samples pass remote screening.",
+        "de": "Abgeschottetes 2,7-m-Biolabor nahe der Kernstufe — bleibt versiegelt, bis Marsbodenproben ferngesteuert geprüft sind.",
+        "es": "Laboratorio biológico aislado de 2,7 m junto a la etapa nuclear, sellado hasta analizar las muestras marcianas a distancia.",
+        "ja": "原子力段に隣接する直径2.7 mの隔離生物実験室。火星土壌サンプルの遠隔検査が終わるまで密閉されます。",
+        "ko": "원자력 추진단 옆 지름 2.7 m 격리 생물실험실. 화성 토양 시료의 원격 검사가 끝날 때까지 밀폐됩니다.",
+        "ru": "Изолированная биолаборатория Ø 2,7 м у ядерной ступени — держится запечатанной до дистанционного анализа марсианского грунта.",
+        "zh": "紧邻核推进级的2.7米密封生物实验室，火星土壤样本通过远程检测前保持完全隔离。"
+      },
+      "source": "NASA NTRS 20240011937 (1969), p. 13, 14"
+    },
+    {
+      "id": "decks",
+      "openCabin": true,
+      "camera": [10.5, 64.5, 16.5],
+      "target": [0, 63.8, 0],
+      "matchPrefixes": ["vb_deck1_", "vb_deck2_", "vb_deck3_", "vb_deck4_"],
+      "label": {
+        "en": "4 living decks",
+        "de": "4 Wohn-Decks",
+        "es": "4 cubiertas",
+        "ja": "4層居住デッキ",
+        "ko": "4층 거주 데크",
+        "ru": "4 жилые палубы",
+        "zh": "4层居住甲板"
+      },
+      "desc": {
+        "en": "Four stacked decks inside a 6.3 m cylinder: laboratory, six bunks, dining wardroom (calendar set to 12 Nov 1981), and command post. Deck order and furnishings are our reconstruction.",
+        "de": "Vier übereinanderliegende Decks im 6,3-m-Zylinder: Labor, sechs Kojen, Messe mit Tisch für sechs und Kommandostand. Reihenfolge und Einrichtung sind unsere Rekonstruktion.",
+        "es": "Cuatro cubiertas apiladas en un cilindro de 6,3 m: laboratorio, seis literas, comedor y puente de mando. El orden y el mobiliario son reconstrucción nuestra.",
+        "ja": "直径6.3 mの円筒内に4層を配置：実験室、6人用寝室、食堂、指令室。配置順と内装は当社による復元です。",
+        "ko": "지름 6.3 m 원통 안 4층 데크: 실험실, 6인 침실, 식당, 지휘실. 층 배치와 가구는 당사 복원입니다.",
+        "ru": "Четыре палубы друг над другом в цилиндре Ø 6,3 м: лаборатория, шесть коек, кают-компания со столом и командный пост. Порядок палуб и мебель — наша реконструкция.",
+        "zh": "直径6.3米舱体内的四层甲板：实验室、六人卧舱、餐厅与指挥舱。楼层顺序与家具为我们的复原。"
+      },
+      "source": "NASA NTRS 20240011937 (1969), p. 13, 14"
+    },
+    {
+      "id": "shelter",
+      "openCabin": true,
+      "camera": [6.5, 62.5, 9.5],
+      "target": [0, 62.2, 0],
+      "matchPrefixes": ["vb_shelter"],
+      "label": {
+        "en": "Solar-storm shelter",
+        "de": "Strahlenschutz",
+        "es": "Refugio solar",
+        "ja": "太陽嵐シェルター",
+        "ko": "태양 폭풍 대피소",
+        "ru": "Укрытие от вспышек",
+        "zh": "太阳风暴避难所"
+      },
+      "desc": {
+        "en": "Ring of water and food packs around the central tunnel on deck 2 with six fold-down seats. Named in the 1969 presentation; place and shape are our reconstruction (toggleable below).",
+        "de": "Ring aus Wasser- und Vorratspaketen rund um den Mitteltunnel auf Deck 2. Im Bericht 1969 genannt; Lage und Form sind unsere Rekonstruktion (unten ein-/ausblendbar).",
+        "es": "Anillo de agua y víveres alrededor del túnel central en la cubierta 2. Citado en 1969; forma y posición son reconstrucción nuestra.",
+        "ja": "第2デッキ中央トンネル周囲に水・食料パックを配した放射線シェルター。1969年資料に名称記載、位置と形状は復元です。",
+        "ko": "2층 중앙 통로 둘레에 물과 식량 팩을 두른 방사선 대피소. 1969년 발표에 언급되었으며 위치와 형태는 복원입니다.",
+        "ru": "Кольцо из упаковок воды и еды вокруг центральной шахты на 2-й палубе. Названо в презентации 1969 года; форма и место — наша реконструкция (можно скрыть кнопкой выше).",
+        "zh": "位于二层中央通道周围、由水和食物包围成的辐射避难所。1969年报告提及，位置与形状为复原。"
+      },
+      "source": "NASA NTRS 20240011937 (1969), p. 13"
+    },
+    {
+      "id": "lander",
+      "openCabin": true,
+      "camera": [13.5, 77.5, 19.5],
+      "target": [0, 76.8, 0],
+      "matchPrefixes": ["vb_lander", "vb_probe_"],
+      "label": {
+        "en": "Lander & 8 probes",
+        "de": "Lander & 8 Sonden",
+        "es": "Aterrizador y 8 sondas",
+        "ja": "着陸船と8基の探査機",
+        "ko": "착륙선과 탐사선 8기",
+        "ru": "Посадочный модуль и зонды",
+        "zh": "着陆器与8枚探测器"
+      },
+      "desc": {
+        "en": "9.14 m Mars Excursion Module (43 t, three crew for 30–60 days) surrounded by six Martian soil-return probes and two double-cone Venus flyby probes.",
+        "de": "9,14 m großer Mars-Lander (43 t, 3 Astronauten für 30–60 Tage), umgeben von sechs Mars-Proben- und zwei Venus-Sonden.",
+        "es": "Módulo de descenso marciano de 9,14 m (43 t, 3 tripulantes durante 30–60 días) rodeado de seis sondas de suelo marciano y dos sondas de Venus.",
+        "ja": "底面9.14 mの火星着陸船（43 t、3名で30〜60日滞在）と、周囲に並ぶ火星土壌回収探査機6基・金星探査機2基。",
+        "ko": "밑면 9.14 m 화성 착륙선(43 t, 3명 30~60일 체류)과 화성 토양 회수 탐사선 6기 및 금성 탐사선 2기.",
+        "ru": "Марсианский посадочный модуль Ø 9,14 м (43 т, три астронавта на 30–60 суток), 6 зондов для возврата грунта с Марса и 2 зонда для пролёта Венеры.",
+        "zh": "底部9.14米的火星着陆器（43吨，3人驻留30–60天），前端环绕6枚火星取样探测器和2枚金星飞掠探测器。"
+      },
+      "source": "NASA NTRS 20240011937 (1969), p. 13, 14, 20, 23, 34, 50"
+    }
+  ]
+}

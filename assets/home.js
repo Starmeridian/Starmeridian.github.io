@@ -1,5 +1,5 @@
 // Star Meridian — 7-language Homepage Catalog & Multi-Filter Engine (v2)
-const CATALOG_URL = "./catalog.json?v=22";
+const CATALOG_URL = "./catalog.json?v=25";
 
 const UI = {
   en: {

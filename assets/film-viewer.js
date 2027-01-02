@@ -6,7 +6,7 @@ import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const CATALOG_URL = document.body.dataset.catalog || "../catalog.json?v=22";
+const CATALOG_URL = document.body.dataset.catalog || "../catalog.json?v=25";
 const HORIZON_PDF_URL = "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB479/docs/EBB-Moon01A_sm.pdf";
 
 const UI = {
@@ -32,6 +32,7 @@ const UI = {
     room_label: "Room:",
     spin_centrifuge: "Spin centrifuge (21 rpm)",
     fold_ladders: "Close suitport covers",
+    toggle_shelter: "Solar-storm shelter",
     linked_hint: "Composite vehicle — inspect its separate module in working orientation:",
     leg_ours_lbl: "Reconstructed",
     leg_named_lbl: "Named in text",
@@ -95,6 +96,7 @@ const UI = {
     room_label: "Raum:",
     spin_centrifuge: "Zentrifuge drehen (21 U/min)",
     fold_ladders: "Anzugklappen schließen",
+    toggle_shelter: "Strahlenschutz-Umbau",
     linked_hint: "Mehrteiliges System — separates Modul in Arbeitslage ansehen:",
     leg_ours_lbl: "Rekonstruiert",
     leg_named_lbl: "Im Text genannt",
@@ -158,6 +160,7 @@ const UI = {
     room_label: "Sala:",
     spin_centrifuge: "Girar centrífuga (21 rpm)",
     fold_ladders: "Cerrar tapas de trajes",
+    toggle_shelter: "Refugio antirradiación",
     linked_hint: "Nave compuesta — inspecciona su módulo separado en posición vertical:",
     leg_ours_lbl: "Reconstruido",
     leg_named_lbl: "Citado en texto",
@@ -221,6 +224,7 @@ const UI = {
     room_label: "区画:",
     spin_centrifuge: "遠心機を回転 (21 rpm)",
     fold_ladders: "宇宙服ポート扉を閉じる",
+    toggle_shelter: "太陽嵐シェルター",
     linked_hint: "複合機体 — 分離したモジュールの起立モデルを詳しく見る：",
     leg_ours_lbl: "復元部品",
     leg_named_lbl: "本文のみ記載",
@@ -284,6 +288,7 @@ const UI = {
     room_label: "실내:",
     spin_centrifuge: "원심기 회전 (21 rpm)",
     fold_ladders: "우주복 포트 덮개 닫기",
+    toggle_shelter: "태양 폭풍 대피소",
     linked_hint: "복합 기체 — 분리된 모듈을 실제 기립 자세로 자세히 보기:",
     leg_ours_lbl: "복원 부품",
     leg_named_lbl: "본문 언급",
@@ -347,6 +352,7 @@ const UI = {
     room_label: "Отсек:",
     spin_centrifuge: "Крутить центрифугу (21 об/мин)",
     fold_ladders: "Закрыть крышки трапов",
+    toggle_shelter: "Укрытие от вспышек",
     linked_hint: "Составной аппарат — откройте отдельный модуль в рабочем положении:",
     leg_ours_lbl: "Реконструкция",
     leg_named_lbl: "Названо в тексте",
@@ -410,6 +416,7 @@ const UI = {
     room_label: "舱室：",
     spin_centrifuge: "启动离心机 (21 转/分)",
     fold_ladders: "收起宇航服舱盖",
+    toggle_shelter: "太阳风暴避难所",
     linked_hint: "组合式航天器 — 单独以工作姿态查看独立模块：",
     leg_ours_lbl: "复原部件",
     leg_named_lbl: "仅正文提及",
@@ -486,13 +493,14 @@ let bakedScaleMeshes = [];
 let centrifugeRotor = null;
 let centrifugeCounter = null;
 let foldEntries = [];
+let shelterNodes = [];
 let hingeNode = null;
 let hingeBaseRotZ = 0;
 let activeRoomId = null;
 let originalMaterials = new WeakMap();
 let hoverMatCache = new WeakMap();
 let pinMatCache = new WeakMap();
-let state = { added: false, cabinOpen: false, showSizes: false, spinCentrifuge: false, laddersClosed: false };
+let state = { added: false, cabinOpen: false, showSizes: false, spinCentrifuge: false, laddersClosed: false, showShelter: true };
 let modelCenter = new THREE.Vector3();
 let modelSize = new THREE.Vector3(7, 8, 7);
 let modelBox = new THREE.Box3();
@@ -640,6 +648,24 @@ function renderSourceLinks(container, text) {
   container.textContent = "";
   if (!text) return;
   const re = /((?:NASA\s+)?NTRS\s+(\d{8,})|ESA,\s*CDF\s+study\s+report[^;]*|U\.S\.\s*Army,\s*Project\s+Horizon,\s*1959[^;]*|https?:\/\/[^\s;,)]+)/g;
+  if (!re.test(text) && activeModel && activeModel.primarySourceUrl && /\bp\.\s*\d+/i.test(text)) {
+    const a = document.createElement("a");
+    a.className = "src-link";
+    a.target = "_blank";
+    a.rel = "noopener";
+    const orig = activeModel.primarySourceUrl;
+    a.dataset.origHref = orig;
+    a.dataset.origTitle = activeModel.primarySourceLabel || "";
+    a.href = resolveSourceHref(orig);
+    if (!ntrsOnline && orig.includes("ntrs.nasa.gov")) {
+      a.title = `${orig} (opened via Web Archive while NASA NTRS is down)`;
+    }
+    const lbl = activeModel.primarySourceLabel ? `${activeModel.primarySourceLabel}, ${text}` : text;
+    a.textContent = lbl;
+    container.appendChild(a);
+    return;
+  }
+  re.lastIndex = 0;
   let last = 0;
   let m;
   while ((m = re.exec(text)) !== null) {
@@ -775,6 +801,7 @@ function disposeScene() {
   centrifugeRotor = null;
   centrifugeCounter = null;
   foldEntries = [];
+  shelterNodes = [];
   hingeNode = null;
   hingeBaseRotZ = 0;
   activeRoomId = null;
@@ -798,7 +825,7 @@ function disposeScene() {
   const pBtn = document.getElementById("nav-mode-pan");
   if (rBtn) rBtn.setAttribute("aria-pressed", "true");
   if (pBtn) pBtn.setAttribute("aria-pressed", "false");
-  state = { added: false, cabinOpen: false, showSizes: false, spinCentrifuge: false, laddersClosed: false };
+  state = { added: false, cabinOpen: false, showSizes: false, spinCentrifuge: false, laddersClosed: false, showShelter: true };
 }
 
 function renderTabs() {
@@ -880,6 +907,8 @@ function renderModelCopy() {
   if (spinBtn) spinBtn.hidden = !m.hasCentrifuge;
   const ladBtn = document.getElementById("btn-ladders");
   if (ladBtn) ladBtn.hidden = !m.hasFoldLadders;
+  const shBtn = document.getElementById("btn-shelter");
+  if (shBtn) { shBtn.hidden = !m.hasShelterToggle; shBtn.setAttribute("aria-pressed", "true"); }
 
   document.getElementById("added-note-text").textContent = loc(m.addedNote);
   document.getElementById("model-notes").textContent = loc(m.notes);
@@ -957,9 +986,9 @@ async function selectModel(model) {
   progFill.style.width = "0%";
   loadBtn.disabled = !model.ready;
 
-  ["btn-added", "btn-cabin", "btn-sizes", "btn-spin", "btn-ladders"].forEach((id) => {
+  ["btn-added", "btn-cabin", "btn-sizes", "btn-spin", "btn-ladders", "btn-shelter"].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) { el.disabled = true; el.setAttribute("aria-pressed", "false"); }
+    if (el) { el.disabled = true; el.setAttribute("aria-pressed", id === "btn-shelter" ? "true" : "false"); }
   });
   document.querySelectorAll(".cam-btn").forEach((b) => { b.disabled = true; });
   document.getElementById("added-caption").classList.remove("visible");
@@ -980,13 +1009,22 @@ async function selectModel(model) {
       const rows = parseCSV(txt);
       const counts = { document: 0, named: 0, finish: 0, ours: 0 };
       for (const r of rows) {
-        if (!r.object) continue;
-        const key = r.object.toLowerCase();
-        partsMap.set(key, r);
-        const st = (r.state || "").toLowerCase();
+        const rawObj = r.object || r.node || "";
+        if (!rawObj) continue;
+        const key = rawObj.toLowerCase();
+        const normRow = {
+          object: rawObj,
+          part: r.part || r.what || rawObj,
+          class: (r.class || "").toLowerCase(),
+          source: r.source || "",
+          state: (r.state || (r.shown === "when the hull is closed" ? "cover" : "")).toLowerCase(),
+          note: r.note || ""
+        };
+        partsMap.set(key, normRow);
+        const st = normRow.state;
         if (st === "cover" || st === "cut" || st === "ground") continue;
         if (/(cabin_front|wall_front|cab_front)$/.test(key) || key.endsWith("_cover") || key.endsWith("_cut") || key === "rk_cab_section" || key === "figure_1_80_m" || key === "figure_suit") continue;
-        const cls = (r.class || "").toLowerCase();
+        const cls = normRow.class;
         if (cls in counts) counts[cls] += 1;
       }
       if (counts.document + counts.named + counts.finish + counts.ours > 0) {
@@ -1091,8 +1129,18 @@ function isCabinSectionMesh(mesh) {
   let cur = mesh;
   while (cur) {
     const n = cleanNodeName(cur.name);
-    if (cur.userData && cur.userData.role === "section") return true;
+    if (cur.userData && (cur.userData.role === "section" || cur.userData.state === "cut")) return true;
     if (n === "rk_cab_section") return true;
+    cur = cur.parent;
+  }
+  return false;
+}
+
+function isCosmeticCutCap(mesh) {
+  let cur = mesh;
+  while (cur) {
+    const n = cleanNodeName(cur.name);
+    if (n === "rk_cab_section" || n.endsWith("_cut") || n.endsWith("_cut_edges_cut")) return true;
     cur = cur.parent;
   }
   return false;
@@ -1289,7 +1337,11 @@ function applyVisualStates() {
         m.visible = true;
       }
     } else if (cabinSectionMeshes.includes(m)) {
-      m.visible = state.cabinOpen;
+      if (shelterNodes.includes(m)) {
+        m.visible = state.cabinOpen && state.showShelter;
+      } else {
+        m.visible = state.cabinOpen;
+      }
     } else {
       m.visible = !(state.cabinOpen && cabinRemovableMeshes.includes(m));
     }
@@ -1589,6 +1641,7 @@ function loadActiveModel3D() {
           const isScale = isBakedScaleMesh(obj);
           if (isScale) bakedScaleMeshes.push(obj);
           if (isCabinSectionMesh(obj)) cabinSectionMeshes.push(obj);
+          if (m.shelterNode && meshMatchesAnyPrefix(obj, [m.shelterNode])) shelterNodes.push(obj);
           obj.castShadow = !isScale;
           obj.receiveShadow = !isScale;
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
@@ -1670,6 +1723,8 @@ function loadActiveModel3D() {
       if (m.hasCentrifuge) document.getElementById("btn-spin").disabled = false;
       const ladBtnLoaded = document.getElementById("btn-ladders");
       if (ladBtnLoaded && m.hasFoldLadders && foldEntries.length) ladBtnLoaded.disabled = false;
+      const shBtnLoaded = document.getElementById("btn-shelter");
+      if (shBtnLoaded && m.hasShelterToggle && shelterNodes.length) shBtnLoaded.disabled = false;
       document.querySelectorAll(".cam-btn, .tour-btn").forEach((b) => { b.disabled = false; });
       renderRoomButtons();
       document.getElementById("stage-hint").style.display = "block";
@@ -1717,7 +1772,7 @@ function loadActiveModel3D() {
         const visible = allMeshes.filter((x) => {
           if (!x.visible || bakedScaleMeshes.includes(x) || isGroundMesh(x)) return false;
           // Ignore cosmetic cutaway rim caps (no source doc) so clicks pass straight to real interior parts
-          if (cabinSectionMeshes.includes(x)) {
+          if (isCosmeticCutCap(x)) {
             const info = getMeshInfo(x);
             if (!info.source) return false;
           }
@@ -1997,6 +2052,21 @@ async function init() {
       if (!modelLoaded || !activeModel) return;
       state.laddersClosed = !state.laddersClosed;
       e.currentTarget.setAttribute("aria-pressed", String(state.laddersClosed));
+      applyVisualStates();
+    });
+  }
+
+  const shBtnInit = document.getElementById("btn-shelter");
+  if (shBtnInit) {
+    shBtnInit.addEventListener("click", (e) => {
+      if (!modelLoaded || !activeModel) return;
+      if (!state.cabinOpen) {
+        state.cabinOpen = true;
+        document.getElementById("btn-cabin").setAttribute("aria-pressed", "true");
+        setCameraView("cabin");
+      }
+      state.showShelter = !state.showShelter;
+      e.currentTarget.setAttribute("aria-pressed", String(state.showShelter));
       applyVisualStates();
     });
   }

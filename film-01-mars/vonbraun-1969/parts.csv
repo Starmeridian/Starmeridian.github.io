@@ -1,0 +1,25 @@
+node,shown,class,what,source,note,triangles
+vb_biolab,when the hull is open,document,"sealed biological laboratory, not a deck","p. 13, 14",fittings and details are ours,110145
+vb_cut_structure,when the hull is open,named,"pressure module wall, frames, struts, water tanks, airlock, red edge of the cut","p. 13, 14",fittings and details are ours,43289
+vb_deck1_laboratory,when the hull is open,named,deck 1: laboratory,p. 13,"the presentation names the functions; which room is on which deck, and all furnishing, are ours",95422
+vb_deck2_cabins,when the hull is open,named,deck 2: six bunks,p. 13,"the presentation names the functions; which room is on which deck, and all furnishing, are ours",67414
+vb_deck3_wardroom,when the hull is open,named,deck 3: kitchen and a table for six,p. 13,"the presentation names the functions; which room is on which deck, and all furnishing, are ours",84921
+vb_deck4_command,when the hull is open,named,deck 4: command post,p. 13,"the presentation names the functions; which room is on which deck, and all furnishing, are ours",199244
+vb_front_rack_ours,when the hull is open,ours,holders of the lander and the probes,,not in the presentation,2306
+vb_hull,always,document,"hull of the crew spacecraft, hatch, pipe, front cover","p. 12, 14",,19116
+vb_hull_window,when the hull is closed,document,part of the hull taken off for the cut,p. 14,,3440
+vb_lander,when the hull is open,document,"Mars lander for three people, base 9.14 m, about 43 t","p. 13, 14, 23, 50",,3914
+vb_letters_usa,always,document,letters USA on the middle stage,"p. 8, 14",,6928
+vb_links_ours,always,ours,links between the stages and ring under the crew spacecraft; not shown in the presentation,,not in the presentation,2512
+vb_probe_mars_1,when the hull is open,document,probe that brings Martian soil,"p. 13, 14, 20",its place in the ring is ours,744
+vb_probe_mars_2,when the hull is open,document,probe that brings Martian soil,"p. 13, 14, 20",its place in the ring is ours,744
+vb_probe_mars_3,when the hull is open,document,probe that brings Martian soil,"p. 13, 14, 20",its place in the ring is ours,744
+vb_probe_mars_4,when the hull is open,document,probe that brings Martian soil,"p. 13, 14, 20",its place in the ring is ours,744
+vb_probe_mars_5,when the hull is open,document,probe that brings Martian soil,"p. 13, 14, 20",its place in the ring is ours,744
+vb_probe_mars_6,when the hull is open,document,probe that brings Martian soil,"p. 13, 14, 20",its place in the ring is ours,744
+vb_probe_venus_1,when the hull is open,document,"Venus probe, double cone","p. 13, 34",its place in the ring is ours,1424
+vb_probe_venus_2,when the hull is open,document,"Venus probe, double cone","p. 13, 34",its place in the ring is ours,1424
+vb_shelter,when the hull is open,named,shelter from solar storms: ring of food and water packs round the tunnel,p. 13,named there; place and shape are ours,10147
+vb_stage_left,always,document,"outer nuclear stage, flies back to Earth orbit","p. 8, 9, 12",,34566
+vb_stage_mid,always,document,middle nuclear stage with its engine,"p. 8, 12, 14",,34566
+vb_stage_right,always,document,"outer nuclear stage, flies back to Earth orbit","p. 8, 9, 12",,34566

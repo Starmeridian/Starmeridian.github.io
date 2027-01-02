@@ -993,6 +993,317 @@
           }
         }
       ]
+    },
+    {
+      "id": "vonbraun-1969",
+      "filmId": "film-01-mars",
+      "ready": true,
+      "category": "ship",
+      "nature": "concept",
+      "year": 1969,
+      "agency": "NASA",
+      "pageUrl": "./film-01-mars/",
+      "hash": "#vonbraun-1969",
+      "preview": "./film-01-mars/vonbraun-1969/preview.jpg",
+      "assetsBase": "./vonbraun-1969/",
+      "glb": "./vonbraun-1969/vonbraun_1969.glb",
+      "partsCsv": "./vonbraun-1969/parts.csv",
+      "sizesCsv": "./vonbraun-1969/sizes.csv",
+      "tourJson": "./vonbraun-1969/tour.json",
+      "sizeMB": 10.9,
+      "primarySourceUrl": "https://ntrs.nasa.gov/citations/20240011937",
+      "primarySourceLabel": "NASA NTRS 20240011937 (1969)",
+      "passportUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/vonbraun-1969/PASSPORT.md",
+      "sizesCsvUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/vonbraun-1969/sizes.csv",
+      "partsCsvUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/vonbraun-1969/parts.csv",
+      "filmTimeSec": 78,
+      "filmTimeLabel": "01:18",
+      "partCounts": {
+        "document": 15,
+        "named": 6,
+        "finish": 0,
+        "ours": 2
+      },
+      "hasInteriorToggle": true,
+      "hasCentrifuge": false,
+      "hasShelterToggle": true,
+      "shelterNode": "vb_shelter",
+      "cameraPresets": {
+        "whole": {
+          "pos": [
+            45,
+            48,
+            86
+          ],
+          "target": [
+            0,
+            41,
+            0
+          ]
+        },
+        "cabin": {
+          "pos": [
+            12,
+            65,
+            19
+          ],
+          "target": [
+            0,
+            64,
+            0
+          ]
+        },
+        "engines": {
+          "pos": [
+            24,
+            14,
+            34
+          ],
+          "target": [
+            0,
+            12,
+            0
+          ]
+        },
+        "top": {
+          "pos": [
+            15,
+            79,
+            20
+          ],
+          "target": [
+            0,
+            76,
+            0
+          ]
+        }
+      },
+      "dimLabels": {
+        "en": {
+          "height": "82.3 m overall length",
+          "width": "30.5 m across 3 stages"
+        },
+        "de": {
+          "height": "82,3 m Gesamtlänge",
+          "width": "30,5 m über 3 Stufen"
+        },
+        "es": {
+          "height": "82,3 m de longitud",
+          "width": "30,5 m en 3 etapas"
+        },
+        "ja": {
+          "height": "全長 82.3 m",
+          "width": "3段幅 30.5 m"
+        },
+        "ko": {
+          "height": "전체 길이 82.3 m",
+          "width": "3단 폭 30.5 m"
+        },
+        "ru": {
+          "height": "82,3 м длина корабля",
+          "width": "30,5 м ширина 3 ступеней"
+        },
+        "zh": {
+          "height": "总长 82.3 m",
+          "width": "三级总宽 30.5 m"
+        }
+      },
+      "eyebrow": {
+        "en": "FILM 1 · VON BRAUN 1969 SHIP",
+        "de": "FILM 1 · VON BRAUN 1969 SCHIFF",
+        "es": "FILM 1 · NAVE VON BRAUN 1969",
+        "ja": "FILM 1 · フォン・ブラウン 1969 宇宙船",
+        "ko": "FILM 1 · 폰 브라운 1969 우주선",
+        "ru": "ФИЛЬМ 1 · КОРАБЛЬ ФОН БРАУНА 1969",
+        "zh": "FILM 1 · 冯·布劳恩 1969 火星飞船"
+      },
+      "tabLabel": {
+        "en": "Von Braun 1969 (82 m)",
+        "de": "Von Braun 1969 (82 m)",
+        "es": "Von Braun 1969 (82 m)",
+        "ja": "フォン・ブラウン 1969 (82 m)",
+        "ko": "폰 브라운 1969 (82 m)",
+        "ru": "Фон Браун 1969 (82 м)",
+        "zh": "冯·布劳恩 1969 (82 m)"
+      },
+      "title": {
+        "en": "Von Braun's 82-metre nuclear Mars ship (1969)",
+        "de": "Von Brauns 82-Meter-Kernmarsschiff (1969)",
+        "es": "La nave nuclear a Marte de von Braun (1969)",
+        "ja": "フォン・ブラウンの82m原子力火星船（1969）",
+        "ko": "폰 브라운의 82m 원자력 화성 우주선 (1969)",
+        "ru": "82-метровый ядерный корабль фон Брауна (1969)",
+        "zh": "冯·布劳恩的82米核动力火星飞船（1969）"
+      },
+      "cardTitle": {
+        "en": "Von Braun Mars Ship (1969)",
+        "de": "Von-Braun-Marsschiff (1969)",
+        "es": "Nave a Marte de von Braun (1969)",
+        "ja": "フォン・ブラウン火星船（1969）",
+        "ko": "폰 브라운 화성 우주선 (1969)",
+        "ru": "Корабль фон Брауна к Марсу (1969)",
+        "zh": "冯·布劳恩火星飞船（1969）"
+      },
+      "subtitle": {
+        "en": "Wernher von Braun, Space Task Group presentation, 4 August 1969. Never built.",
+        "de": "Wernher von Braun, Präsentation am 4. August 1969. Nie gebaut.",
+        "es": "Wernher von Braun, presentación del 4 de agosto de 1969. Nunca construida.",
+        "ja": "ウェルナー・フォン・ブラウン、1969年8月4日のNASA提案（未製造）。",
+        "ko": "베르너 폰 브라운, 1969년 8월 4일 발표안(미제작).",
+        "ru": "Вернер фон Браун, презентация NASA от 4 августа 1969 года. Никогда не строился.",
+        "zh": "韦纳·冯·布劳恩1969年8月4日NASA演示方案，从未建造。"
+      },
+      "cardDesc": {
+        "en": "82.3 m nuclear-thermal stack for six crew: three reusable stages, sealed biolab, four interior decks, Mars lander, and 8 probes.",
+        "de": "82,3 m langes Kernmarsschiff für sechs Personen: drei Stufen, Biolabor, vier Decks, Mars-Lander und 8 Sonden.",
+        "es": "Nave nuclear de 82,3 m para seis tripulantes: tres etapas, biolaboratorio, cuatro cubiertas, aterrizador y 8 sondas.",
+        "ja": "6人乗りの全長82.3 m原子力火星船：推進段3基、密閉生物実験室、4層デッキ、着陸船、探査機8基。",
+        "ko": "6인승 길이 82.3 m 원자력 화성선: 추진단 3기, 밀폐 생물실험실, 4층 데크, 착륙선, 탐사선 8기.",
+        "ru": "82,3-метровый ядерный корабль на шестерых: три ступени, биолаборатория, 4 жилые палубы, посадочный модуль и 8 зондов.",
+        "zh": "82.3米六人核动力火星飞船：三枚核级、密封生物舱、四层甲板、着陆器及8枚探测器。"
+      },
+      "chips": {
+        "en": [
+          "82.3 m long",
+          "726 t mass",
+          "4 interior decks",
+          "Lander + 8 probes"
+        ],
+        "de": [
+          "82,3 m lang",
+          "726 t Masse",
+          "4 Decks innen",
+          "Lander + 8 Sonden"
+        ],
+        "es": [
+          "82,3 m largo",
+          "726 t masa",
+          "4 cubiertas",
+          "Lander + 8 sondas"
+        ],
+        "ja": [
+          "全長 82.3 m",
+          "質量 726 t",
+          "4層デッキ",
+          "着陸船＋探査機8基"
+        ],
+        "ko": [
+          "길이 82.3 m",
+          "질량 726 t",
+          "4층 데크",
+          "착륙선+탐사선 8기"
+        ],
+        "ru": [
+          "длина 82,3 м",
+          "масса 726 т",
+          "4 палубы внутри",
+          "лендер + 8 зондов"
+        ],
+        "zh": [
+          "总长 82.3 m",
+          "质量 726 t",
+          "4层甲板",
+          "着陆器+8枚探测器"
+        ]
+      },
+      "notes": {
+        "en": "The presentation does not show the links between the stages, the racks for the lander and the probes, or the place of the shelter. These are ours, and so is everything in the rooms.",
+        "de": "Die Präsentation zeigt weder die Verbindungen zwischen den Stufen noch die Halterungen für Lander und Sonden oder den Ort des Strahlenschutzes. Diese Teile sowie die gesamte Einrichtung der Räume sind unsere Rekonstruktion.",
+        "es": "La presentación no muestra las uniones entre etapas, los soportes del aterrizador y las sondas, ni el lugar del refugio. Todo ello, junto con el interior de las salas, es reconstrucción nuestra.",
+        "ja": "原資料には推進段同士の連結部、着陸船・探査機の架台、放射線シェルターの配置は描かれていません。これらと室内のすべての家具・備品は当社による復元です。",
+        "ko": "발표 자료에는 추진단 연결부, 착륙선·탐사선 거치대, 방사선 대피소 위치가 그려져 있지 않습니다. 이 부분과 실내의 모든 가구·집기는 당사 복원입니다.",
+        "ru": "В презентации не показаны связи между ступенями, крепления посадочного модуля и зондов, а также расположение укрытия от вспышек. Они — наша реконструкция, как и вся обстановка внутри палуб.",
+        "zh": "原报告未画出推进级之间的连接件、着陆器与探测器支架以及避难所位置；这些部件与舱室内全部陈设均为我们的复原。"
+      },
+      "addedNote": {
+        "en": "Inside the rooms, the deck order, shelter placement, and every chair, shelf, lamp, and note are our reconstruction.",
+        "de": "Die Reihenfolge der Decks, die Lage des Strahlenschutzes sowie jedes Möbelstück im Inneren wurden von uns rekonstruiert.",
+        "es": "El orden de las cubiertas, el refugio solar y todo el mobiliario interior fueron reconstruidos por nosotros.",
+        "ja": "デッキの配置順、シェルターの位置、室内の家具や小物類はすべて当社による復元です。",
+        "ko": "데크 배치 순서, 대피소 위치, 실내의 모든 가구와 비품은 당사가 복원했습니다.",
+        "ru": "Порядок палуб, расположение укрытия и вся обстановка внутри кают — наша реконструкция по текстовому перечню 1969 года.",
+        "zh": "甲板顺序、避难所位置及室内所有家具器物均由我们根据1969年文字清单复原。"
+      },
+      "sizesSummary": {
+        "en": "Main sizes: NASA 1969 presentation vs our 3D model (28 checks)",
+        "de": "Hauptmaße: NASA-Präsentation 1969 vs. unser 3D-Modell (28 Prüfungen)",
+        "es": "Medidas principales: presentación NASA 1969 vs. nuestro modelo 3D (28 comprobaciones)",
+        "ja": "主要寸法：1969年NASA資料と3Dモデルの照合（28項目）",
+        "ko": "주요 치수: 1969년 NASA 발표 자료와 3D 모델 대조 (28개 항목)",
+        "ru": "Главные размеры: презентация NASA 1969 и наша 3D-модель (28 проверок)",
+        "zh": "主要尺寸：1969年NASA演示报告与3D模型对照（28项）"
+      },
+      "sizesFootnote": {
+        "en": "Source: W. von Braun, Manned Mars Landing, NASA NTRS 20240011937 (4 August 1969)",
+        "de": "Quelle: W. von Braun, Manned Mars Landing, NASA NTRS 20240011937 (4. August 1969)",
+        "es": "Fuente: W. von Braun, Manned Mars Landing, NASA NTRS 20240011937 (4 de agosto de 1969)",
+        "ja": "出典：W. von Braun, Manned Mars Landing, NASA NTRS 20240011937（1969年8月4日）",
+        "ko": "출처: W. von Braun, Manned Mars Landing, NASA NTRS 20240011937 (1969년 8월 4일)",
+        "ru": "Источник: W. von Braun, Manned Mars Landing, NASA NTRS 20240011937 (4 августа 1969)",
+        "zh": "来源：W. von Braun, Manned Mars Landing, NASA NTRS 20240011937（1969年8月4日）"
+      },
+      "facts": [
+        {
+          "num": {
+            "en": "12 Nov 1981",
+            "de": "12. Nov. 1981",
+            "es": "12 nov 1981",
+            "ja": "1981年11月12日",
+            "ko": "1981년 11월 12일",
+            "ru": "12 ноя 1981",
+            "zh": "1981年11月12日"
+          },
+          "text": {
+            "en": "Exact launch date von Braun set on his 1969 slides — 640-day round trip with a Venus flyby.",
+            "de": "Genaues Startdatum auf von Brauns Folien von 1969 — 640 Tage Rundreise mit Venus-Vorbeiflug.",
+            "es": "Fecha exacta de partida en las diapositivas de 1969: viaje de 640 días con sobrevuelo de Venus.",
+            "ja": "1969年のスライドに記された出発日。金星フライバイを含む640日間の往復計画でした。",
+            "ko": "1969년 슬라이드에 적힌 출발일 — 금성 근접 비행을 포함한 640일 왕복 계획이었습니다.",
+            "ru": "Точная дата старта со слайдов 1969 года — 640 суток в пути с пролётом Венеры на обратном пути.",
+            "zh": "1969年演示文稿写明的精确出发日期——含飞掠金星在内全程640天。"
+          }
+        },
+        {
+          "num": {
+            "en": "726 t → 73 t",
+            "de": "726 t → 73 t",
+            "es": "726 t → 73 t",
+            "ja": "726 t → 73 t",
+            "ko": "726 t → 73 t",
+            "ru": "726 т → 73 т",
+            "zh": "726 t → 73 t"
+          },
+          "text": {
+            "en": "Two identical ships fly together; nearly 75% is propellant and only one tenth returns to Earth orbit.",
+            "de": "Zwei identische Schiffe fliegen zusammen; fast 75 % ist Treibstoff, nur ein Zehntel kehrt zurück.",
+            "es": "Dos naves idénticas vuelan juntas; casi el 75 % es propelente y solo una décima parte regresa.",
+            "ja": "同型船2隻で編隊飛行。質量の約75%が推進剤で、地球軌道に戻るのは10分の1だけです。",
+            "ko": "동일한 우주선 2척이 동반 비행하며, 질량의 약 75%가 추진제이고 10분의 1만 지구 궤도로 돌아옵니다.",
+            "ru": "Два одинаковых корабля летят парой; почти 75% массы — топливо, к Земле возвращается лишь десятая часть.",
+            "zh": "两艘同型飞船结伴飞行；近75%为推进剂，最终只有十分之一返回地球轨道。"
+          }
+        },
+        {
+          "num": {
+            "en": "4 decks + 8 probes",
+            "de": "4 Decks + 8 Sonden",
+            "es": "4 cubiertas + 8 sondas",
+            "ja": "4デッキ＋8探査機",
+            "ko": "4데크 + 8탐사선",
+            "ru": "4 палубы + 8 зондов",
+            "zh": "4层甲板 + 8枚探测器"
+          },
+          "text": {
+            "en": "Tower-style floors stacked above a sealed biolab, topped by a 43 t Mars lander and eight robotic probes.",
+            "de": "Turmartige Decks über einem versiegelten Biolabor, gekrönt von einem 43-t-Lander und acht Sonden.",
+            "es": "Cubiertas apiladas sobre un biolaboratorio sellado, coronadas por un aterrizador de 43 t y ocho sondas.",
+            "ja": "密閉生物実験室の上に4層を積み上げ、先端に43 t着陸船と8基の探査機を搭載します。",
+            "ko": "밀폐 생물실험실 위로 4개 층을 쌓고, 전방에 43 t 착륙선과 탐사선 8기를 실었습니다.",
+            "ru": "Четыре палубы над запечатанной биолабораторией, а в носу — 43-тонный лендер и 8 зондов к Марсу и Венере.",
+            "zh": "密封生物实验室上方叠放四层甲板，顶部装载43吨着陆器和八枚探测器。"
+          }
+        }
+      ]
     }
   ]
 }
