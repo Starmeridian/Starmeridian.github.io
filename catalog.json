@@ -1,0 +1,612 @@
+{
+  "version": 2,
+  "films": [
+    {
+      "id": "film-01-mars",
+      "pageUrl": "./film-01-mars/",
+      "githubDirUrl": "https://github.com/Starmeridian/Starmeridian.github.io/tree/main/film-01-mars",
+      "sourcesCsvUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/SOURCES.csv",
+      "calcScriptUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/calculations/three_mars_ships.py",
+      "calcScriptName": "three_mars_ships.py",
+      "youtubeId": "mHShcDMByzM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=mHShcDMByzM",
+      "preview": "./film-01-mars/mav-2022/preview.png",
+      "tag": {
+        "en": "FILM 1 · MARS",
+        "de": "FILM 1 · MARS",
+        "es": "FILM 1 · MARTE",
+        "ja": "FILM 1 · 火星",
+        "ko": "FILM 1 · 화성",
+        "ru": "ФИЛЬМ 1 · МАРС",
+        "zh": "FILM 1 · 火星"
+      },
+      "title": {
+        "en": "Why Aren't We on Mars Yet?",
+        "de": "Warum sind wir noch nicht auf dem Mars?",
+        "es": "¿Por qué todavía no estamos en Marte?",
+        "ja": "なぜ人類はまだ火星に立っていないのか",
+        "ko": "우리는 왜 아직 화성에 가지 못했을까",
+        "ru": "Почему мы до сих пор не на Марсе?",
+        "zh": "为什么我们还没有登上火星？"
+      },
+      "desc": {
+        "en": "Engineering 3D models behind our Mars documentary: dimensions checked against original NASA and ESA papers, with every reconstructed part tagged.",
+        "de": "Die 3D-Modelle hinter unserer Mars-Dokumentation: Hauptmaße an originalen NASA- und ESA-Papieren geprüft, jedes rekonstruierte Teil markiert.",
+        "es": "Modelos 3D de ingeniería de nuestro documental sobre Marte: medidas verificadas con informes originales de la NASA y la ESA, con cada parte reconstruida etiquetada.",
+        "ja": "火星ドキュメンタリーの裏にある3D工学モデル。NASAやESAの原論文と主要寸法を照合し、すべての復元部品を明示しています。",
+        "ko": "화성 다큐멘터리 속 3D 엔지니어링 모델. NASA와 ESA 원문과 주요 치수를 대조하고 모든 복원 부품을 표시했습니다.",
+        "ru": "Инженерные 3D-модели к фильму о Марсе: главные размеры сверены с документами NASA и ESA, каждая восстановленная деталь отмечена.",
+        "zh": "火星纪录片背后的工程3D模型：主要尺寸均对照NASA与ESA原始论文核验，并标明每一个复原部件。"
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "mav-2022",
+      "filmId": "film-01-mars",
+      "ready": true,
+      "category": "ship",
+      "nature": "concept",
+      "year": 2022,
+      "agency": "NASA",
+      "pageUrl": "./film-01-mars/",
+      "hash": "#mav-2022",
+      "preview": "./film-01-mars/mav-2022/preview.png",
+      "assetsBase": "./mav-2022/",
+      "glb": "./mav-2022/mav_2022.glb",
+      "cabinGlb": "./mav-2022/mav_cabin.glb",
+      "figureGlb": "./mav-2022/figure_scale.glb",
+      "figureAt": [1.45, 0, 5.0],
+      "partsCsv": "./mav-2022/parts.csv",
+      "sizesCsv": "./mav-2022/sizes.csv",
+      "tourJson": "./mav-2022/tour.json",
+      "sizeMB": 13.5,
+      "primarySourceUrl": "https://ntrs.nasa.gov/citations/20210026439",
+      "primarySourceLabel": "NASA NTRS 20210026439 (2022)",
+      "passportUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/mav-2022/PASSPORT.md",
+      "sizesCsvUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/mav-2022/sizes.csv",
+      "partsCsvUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/mav-2022/parts.csv",
+      "filmTimeSec": 668,
+      "filmTimeLabel": "11:08",
+      "partCounts": { "document": 116, "named": 33, "finish": 59, "ours": 114 },
+      "hasInteriorToggle": true,
+      "hasCentrifuge": false,
+      "eyebrow": {
+        "en": "FILM 1 · MAV 2022",
+        "de": "FILM 1 · MAV 2022",
+        "es": "FILM 1 · MAV 2022",
+        "ja": "FILM 1 · MAV 2022",
+        "ko": "FILM 1 · MAV 2022",
+        "ru": "ФИЛЬМ 1 · MAV 2022",
+        "zh": "FILM 1 · MAV 2022"
+      },
+      "tabLabel": {
+        "en": "NASA MAV 2022",
+        "de": "NASA MAV 2022",
+        "es": "NASA MAV 2022",
+        "ja": "NASA MAV 2022",
+        "ko": "NASA MAV 2022",
+        "ru": "NASA MAV 2022",
+        "zh": "NASA MAV 2022"
+      },
+      "title": {
+        "en": "The rocket that would lift two astronauts off Mars",
+        "de": "Die Rakete, mit der zwei Astronauten vom Mars abheben würden",
+        "es": "El cohete con el que dos astronautas despegarían de Marte",
+        "ja": "火星から2人の宇宙飛行士を打ち上げるロケット",
+        "ko": "화성에서 우주인 두 명을 쏘아 올릴 로켓",
+        "ru": "Ракета, которая должна поднять двух астронавтов с Марса",
+        "zh": "将两名宇航员送离火星的火箭"
+      },
+      "cardTitle": {
+        "en": "NASA Mars Ascent Vehicle (2022)",
+        "de": "NASA-Mars-Aufstiegsrakete (2022)",
+        "es": "Cohete de ascenso de Marte de la NASA (2022)",
+        "ja": "NASA 火星上昇機コンセプト（2022）",
+        "ko": "NASA 화성 상승선 콘셉트 (2022)",
+        "ru": "Взлётная ракета NASA для Марса (2022)",
+        "zh": "NASA 火星上升飞行器概念（2022）"
+      },
+      "subtitle": {
+        "en": "NASA, 2022. A concept, never built.",
+        "de": "NASA, 2022. Ein Konzept, nie gebaut.",
+        "es": "NASA, 2022. Un concepto, nunca construido.",
+        "ja": "NASA、2022年。構想案（未製造）。",
+        "ko": "NASA, 2022년. 콘셉트(미제작).",
+        "ru": "NASA, 2022. Проект, никогда не строилась.",
+        "zh": "NASA，2022年概念方案，从未建造。"
+      },
+      "cardDesc": {
+        "en": "13 main dimensions checked against NASA's 2022 paper, with openable crew cabin and 322 tagged parts.",
+        "de": "13 Hauptmaße am NASA-Dokument von 2022 geprüft, mit zu öffnender Kabine und 322 markierten Teilen.",
+        "es": "13 medidas principales verificadas con el estudio de la NASA de 2022, cabina desmontable y 322 piezas etiquetadas.",
+        "ja": "2022年のNASA論文と主要13寸法を照合。開閉できる船室と分類済み322部品を収録。",
+        "ko": "2022년 NASA 논문과 주요 13개 치수 대조. 개방 가능한 선실과 322개 분류 부품 수록.",
+        "ru": "13 главных размеров сверены со статьёй NASA 2022 года, открывающаяся кабина и 322 размеченные детали.",
+        "zh": "13项主要尺寸对照NASA 2022年论文核验，支持打开座舱，322个部件全部标注来源。"
+      },
+      "chips": {
+        "en": ["4.5 m tall", "7.2 m wide", "10.5 m³ cabin", "322 parts"],
+        "de": ["4,5 m hoch", "7,2 m breit", "10,5 m³ Kabine", "322 Teile"],
+        "es": ["4,5 m de alto", "7,2 m de ancho", "Cabina 10,5 m³", "322 piezas"],
+        "ja": ["全高 4.5 m", "全幅 7.2 m", "船室 10.5 m³", "322部品"],
+        "ko": ["높이 4.5 m", "폭 7.2 m", "선실 10.5 m³", "322부품"],
+        "ru": ["высота 4,5 м", "ширина 7,2 м", "кабина 10,5 м³", "322 детали"],
+        "zh": ["高 4.5 m", "宽 7.2 m", "座舱 10.5 m³", "322个部件"]
+      },
+      "notes": {
+        "en": "Never built: 3D model reconstructed from NASA's 2022 paper. Cabin air mix is not specified in the MAV paper; we use NASA's standard Moon/Mars spacecraft atmosphere.",
+        "de": "Nie gebaut: 3D-Modell nach dem NASA-Dokument von 2022. Die Kabinenluft nennt das Dokument nicht; wir nutzen die NASA-Standardatmosphäre für Mond- und Marsraumschiffe.",
+        "es": "Nunca se construyó: modelo 3D según el estudio de la NASA de 2022. El documento no detalla el aire de la cabina; usamos la atmósfera estándar de la NASA para naves lunares y marcianas.",
+        "ja": "実機は未製造：2022年のNASA論文に基づく3D復元モデルです。船内の空気組成は論文に未記載のため、NASAの月・火星宇宙船向け標準組成を採用しています。",
+        "ko": "실제 미제작: 2022년 NASA 논문 기반 3D 복원 모델입니다. 선실 공기 조성은 논문에 명시되지 않아 NASA의 달·화성 우주선 표준 기준을 적용했습니다.",
+        "ru": "Построено не было: 3D-модель по документу NASA 2022 года. Состав воздуха в кабине в статье не указан — взят стандарт NASA для лунных и марсианских кораблей.",
+        "zh": "从未建造：依据2022年NASA论文复原的3D模型。论文未注明座舱空气成分，此处采用NASA为月球和火星飞船建议的标准气体配置。"
+      },
+      "addedNote": {
+        "en": "114 parts were not drawn in NASA's paper — reconstructed by us.",
+        "de": "114 Teile waren in den NASA-Plänen nicht gezeichnet — von uns rekonstruiert.",
+        "es": "114 piezas no estaban dibujadas en el estudio de la NASA: las reconstruimos nosotros.",
+        "ja": "114個の部品はNASAの図面に描かれておらず、欠落部分を独自に復元しました。",
+        "ko": "114개 부품은 NASA 도면에 그려져 있지 않아 빠진 부분을 직접 복원했습니다.",
+        "ru": "114 деталей не было на чертежах NASA — мы восстановили недостающее сами.",
+        "zh": "114个部件未在NASA图纸中画出，由我们据工程资料自行复原补全。"
+      },
+      "sizesSummary": {
+        "en": "Main sizes: NASA document vs our 3D model (13 checks)",
+        "de": "Hauptmaße: NASA-Dokument vs. unser 3D-Modell (13 Prüfungen)",
+        "es": "Medidas principales: documento de la NASA vs. nuestro modelo 3D (13 pruebas)",
+        "ja": "主要寸法：NASA論文と3Dモデルの照合（13項目）",
+        "ko": "주요 치수: NASA 문서와 우리 3D 모델 대조 (13항목)",
+        "ru": "Главные размеры: документ NASA и наша 3D-модель (13 проверок)",
+        "zh": "主要尺寸：NASA文件与我们的3D模型对照（13项核验）"
+      },
+      "sizesFootnote": {
+        "en": "* measured on NASA's drawing (the other four are printed in the text)",
+        "de": "* am NASA-Entwurf gemessen (die anderen vier Zahlen stehen im Text)",
+        "es": "* medido sobre el plano de la NASA (las otras cuatro cifras figuran en el texto)",
+        "ja": "* NASA図面から計測（残り4項目は本文に明記）",
+        "ko": "* NASA 도면에서 측정 (나머지 4개는 본문에 명시)",
+        "ru": "* измерено по чертежу NASA (остальные четыре размера напечатаны в тексте)",
+        "zh": "* 依据NASA图纸量取（其余4项在正文中直接给出）"
+      },
+      "facts": [
+        {
+          "num": { "en": "4.5 m", "de": "4,5 m", "es": "4,5 m", "ja": "4.5 m", "ko": "4.5 m", "ru": "4,5 м", "zh": "4.5 m" },
+          "text": {
+            "en": "It is only 4.5 m tall, from the nozzle to the docking ring.",
+            "de": "Von der Düse bis zum Kopplungsring ist sie nur 4,5 m hoch.",
+            "es": "Mide solo 4,5 m de alto, desde la tobera hasta el anillo de acoplamiento.",
+            "ja": "ノズル先端からドッキングリングまでの高さはわずか4.5 mです。",
+            "ko": "노즐 끝에서 도킹 링까지 높이가 4.5 m에 불과합니다.",
+            "ru": "От среза сопла до стыковочного кольца всего 4,5 метра.",
+            "zh": "从喷口到对接环总高仅有4.5米。"
+          }
+        },
+        {
+          "num": { "en": "27.6%", "de": "27,6 %", "es": "27,6%", "ja": "27.6%", "ko": "27.6%", "ru": "27,6 %", "zh": "27.6%" },
+          "text": {
+            "en": "It would land with little more than a quarter of its oxidizer.",
+            "de": "Sie würde mit kaum mehr als einem Viertel ihres Oxidators landen.",
+            "es": "Aterrizaría con poco más de una cuarta parte de su oxidante.",
+            "ja": "着陸時の酸化剤は必要な量の4分の1強しか積んでいません。",
+            "ko": "착륙 시 필요한 산화제의 4분의 1 조금 넘게만 싣고 내립니다.",
+            "ru": "Она садится чуть больше чем с четвертью нужного окислителя.",
+            "zh": "着陆时只携带了略多于四分之一的氧化剂。"
+          }
+        },
+        {
+          "num": { "en": "14.3 t · ~11", "de": "14,3 t · ~11", "es": "14,3 t · ~11", "ja": "14.3 t · 約11回", "ko": "14.3 t · ~11회", "ru": "14,3 т · ~11", "zh": "14.3 t · 约11次" },
+          "text": {
+            "en": "A robot would bring the other 14.3 tonnes in about 11 trips.",
+            "de": "Ein Roboter müsste die übrigen 14,3 Tonnen in etwa 11 Fahrten bringen.",
+            "es": "Un robot traería las otras 14,3 toneladas en unos 11 viajes.",
+            "ja": "残りの14.3トンはロボットが約11往復して運びます。",
+            "ko": "나머지 14.3톤은 로봇이 약 11번 오가며 채워 넣습니다.",
+            "ru": "Остальные 14,3 тонны робот привезёт примерно за 11 рейсов.",
+            "zh": "其余14.3吨需由机器人往返约11次运送加注。"
+          }
+        }
+      ],
+      "cameraPresets": {
+        "cabin": { "pos": [-0.35, 6.95, 3.60], "target": [0.02, 6.30, 0] },
+        "engines": { "pos": [3.85, 2.55, 3.95], "target": [0, 4.05, 0] }
+      },
+      "dimLabels": {
+        "en": { "height": "4.5 m nozzle to docking ring", "width": "7.2 m tank circle", "cabin": "2.3 m cabin", "human": "1.8 m person" },
+        "de": { "height": "4,5 m Düse bis Kopplungsring", "width": "7,2 m Tankkreis", "cabin": "2,3 m Kabine", "human": "1,8 m Mensch" },
+        "es": { "height": "4,5 m tobera a anillo", "width": "7,2 m círculo de tanques", "cabin": "2,3 m cabina", "human": "1,8 m persona" },
+        "ja": { "height": "4.5 m ノズル〜ドッキングリング", "width": "7.2 m タンク外径", "cabin": "2.3 m 船室", "human": "1.8 m 人物比較" },
+        "ko": { "height": "4.5 m 노즐~도킹 링", "width": "7.2 m 탱크 외경", "cabin": "2.3 m 선실", "human": "1.8 m 사람 크기" },
+        "ru": { "height": "4,5 м от сопла до кольца", "width": "7,2 м по кругу баков", "cabin": "2,3 м кабина", "human": "1,8 м человек" },
+        "zh": { "height": "4.5 m 喷口至对接环", "width": "7.2 m 储箱包络直径", "cabin": "2.3 m 座舱", "human": "1.8 m 人物比例" }
+      }
+    },
+    {
+      "id": "esa-2004-ship",
+      "filmId": "film-01-mars",
+      "ready": true,
+      "category": "ship",
+      "nature": "concept",
+      "year": 2004,
+      "agency": "ESA",
+      "pageUrl": "./film-01-mars/",
+      "hash": "#esa-2004-ship",
+      "preview": "./film-01-mars/esa-2004/preview_ship.jpg",
+      "assetsBase": "./esa-2004/",
+      "glb": "./esa-2004/esa_2004_ship.glb",
+      "partsCsv": "./esa-2004/parts_ship.csv",
+      "sizesCsv": "./esa-2004/sizes_ship.csv",
+      "tourJson": "./esa-2004/tour_ship.json",
+      "sizeMB": 9.2,
+      "primarySourceUrl": "https://planete-mars.com/wp-content/uploads/2024/12/ESA_mission.pdf",
+      "primarySourceLabel": "ESA CDF-20(A) (2004)",
+      "passportUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/esa-2004/PASSPORT.md",
+      "sizesCsvUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/esa-2004/sizes_ship.csv",
+      "partsCsvUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/esa-2004/parts_ship.csv",
+      "filmTimeSec": 1020,
+      "filmTimeLabel": "17:00",
+      "partCounts": { "document": 38, "named": 0, "finish": 0, "ours": 10 },
+      "hasInteriorToggle": true,
+      "hasCentrifuge": false,
+      "cameraPresets": {
+        "whole": { "pos": [85, 22, 82], "target": [54, 0, 0] },
+        "cabin": { "pos": [76.7, 1.5, 16.0], "target": [76.7, 0.2, 0] },
+        "engines": { "pos": [18.0, 9.0, 26.0], "target": [22.0, 2.5, 0] },
+        "top": { "pos": [52.0, 88.0, 18.0], "target": [52.0, 0, 0] }
+      },
+      "dimLabels": {
+        "en": { "height": "41.2 m radiator span", "width": "102.2 m overall length" },
+        "de": { "height": "41,2 m Radiatoren", "width": "102,2 m Gesamtlänge" },
+        "es": { "height": "41,2 m radiadores", "width": "102,2 m de longitud" },
+        "ja": { "height": "41.2 m ラジエーター幅", "width": "102.2 m 全長" },
+        "ko": { "height": "41.2 m 방열판 폭", "width": "102.2 m 전체 길이" },
+        "ru": { "height": "41,2 м размах радиаторов", "width": "102,2 м длина корабля" },
+        "zh": { "height": "41.2 m 散热翼展", "width": "102.2 m 总长" }
+      },
+      "linkedModule": {
+        "targetId": "esa-2004-house",
+        "label": {
+          "en": "Inspect Mars House standing upright →",
+          "de": "Marshaus aufrecht stehend ansehen →",
+          "es": "Ver la casa marciana de pie →",
+          "ja": "火星居住棟を起立状態で詳しく見る →",
+          "ko": "화성 거주동 세워진 상태로 보기 →",
+          "ru": "Открыть марсианский дом стоя →",
+          "zh": "单独竖立查看火星居住舱 →"
+        }
+      },
+      "eyebrow": {
+        "en": "FILM 1 · ESA 2004 SHIP",
+        "de": "FILM 1 · ESA 2004 SCHIFF",
+        "es": "FILM 1 · NAVE ESA 2004",
+        "ja": "FILM 1 · ESA 2004 宇宙船",
+        "ko": "FILM 1 · ESA 2004 우주선",
+        "ru": "ФИЛЬМ 1 · КОРАБЛЬ ESA 2004",
+        "zh": "FILM 1 · ESA 2004 火星飞船"
+      },
+      "tabLabel": {
+        "en": "ESA 2004 Ship (102 m)",
+        "de": "ESA 2004 Schiff (102 m)",
+        "es": "Nave ESA 2004 (102 m)",
+        "ja": "ESA 2004 宇宙船 (102 m)",
+        "ko": "ESA 2004 우주선 (102 m)",
+        "ru": "Корабль ESA 2004 (102 м)",
+        "zh": "ESA 2004 飞船 (102 m)"
+      },
+      "title": {
+        "en": "Europe's 102-metre Mars transit ship (2004)",
+        "de": "Europas 102-Meter-Marsschiff (2004)",
+        "es": "La nave europea de 102 metros a Marte (2004)",
+        "ja": "欧州の全長102メートル火星往還船（2004）",
+        "ko": "유럽의 길이 102m 화성 왕복선 (2004)",
+        "ru": "Европейский 102-метровый корабль к Марсу (2004)",
+        "zh": "欧洲102米级火星往返飞船方案（2004）"
+      },
+      "cardTitle": {
+        "en": "ESA Mars Transit Ship (2004)",
+        "de": "ESA-Marsschiff (2004)",
+        "es": "Nave marciana de la ESA (2004)",
+        "ja": "ESA 火星往還船（2004）",
+        "ko": "ESA 화성 우주선 (2004)",
+        "ru": "Корабль ESA для полёта к Марсу (2004)",
+        "zh": "ESA 火星往返飞船（2004）"
+      },
+      "subtitle": {
+        "en": "ESA CDF-20(A), 2004. A study for six astronauts, never built.",
+        "de": "ESA CDF-20(A), 2004. Studie für sechs Astronauten, nie gebaut.",
+        "es": "ESA CDF-20(A), 2004. Estudio para seis astronautas, nunca construido.",
+        "ja": "ESA CDF-20(A)、2004年。宇宙飛行士6名向けの構想（未製造）。",
+        "ko": "ESA CDF-20(A), 2004년. 우주인 6명용 연구안(미제작).",
+        "ru": "ESA CDF-20(A), 2004. Проект на шестерых астронавтов, никогда не строился.",
+        "zh": "ESA CDF-20(A)，2004年六人火星任务研究方案，从未建造。"
+      },
+      "cardDesc": {
+        "en": "102 m nuclear-thermal & cryo stack with an onboard 4.5 m centrifuge, solar-storm shelter, and docked Mars House.",
+        "de": "102 m langes Schiff mit 4,5-m-Zentrifuge an Bord, Strahlenschutz-Kabinen und angedocktem Marshaus.",
+        "es": "Nave de 102 m con centrífuga de 4,5 m a bordo, refugio antirradiación y la casa marciana acoplada en proa.",
+        "ja": "直径4.5 mの遠心重力装置、太陽嵐シェルター、先端にドッキングした火星居住棟を備えた全長102 mの宇宙船。",
+        "ko": "지름 4.5 m 원심력 장치, 태양 폭풍 대피소, 전방 화성 거주동을 갖춘 길이 102 m 우주선.",
+        "ru": "102-метровый корабль с бортовой центрифугой Ø 4,5 м, укрытием от солнечных вспышек и пристыкованным домом для Марса.",
+        "zh": "全长102米，内置4.5米离心机、太阳风暴避难舱，前端对接火星居住舱。"
+      },
+      "chips": {
+        "en": ["102 m long", "4.5 m centrifuge", "6 crew", "Docked Mars House"],
+        "de": ["102 m lang", "4,5-m-Zentrifuge", "6 Personen", "Mit Marshaus"],
+        "es": ["102 m largo", "Centrífuga 4,5 m", "6 tripulantes", "Casa acoplada"],
+        "ja": ["全長 102 m", "4.5 m 遠心機", "乗員 6名", "居住棟ドッキング"],
+        "ko": ["길이 102 m", "4.5 m 원심기", "승무원 6명", "거주동 도킹"],
+        "ru": ["длина 102 м", "центрифуга 4,5 м", "6 астронавтов", "дом на носу"],
+        "zh": ["全长 102 m", "4.5 m 离心机", "6名乘员", "前端对接居住舱"]
+      },
+      "notes": {
+        "en": "Never built: reconstructed from ESA's 422-page CDF-20(A) report (2004). Tank walls in cutaway are thickened for visibility.",
+        "de": "Nie gebaut: rekonstruiert nach dem 422-seitigen ESA-Bericht CDF-20(A) (2004). Tankwände im Schnitt zur Sichtbarkeit verstärkt.",
+        "es": "Nunca construido: reconstruido a partir del informe ESA CDF-20(A) de 422 páginas (2004).",
+        "ja": "未製造：2004年のESA報告書CDF-20(A)（全422頁）をもとに3D復元。",
+        "ko": "미제작: 2004년 ESA CDF-20(A) 422쪽 보고서를 바탕으로 3D 복원했습니다.",
+        "ru": "Построено не было: 3D-реконструкция по 422-страничному отчёту ESA CDF-20(A) 2004 года. Стенки баков в разрезе утолщены для наглядности.",
+        "zh": "从未建造：依据2004年ESA 422页CDF-20(A)报告复原。"
+      },
+      "addedNote": {
+        "en": "Parts not drawn in ESA's 2004 report were reconstructed from engineering specs.",
+        "de": "Teile ohne Zeichnung im ESA-Bericht 2004 wurden nach technischen Daten rekonstruiert.",
+        "es": "Las piezas sin plano en el informe de la ESA de 2004 se reconstruyeron según sus especificaciones.",
+        "ja": "ESA 2004年報告書に図面がない部品は仕様値から独自に復元しました。",
+        "ko": "2004년 ESA 보고서에 도면이 없는 부품은 사양을 바탕으로 복원했습니다.",
+        "ru": "Детали, которых не было на чертежах отчёта ESA 2004 года, восстановлены нами по инженерным параметрам.",
+        "zh": "2004年ESA报告中未给出图纸的部件由我们依据技术指标复原。"
+      },
+      "sizesSummary": {
+        "en": "Main sizes: ESA CDF-20(A) report vs our 3D model",
+        "de": "Hauptmaße: ESA-Bericht CDF-20(A) vs. unser 3D-Modell",
+        "es": "Medidas principales: informe ESA CDF-20(A) vs. nuestro modelo 3D",
+        "ja": "主要寸法：ESA CDF-20(A)報告書と3Dモデルの照合",
+        "ko": "주요 치수: ESA CDF-20(A) 보고서와 3D 모델 대조",
+        "ru": "Главные размеры: отчёт ESA CDF-20(A) и наша 3D-модель",
+        "zh": "主要尺寸：ESA CDF-20(A)报告与3D模型对照"
+      },
+      "sizesFootnote": {
+        "en": "Source: ESA CDF-20(A), February 2004",
+        "de": "Quelle: ESA CDF-20(A), Februar 2004",
+        "es": "Fuente: ESA CDF-20(A), febrero de 2004",
+        "ja": "出典：ESA CDF-20(A)（2004年2月）",
+        "ko": "출처: ESA CDF-20(A), 2004년 2월",
+        "ru": "Источник: отчёт ESA CDF-20(A), февраль 2004",
+        "zh": "来源：ESA CDF-20(A)（2004年2月）"
+      },
+      "facts": [
+        {
+          "num": { "en": "102.2 m", "de": "102,2 m", "es": "102,2 m", "ja": "102.2 m", "ko": "102.2 m", "ru": "102,2 м", "zh": "102.2 m" },
+          "text": {
+            "en": "Almost as tall as a Saturn V — assembled in Earth orbit.",
+            "de": "Fast so lang wie eine Saturn V — im Erdorbit montiert.",
+            "es": "Casi tan larga como un Saturno V, ensamblada en órbita terrestre.",
+            "ja": "サターンV型ロケットに匹敵する全長で、地球軌道上で組み立てる計画でした。",
+            "ko": "새턴 V 로켓에 맞먹는 길이로, 지구 궤도에서 조립할 계획이었습니다.",
+            "ru": "Почти как ракета «Сатурн-5» — собирается на орбите Земли.",
+            "zh": "长度接近土星五号火箭，计划在地球轨道组装。"
+          }
+        },
+        {
+          "num": { "en": "21 rpm", "de": "21 U/min", "es": "21 rpm", "ja": "21 rpm", "ko": "21 rpm", "ru": "21 об/мин", "zh": "21 转/分" },
+          "text": {
+            "en": "A 4.5 m centrifuge spins two crew at 1g at the feet with a 500 kg counterweight.",
+            "de": "Eine 4,5-m-Zentrifuge erzeugt 1g an den Füßen mit 500 kg Gegengewicht.",
+            "es": "Una centrífuga de 4,5 m genera 1g en los pies con un contrapeso de 500 kg.",
+            "ja": "直径4.5 mの遠心機が500 kgのカウンターウェイトと共に回転し足元に1gを作ります。",
+            "ko": "지름 4.5 m 원심기가 500 kg 균형추와 함께 회전해 발끝에 1g를 만듭니다.",
+            "ru": "Центрифуга Ø 4,5 м с полутонным противовесом создаёт 1g у ступней.",
+            "zh": "4.5米离心机配500公斤配重旋转，在宇航员脚部产生1g重力。"
+          }
+        },
+        {
+          "num": { "en": "0.5 m", "de": "0,5 m", "es": "0,5 m", "ja": "0.5 m", "ko": "0.5 m", "ru": "0,5 м", "zh": "0.5 m" },
+          "text": {
+            "en": "The six sleeping cabins double as a solar-storm shelter wrapped in half a metre of water and food.",
+            "de": "Die sechs Schlafkabinen dienen als Strahlenschutz mit 0,5 m Wasser- und Vorratswänden.",
+            "es": "Las seis cabinas sirven de refugio solar rodeadas de medio metro de agua y víveres.",
+            "ja": "6つの寝室は水と食料の0.5 m厚の壁で囲まれた太陽嵐シェルターを兼ねています。",
+            "ko": "6개의 침실은 물과 식량으로 0.5 m 두께를 두른 태양 폭풍 대피소를 겸합니다.",
+            "ru": "Шесть кают служат укрытием от вспышек: стены в полметра из воды и запасов еды.",
+            "zh": "6间卧舱同时作为太阳风暴避难所，四周包裹半米厚的水和食物。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "esa-2004-house",
+      "filmId": "film-01-mars",
+      "ready": true,
+      "category": "base",
+      "nature": "concept",
+      "year": 2004,
+      "agency": "ESA",
+      "pageUrl": "./film-01-mars/",
+      "hash": "#esa-2004-house",
+      "preview": "./film-01-mars/esa-2004/preview_house.jpg",
+      "assetsBase": "./esa-2004/",
+      "glb": "./esa-2004/esa_2004_house.glb",
+      "partsCsv": "./esa-2004/parts_house.csv",
+      "sizesCsv": "./esa-2004/sizes_house.csv",
+      "tourJson": "./esa-2004/tour_house.json",
+      "sizeMB": 8.9,
+      "primarySourceUrl": "https://planete-mars.com/wp-content/uploads/2024/12/ESA_mission.pdf",
+      "primarySourceLabel": "ESA CDF-20(A) (2004)",
+      "passportUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/esa-2004/PASSPORT.md",
+      "sizesCsvUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/esa-2004/sizes_house.csv",
+      "partsCsvUrl": "https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/esa-2004/parts_house.csv",
+      "filmTimeSec": 1055,
+      "filmTimeLabel": "17:35",
+      "partCounts": { "document": 33, "named": 0, "finish": 0, "ours": 10 },
+      "hasInteriorToggle": true,
+      "hasCentrifuge": false,
+      "hasFoldLadders": true,
+      "alwaysShowScale": true,
+      "cameraPresets": {
+        "whole": { "pos": [-2.2, 4.4, -12.8], "target": [0, 4.1, 0] },
+        "cabin": { "pos": [-11.8, 4.6, 1.8], "target": [0, 4.3, 0] },
+        "engines": { "pos": [-5.5, 1.8, -6.5], "target": [0, 1.5, 0] },
+        "top": { "pos": [-2.0, 15.5, -5.5], "target": [0, 4.2, 0] }
+      },
+      "dimLabels": {
+        "en": { "height": "8.9 m tall (4 levels)", "width": "5.9 m across landing legs" },
+        "de": { "height": "8,9 m hoch (4 Ebenen)", "width": "5,9 m über Landebeine" },
+        "es": { "height": "8,9 m de alto (4 niveles)", "width": "5,9 m entre patas" },
+        "ja": { "height": "全高 8.9 m（4層）", "width": "着陸脚幅 5.9 m" },
+        "ko": { "height": "높이 8.9 m (4층)", "width": "착륙 다리 폭 5.9 m" },
+        "ru": { "height": "8,9 м высота (4 уровня)", "width": "5,9 м по опорам" },
+        "zh": { "height": "高 8.9 m（4层）", "width": "着陆腿跨距 5.9 m" }
+      },
+      "linkedModule": {
+        "targetId": "esa-2004-ship",
+        "label": {
+          "en": "← Return to full 102 m ship",
+          "de": "← Zurück zum 102-m-Schiff",
+          "es": "← Volver a la nave de 102 m",
+          "ja": "← 全長102 m宇宙船に戻る",
+          "ko": "← 102 m 우주선 전체로 돌아가기",
+          "ru": "← Вернуться к 102-метровому кораблю",
+          "zh": "← 返回102米整船视图"
+        }
+      },
+      "eyebrow": {
+        "en": "FILM 1 · ESA 2004 MARS HOUSE",
+        "de": "FILM 1 · ESA 2004 MARSHAUS",
+        "es": "FILM 1 · CASA MARCIANA ESA 2004",
+        "ja": "FILM 1 · ESA 2004 火星居住棟",
+        "ko": "FILM 1 · ESA 2004 화성 거주동",
+        "ru": "ФИЛЬМ 1 · ДОМ НА МАРСЕ ESA 2004",
+        "zh": "FILM 1 · ESA 2004 火星居住舱"
+      },
+      "tabLabel": {
+        "en": "ESA Mars House (standing)",
+        "de": "ESA Marshaus (stehend)",
+        "es": "Casa Marciana ESA (de pie)",
+        "ja": "ESA 火星居住棟（起立）",
+        "ko": "ESA 화성 거주동 (기립)",
+        "ru": "Дом на Марсе ESA (стоя)",
+        "zh": "ESA 火星居住舱（竖立）"
+      },
+      "title": {
+        "en": "ESA's four-level Mars surface house (standing on Mars)",
+        "de": "Das vierstöckige ESA-Marshaus (stehend auf dem Mars)",
+        "es": "La casa marciana de cuatro niveles de la ESA (de pie)",
+        "ja": "ESAの4層火星居住棟（着陸・起立状態）",
+        "ko": "ESA 4층 화성 표면 거주동 (착륙 기립 상태)",
+        "ru": "Четырёхэтажный дом ESA на поверхности Марса (стоя)",
+        "zh": "ESA 四层火星表面居住舱（着陆竖立状态）"
+      },
+      "cardTitle": {
+        "en": "ESA Mars Surface House (2004)",
+        "de": "ESA-Marshaus (2004)",
+        "es": "Casa marciana de la ESA (2004)",
+        "ja": "ESA 火星居住棟（2004）",
+        "ko": "ESA 화성 거주동 (2004)",
+        "ru": "Марсианский дом ESA (2004)",
+        "zh": "ESA 火星表面居住舱（2004）"
+      },
+      "subtitle": {
+        "en": "ESA CDF-20(A), 2004. Detached from the 102 m ship and standing upright on its landing legs.",
+        "de": "ESA CDF-20(A), 2004. Vom 102-m-Schiff abgekoppelt und aufrecht auf seinen Landebeinen.",
+        "es": "ESA CDF-20(A), 2004. Separada de la nave de 102 m y de pie sobre sus patas de aterrizaje.",
+        "ja": "ESA CDF-20(A)、2004年。102 m宇宙船から切り離し着陸脚で起立した状態。",
+        "ko": "ESA CDF-20(A), 2004년. 102 m 우주선에서 분리해 착륙 다리로 선 상태.",
+        "ru": "ESA CDF-20(A), 2004. Отдельно от 102-метрового корабля, вертикально на посадочных опорах.",
+        "zh": "ESA CDF-20(A)，2004年。与102米飞船分离后竖立在着陆腿上的状态。"
+      },
+      "cardDesc": {
+        "en": "Vertical four-level habitat standing on Mars: suitports with fold-down ladders, lab, common room, and top sleeping cabins.",
+        "de": "Aufrechtes vierstöckiges Habitat: Außenschleusen für Raumanzüge mit Klapptreppen, Labor, Aufenthaltsraum und Schlafkabinen oben.",
+        "es": "Hábitat vertical de cuatro niveles: puertos externos de trajes con escaleras abatibles, laboratorio, sala común y cabinas arriba.",
+        "ja": "着陸脚で立つ4層居住棟。背面着脱式宇宙服ポートと折りたたみ梯子、作業室、共用スペース、上層寝室を再現。",
+        "ko": "착륙 다리로 선 4층 거주동: 접이식 사다리가 달린 외장 우주복 포트, 작업실, 공용실, 상층 침실 구성.",
+        "ru": "Четыре уровня стоя на опорах: наружные люки скафандров с откидными лесенками, рабочий отсек, общая комната и каюты наверху.",
+        "zh": "竖立于火星表面的四层居住舱：外挂宇航服接口与折叠梯、工作层、公共区和顶层卧舱。"
+      },
+      "chips": {
+        "en": ["4 levels", "Rear-entry suitports", "Standing upright", "1.8 m scale"],
+        "de": ["4 Ebenen", "Außen-Anzugports", "Aufrecht stehend", "1,8-m-Maßstab"],
+        "es": ["4 niveles", "Puertos de trajes", "De pie", "Escala 1,8 m"],
+        "ja": ["4層構造", "外付け宇宙服ポート", "起立状態", "1.8 m人物比較"],
+        "ko": ["4층 구조", "외장 우주복 포트", "기립 상태", "1.8 m 비교"],
+        "ru": ["4 уровня", "люки скафандров", "стоя на опорах", "человек 1,8 м"],
+        "zh": ["4层结构", "外挂宇航服接口", "着陆竖立", "1.8 m比例"]
+      },
+      "notes": {
+        "en": "Never built: standing Mars surface configuration of ESA's 2004 lander habitat (CDF-20(A), ch. 4).",
+        "de": "Nie gebaut: stehende Marsoberflächen-Konfiguration des ESA-Habitats von 2004 (CDF-20(A), Kap. 4).",
+        "es": "Nunca construida: configuración de pie sobre Marte del hábitat ESA de 2004 (CDF-20(A), cap. 4).",
+        "ja": "未製造：2004年ESA着陸居住棟の火星表面起立状態（CDF-20(A) 第4章）。",
+        "ko": "미제작: 2004년 ESA 착륙 거주동의 화성 표면 기립 구성 (CDF-20(A) 4장).",
+        "ru": "Построено не было: стоячее положение марсианского дома ESA 2004 года на поверхности Марса (CDF-20(A), гл. 4).",
+        "zh": "从未建造：2004年ESA着陆居住舱在火星表面的竖立构型（CDF-20(A) 第4章）。"
+      },
+      "addedNote": {
+        "en": "Interior fixtures not drawn in ESA's 2004 report were reconstructed to match room layouts and volumes.",
+        "de": "Nicht gezeichnete Inneneinrichtungen wurden passend zu Raumplänen und Volumen rekonstruiert.",
+        "es": "El equipamiento interior sin planos detallados se reconstruyó según la distribución y volúmenes del informe.",
+        "ja": "報告書に詳細図がない内装設備は間取りと容積に合わせて復元しました。",
+        "ko": "보고서에 상세 도면이 없는 내부 설비는 평면과 부피에 맞춰 복원했습니다.",
+        "ru": "Внутреннее оснащение, не прорисованное в отчёте ESA 2004 года, восстановлено по планам этажей и объёмам.",
+        "zh": "报告中未细画的舱内设施按楼层平面图与容积复原。"
+      },
+      "sizesSummary": {
+        "en": "Main sizes: ESA Mars House (CDF-20(A)) vs our 3D model",
+        "de": "Hauptmaße: ESA-Marshaus (CDF-20(A)) vs. unser 3D-Modell",
+        "es": "Medidas principales: Casa marciana ESA (CDF-20(A)) vs. nuestro modelo 3D",
+        "ja": "主要寸法：ESA火星居住棟（CDF-20(A)）と3Dモデルの照合",
+        "ko": "주요 치수: ESA 화성 거주동 (CDF-20(A))과 3D 모델 대조",
+        "ru": "Главные размеры: марсианский дом ESA и наша 3D-модель",
+        "zh": "主要尺寸：ESA火星居住舱与3D模型对照"
+      },
+      "sizesFootnote": {
+        "en": "Source: ESA CDF-20(A), ch. 4 (pp. 260–268)",
+        "de": "Quelle: ESA CDF-20(A), Kap. 4 (S. 260–268)",
+        "es": "Fuente: ESA CDF-20(A), cap. 4 (págs. 260–268)",
+        "ja": "出典：ESA CDF-20(A) 第4章（260–268頁）",
+        "ko": "출처: ESA CDF-20(A) 4장 (260–268쪽)",
+        "ru": "Источник: ESA CDF-20(A), гл. 4 (с. 260–268)",
+        "zh": "来源：ESA CDF-20(A) 第4章（260–268页）"
+      },
+      "facts": [
+        {
+          "num": { "en": "3 suits", "de": "3 Anzüge", "es": "3 trajes", "ja": "宇宙服 3着", "ko": "우주복 3벌", "ru": "3 скафандра", "zh": "3套宇航服" },
+          "text": {
+            "en": "Spacesuits hang outside on rear-entry hatches so Martian dust never enters the house.",
+            "de": "Raumanzüge hängen außen mit Rückeneinstieg — Marsstaub bleibt draußen.",
+            "es": "Los trajes cuelgan por fuera con entrada trasera para que el polvo marciano nunca entre.",
+            "ja": "宇宙服は外壁に背面接続され、火星の砂埃を室内に持ち込まずに出入りできます。",
+            "ko": "우주복이 외벽에 등쪽 출입 방식으로 달려 화성 먼지가 실내로 들어오지 않습니다.",
+            "ru": "Скафандры висят снаружи, в них входят через спину — марсианская пыль остаётся за бортом.",
+            "zh": "宇航服挂在舱外并从背部穿入，防止火星尘埃带入舱内。"
+          }
+        },
+        {
+          "num": { "en": "25 m", "de": "25 m", "es": "25 m", "ja": "25 m", "ko": "25 m", "ru": "25 м", "zh": "25 m" },
+          "text": {
+            "en": "An inflatable heat shield 25 m wide slows the house before five 37 m parachutes open.",
+            "de": "Ein 25 m breiter aufblasbarer Hitzeschild bremst das Haus vor fünf 37-m-Fallschirmen.",
+            "es": "Un escudo inflable de 25 m frena la casa antes de abrir cinco paracaídas de 37 m.",
+            "ja": "直径25 mの膨張式耐熱シールドで減速し、その後37 mのパラシュート5基を開きます。",
+            "ko": "지름 25 m 팽창식 열방패로 감속한 뒤 37 m 낙하산 5개를 펼칩니다.",
+            "ru": "Надувной щит диаметром 25 м тормозит дом перед раскрытием пяти 37-метровых парашютов.",
+            "zh": "25米充气隔热盾先减速，随后展开五具37米降落伞。"
+          }
+        },
+        {
+          "num": { "en": "37 s", "de": "37 s", "es": "37 s", "ja": "37秒", "ko": "37초", "ru": "37 с", "zh": "37秒" },
+          "text": {
+            "en": "Only the final two kilometres use landing engines — about 37 seconds of powered descent.",
+            "de": "Nur die letzten zwei Kilometer laufen auf Triebwerken — rund 37 Sekunden Landebrand.",
+            "es": "Solo los últimos dos kilómetros usan motores: unos 37 segundos de descenso propulsado.",
+            "ja": "エンジン噴射を使うのは最後の2 kmだけ、約37秒間の軟着陸です。",
+            "ko": "마지막 2 km만 착륙 엔진을 사용하며 약 37초 만에 내려앉습니다.",
+            "ru": "Последние два километра дом садится на двигателях — около 37 секунд.",
+            "zh": "仅最后2公里使用着陆发动机，动力下降约37秒。"
+          }
+        }
+      ]
+    }
+  ]
+}

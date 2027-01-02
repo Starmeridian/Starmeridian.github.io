@@ -1,0 +1,11 @@
+size,"ESA, m",how we know,where,"our model, m","difference, %",note
+"Lower floor height above ground",1.9,printed,"p. 264",1.90,0.0,airlock chamber and work room
+"Middle floor height above ground",4.2,printed,"p. 264",4.20,0.0,common room and kitchen
+"Upper floor height above ground",5.5,printed,"p. 264",5.50,0.0,three sleeping cocoons
+"Habitat outer cylinder diameter",3.5,printed,"p. 255, 264",3.53,+0.9,suit gallery fits inside cylinder
+"Suitport cover length (side)",1.93,printed,"p. 265",1.96,+1.6,fold-down ladders reach ground
+"Fuel-cell tank sphere diameter",1.1,printed,"p. 310",1.10,0.0,six external hydrogen/oxygen spheres
+"Fuel-cell sphere ring radius",2.37,printed,"p. 310",2.38,+0.4,mounted around lower stage
+"Upper floor cutout radius",0.94,measured,"p. 266",0.94,0.0,open atrium above table
+"Sliding airlock door width",0.7,printed,"p. 265",0.70,0.0,between suit chamber and work room
+"Pass-through sample box",0.4,printed,"p. 265",0.40,0.0,0.40 × 0.40 m two-door airlock box

@@ -1,0 +1,19 @@
+size,"ESA, m",how we know,where,"our model, m","difference, %",note
+"Overall ship length",102.236,printed,"p. 132",102.236,0.0,assembled in Earth orbit
+"Solar wing span",39.8,printed,"p. 133",39.844,+0.1,four fold-out wings
+"Radiator span",41.2,printed,"p. 133",41.190,-0.0,eight radiator panels per side
+"Living module inner diameter",5.8,printed,"p. 133",5.72,-1.4,four-level transit habitat
+"Centrifuge diameter",4.5,printed,"p. 220, 223",4.50,0.0,"two crew beds, 21 rpm"
+"Counterweight wheel diameter",3.6,printed,"p. 224, 225",3.60,0.0,500 kg counter-rotating wheel
+"Centrifuge room length",5.95,printed,"p. 148",5.95,0.0,6.20 m minus bulkhead thickness
+"Work deck length",2.45,printed,"p. 148",2.45,0.0,three workstations and two flywheel gyms
+"Sleeping cabin height",2.2,printed,"p. 148",2.20,0.0,six cabins inside radiation shelter
+"Radiation shelter wall thickness",0.5,printed,"p. 150",0.50,0.0,water and food shielding ring
+"Common room length",2.4,printed,"p. 148",2.40,0.0,galley and crew table
+"Cryogenic stage tank diameter",4.9,printed,"p. 235",4.90,0.0,5.0 m outer minus insulation
+"Vulcain 2 nozzle exit",2.1,printed,"p. 231",2.10,0.0,12 booster propulsion units
+"RD-0212 nozzle exit",2.04,measured,"fig. 3-13",2.04,0.0,4 Mars-orbit insertion units
+"Main communications dish",3.0,printed,"p. 216",3.00,0.0,high-gain antenna
+"Earth return capsule adapter",1.371,printed,"p. 220, 225",1.371,0.0,docking interface diameter
+"Cupola dome ring diameter",2.0,printed,"p. 225",2.00,0.0,observation dome
+"External airlock hatch",0.9,printed,"p. 225",0.90,0.0,three EVA suits inside

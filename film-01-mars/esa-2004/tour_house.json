@@ -1,0 +1,180 @@
+{
+  "model": "esa-2004-house",
+  "stops": [
+    {
+      "id": "suitports",
+      "camera": [-0.8, 2.9, -7.2],
+      "target": [0.0, 2.5, -1.0],
+      "openCabin": false,
+      "matchPrefixes": ["house_suits", "house_suit_gallery", "house_ladder", "house_platform"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",
+      "label": {
+        "en": "Suit gallery",
+        "de": "Anzug-Galerie",
+        "es": "Galería de trajes",
+        "ja": "宇宙服ギャラリー",
+        "ko": "우주복 갤러리",
+        "ru": "Скафандры и трапы",
+        "zh": "宇航服廊道"
+      },
+      "title": {
+        "en": "Three rear-entry suitports with fold-down ladders",
+        "de": "Drei Rückeneinstieg-Anzugports mit Klapptreppen",
+        "es": "Tres puertos de trajes con escaleras abatibles",
+        "ja": "折りたたみ梯子付き背面着脱式宇宙服ポート 3基",
+        "ko": "접이식 사다리가 달린 외장 우주복 포트 3기",
+        "ru": "Три скафандра в наружной галерее с трапами",
+        "zh": "三套带折叠梯的后入式外挂宇航服接口"
+      },
+      "desc": {
+        "en": "Astronauts crawl into their suits from inside the house through sealed rear hatches, then step down the lowered covers straight onto Martian ground without bringing dust inside.",
+        "de": "Die Crew steigt von innen durch abgedichtete Rückenluken in die Anzüge und geht über die herabgeklappten Leitern direkt auf den Mars — Staub bleibt draußen.",
+        "es": "Los astronautas entran a los trajes desde el interior por escotillas traseras selladas y bajan por las tapas abatidas sin meter polvo marciano.",
+        "ja": "宇宙飛行士は室内から密閉背面ハッチを通って宇宙服に入り、倒した扉の梯子でそのまま火星へ降りるため砂埃を持ち込みません。",
+        "ko": "우주인은 실내에서 밀폐된 등쪽 해치로 우주복에 들어가 내려진 덮개 사다리를 타고 곧장 화성으로 내려가 먼지 유입을 막습니다.",
+        "ru": "Астронавты входят в скафандры изнутри через спинные люки и спускаются по откидным крышкам-трапам прямо на грунт, оставляя пыль снаружи.",
+        "zh": "宇航员从舱内经密封背门钻入宇航服，沿放下的外盖梯子直接踏上火星，不把尘埃带入室内。"
+      }
+    },
+    {
+      "id": "airlock",
+      "camera": [-6.4, 3.0, -1.6],
+      "target": [0.0, 2.7, -0.4],
+      "openCabin": true,
+      "matchPrefixes": ["house_chamber_wall", "house_sample_lock", "house_rest_cabin", "house_tools_outside"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 264, 265",
+      "label": {
+        "en": "Airlock & samples",
+        "de": "Schleuse & Proben",
+        "es": "Esclusa y muestras",
+        "ja": "前室・試料ボックス",
+        "ko": "에어록·시료함",
+        "ru": "Шлюз и ящик проб",
+        "zh": "气闸与采样箱"
+      },
+      "title": {
+        "en": "Pre-breathing chamber, sliding door & pass-through sample box",
+        "de": "Vorkammer, Schiebetür & Durchreiche für Bodenproben",
+        "es": "Cámara de salida, puerta corredera y caja de muestras",
+        "ja": "前室・スライド扉・両面開閉の試料受け渡しボックス",
+        "ko": "출입 전실·미닫이문·양면 시료 전달함",
+        "ru": "Камера выхода, сдвижная дверь и сквозной ящик проб",
+        "zh": "预呼吸气闸室、滑动门与双门样品传递箱"
+      },
+      "desc": {
+        "en": "A 0.70 m sliding door isolates the suit chamber from the work deck. Outside tools sit right beside a 40 × 40 cm two-door pass-through box for passing rock samples inside.",
+        "de": "Eine 0,70-m-Schiebetür trennt die Anzugkammer vom Arbeitsraum; daneben sitzt eine 40 × 40 cm große Proben-Durchreiche mit zwei Türen.",
+        "es": "Una puerta corredera de 0,70 m separa la cámara de trajes del área de trabajo; junto a las herramientas exteriores hay una caja pasamuestras de 40 × 40 cm.",
+        "ja": "幅0.70 mのスライド扉で宇宙服前室と作業室を仕切り、外壁の40×40 cm両面ボックスから岩石試料を室内へ受け渡します。",
+        "ko": "0.70 m 미닫이문이 우주복 전실과 작업실을 분리하며, 외부 도구 옆 40×40 cm 양면 박스로 암석 시료를 안으로 전달합니다.",
+        "ru": "Сдвижная дверь шириной 0,70 м отделяет камеру скафандров от рабочего отсека, а сквозной ящик 40 × 40 см позволяет передавать пробы грунта внутрь.",
+        "zh": "0.70米宽滑动门将宇航服气闸与工作间隔开，外墙工具旁设有40×40厘米双门传递箱用于向内送入岩土样品。"
+      }
+    },
+    {
+      "id": "work",
+      "camera": [-6.0, 3.2, 3.2],
+      "target": [0.2, 2.9, 0.9],
+      "openCabin": true,
+      "matchPrefixes": ["house_work_place", "house_toilet", "house_life_support"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 260, 263–265",
+      "label": {
+        "en": "Work & life support",
+        "de": "Arbeit & Technik",
+        "es": "Trabajo y soporte",
+        "ja": "作業室・生命維持",
+        "ko": "작업실·생명유지",
+        "ru": "Рабочий отсек",
+        "zh": "工作与环控层"
+      },
+      "title": {
+        "en": "Lower work station, toilet & under-floor life support",
+        "de": "Arbeitsplatz, Toilette & Lebenserhaltung unter dem Boden",
+        "es": "Puesto de trabajo, aseo y soporte vital bajo el suelo",
+        "ja": "下層ワークステーション・トイレ・床下生命維持装置",
+        "ko": "하층 작업대·화장실·바닥 아래 생명유지장치",
+        "ru": "Рабочее место с тремя экранами, туалет и СЖО под полом",
+        "zh": "三屏工作台、卫生间与地板下生命保障系统"
+      },
+      "desc": {
+        "en": "Three screens and two stools face the sample area, next to a raised-floor toilet compartment. Beneath the deck sit water tanks, CO₂ scrubbers, and air fans.",
+        "de": "Drei Bildschirme und zwei Hocker neben der erhöhten Toilette; unter dem Boden liegen Wassertanks, CO₂-Absorber und Lüfter.",
+        "es": "Tres pantallas y dos taburetes junto al aseo elevado; bajo el suelo se alojan los depósitos de agua, depuradores de CO₂ y ventiladores.",
+        "ja": "3画面の作業卓と2脚のスツール、段差のあるトイレ区画が並び、床下に水タンク・CO₂除去装置・送風機が収まります。",
+        "ko": "모니터 3대와 의자 2개가 화장실 옆에 놓여 있고, 바닥 아래에는 물 탱크·이산화탄소 제거기·송풍기가 들어갑니다.",
+        "ru": "Три экрана и два табурета рядом с туалетом на приподнятом полу; под настилом скрыты баки воды, поглотители CO₂ и вентиляторы.",
+        "zh": "三块显示器与两把凳子毗邻抬高地板的卫生间，地板下方布置储水箱、二氧化碳净化器与风机。"
+      }
+    },
+    {
+      "id": "common",
+      "camera": [-6.8, 4.9, 1.2],
+      "target": [0.0, 4.7, 0.0],
+      "openCabin": true,
+      "matchPrefixes": ["house_common_room"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 145, 266",
+      "label": {
+        "en": "Common room",
+        "de": "Aufenthaltsraum",
+        "es": "Sala común",
+        "ja": "共用ルーム",
+        "ko": "공용실",
+        "ru": "Общая комната",
+        "zh": "公共起居层"
+      },
+      "title": {
+        "en": "Middle floor: dining table, galley & Mars windows",
+        "de": "Mittlere Ebene: Esstisch, Kombüse & Marsfenster",
+        "es": "Planta media: mesa, cocina y ventanas a Marte",
+        "ja": "中層：ダイニング・ギャレー・火星を望む窓",
+        "ko": "중층: 식탁·주방·화성 전망 창문",
+        "ru": "Средний этаж: столовая, кухня и иллюминаторы",
+        "zh": "中层：餐桌、厨房与火星舷窗"
+      },
+      "desc": {
+        "en": "At 4.2 m above Martian soil, the crew gathers around a compact table and galley beneath an open atrium leading up to the sleeping deck.",
+        "de": "Auf 4,2 m Höhe versammelt sich die Crew an Tisch und Kombüse unter einem offenen Durchgang hinauf zum Schlafdeck.",
+        "es": "A 4,2 m sobre el suelo marciano, la tripulación comparte mesa y cocina bajo un atrio abierto hacia las cabinas de descanso.",
+        "ja": "地表から高さ4.2 mの中層。上層へ抜ける吹き抜けの下に食卓と簡易キッチンがあります。",
+        "ko": "화성 지면 4.2 m 위 중층. 상층으로 트인 공간 아래 식탁과 주방이 자리합니다.",
+        "ru": "На высоте 4,2 м над грунтом расположен общий стол и кухня, а над столом оставлен открытый проём на верхний спальный этаж.",
+        "zh": "距火星地表4.2米处设有紧凑餐桌与厨房，餐桌上方留有通往顶层卧舱的挑空井道。"
+      }
+    },
+    {
+      "id": "cocoons",
+      "camera": [-6.5, 6.4, 0.8],
+      "target": [-0.1, 6.1, -0.4],
+      "openCabin": true,
+      "matchPrefixes": ["house_sleeping_cabins", "house_upper_floor"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 264, 267, 268",
+      "label": {
+        "en": "Sleeping cocoons",
+        "de": "Schlafkojen",
+        "es": "Cabinas de sueño",
+        "ja": "上層スリーピングポッド",
+        "ko": "상층 수면 캡슐",
+        "ru": "Каюты-коконы",
+        "zh": "顶层睡眠舱"
+      },
+      "title": {
+        "en": "Top deck: three private sleeping cocoons",
+        "de": "Oberdeck: drei private Schlafkojen",
+        "es": "Planta superior: tres cabinas individuales de descanso",
+        "ja": "最上層：3つの個室スリーピングコクーン",
+        "ko": "최상층: 3개의 개인 수면 코쿤",
+        "ru": "Верхний этаж: три индивидуальные каюты-кокона",
+        "zh": "顶层：三间独立睡眠茧舱"
+      },
+      "desc": {
+        "en": "Three stacked sleep cocoons sit at the top of the 3.5 m cylinder (5.5 m floor height), giving the surface crew quiet private bunks for a 500-day stay.",
+        "de": "Drei Schlafkojen ganz oben im 3,5-m-Zylinder (Bodenhöhe 5,5 m) bieten Rückzugsorte für einen 500-Tage-Aufenthalt.",
+        "es": "Tres cabinas individuales en lo alto del cilindro de 3,5 m (suelo a 5,5 m) ofrecen privacidad durante una estancia de 500 días.",
+        "ja": "直径3.5 mの円筒最上部（床高5.5 m）に3つの個室寝台を備え、最大500日間の滞在を支えます。",
+        "ko": "지름 3.5 m 원통 최상단(바닥 높이 5.5 m)에 3개의 수면 코쿤을 두어 500일 체류 동안 개인 휴식을 보장합니다.",
+        "ru": "На самом верху 3,5-метрового цилиндра (пол на высоте 5,5 м) размещены три индивидуальных спальных кокона для долгой вахты на Марсе.",
+        "zh": "在3.5米直径舱体顶部（地板高5.5米）布置三间独立睡眠茧，满足500天火星驻留的私密休息需求。"
+      }
+    }
+  ]
+}

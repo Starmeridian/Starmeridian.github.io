@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NASA Mars Ascent Vehicle (2022) — Star Meridian 3D Model</title>
-  <meta name="description" content="Interactive 3D model of NASA's 2022 Mars Ascent Vehicle concept, checked against NASA NTRS 20210026439. Inspect every part, sizes, and calculations.">
+  <title>Why Aren't We on Mars Yet? — Star Meridian 3D Models</title>
+  <meta name="description" content="Interactive 3D engineering models behind Star Meridian's Mars documentary: NASA MAV 2022, ESA 2004 Mars Ship & standing Mars House, dimension checks, and sources.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../assets/style.css?v=15">
+  <link rel="stylesheet" href="../assets/style.css?v=21">
   <script type="importmap">
   {
     "imports": {
@@ -16,7 +16,7 @@
   }
   </script>
 </head>
-<body>
+<body data-film-id="film-01-mars">
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="../">
@@ -26,7 +26,7 @@
       <div class="nav-right">
         <div class="nav-links">
           <a class="nav-link" href="../" data-i18n="nav_all">All models</a>
-          <a class="nav-link" href="https://github.com/Starmeridian/Starmeridian.github.io/tree/main/film-01-mars" target="_blank" rel="noopener">GitHub</a>
+          <a class="nav-link" id="nav-github" href="https://github.com/Starmeridian/Starmeridian.github.io/tree/main/film-01-mars" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="lang-bar" role="group" aria-label="Language">
           <button class="lang-btn" type="button" data-lang="en" aria-pressed="true" title="English">EN</button>
@@ -42,9 +42,18 @@
   </header>
 
   <main class="wrap">
-    <p class="eyebrow" data-i18n="eyebrow">FILM 1 · MAV 2022</p>
-    <h1 data-i18n="title">The rocket that would lift two astronauts off Mars</h1>
-    <p class="subtitle" data-i18n="subtitle">NASA, 2022. A concept, never built.</p>
+    <div class="model-tabs" id="model-tabs" role="tablist" aria-label="Models in this film" hidden></div>
+
+    <div class="head-meta-row">
+      <p class="eyebrow" id="model-eyebrow">FILM 1 · MAV 2022</p>
+      <span class="nature-badge concept" id="model-nature-badge">
+        <span class="nature-pip concept" id="model-nature-pip" aria-hidden="true"></span>
+        <span id="model-nature-text">Historical concept</span>
+      </span>
+      <span class="type-badge" id="model-type-badge">Ship</span>
+    </div>
+    <h1 id="model-title">The rocket that would lift two astronauts off Mars</h1>
+    <p class="subtitle" id="model-subtitle">NASA, 2022. A concept, never built.</p>
 
     <section class="stage-card">
       <div class="viewport" id="viewport">
@@ -68,7 +77,7 @@
         <div class="stage-hud" id="stage-hud" style="display:none;">
           <div class="hud-idle">
             <span class="inspector-idle-dot" aria-hidden="true"></span>
-            <span data-i18n="insp_idle">Hover over any part (or tap on mobile) to inspect it, or pick a key part above.</span>
+            <span data-i18n="insp_idle">Hover over any part to inspect it, or pick a key part below.</span>
           </div>
           <div class="hud-content">
             <div class="hud-head">
@@ -82,7 +91,7 @@
         </div>
 
         <div class="poster-layer" id="poster-layer">
-          <img class="poster-img" id="poster-img" src="./mav-2022/preview.png" alt="NASA Mars Ascent Vehicle 2022 3D preview">
+          <img class="poster-img" id="poster-img" src="./mav-2022/preview.png" alt="3D model preview">
           <div class="poster-scrim"></div>
           <svg class="poster-fallback" id="poster-fallback" style="display:none;" viewBox="0 0 240 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="74" y="34" width="92" height="74" rx="14" stroke="#e6b35a" stroke-width="1.6"/>
@@ -90,7 +99,6 @@
             <path d="M58 108H182L198 148H42L58 108Z" stroke="#98a4ba" stroke-width="1.6"/>
             <path d="M62 148L48 176M178 148L192 176" stroke="#98a4ba" stroke-width="1.6"/>
             <line x1="26" y1="16" x2="26" y2="108" stroke="#e6b35a" stroke-dasharray="3 3"/>
-            <text x="10" y="66" fill="#e6b35a" font-family="monospace" font-size="11">4.5m</text>
           </svg>
           <button class="load-btn" id="load-btn" type="button" data-i18n="load_btn">Turn the model</button>
           <div class="progress-wrap" id="progress-wrap">
@@ -101,6 +109,11 @@
       </div>
 
       <div class="controls-panel">
+        <div class="linked-jump-bar" id="linked-jump-bar" hidden>
+          <span style="font-size:13px; color:var(--text);" data-i18n="linked_hint">Composite vehicle — inspect its separate module in working orientation:</span>
+          <button class="linked-jump-btn" id="linked-jump-btn" type="button"></button>
+        </div>
+
         <div class="toggle-grid">
           <button class="toggle-btn added" id="btn-added" type="button" aria-pressed="false" disabled>
             <span class="dot"></span>
@@ -116,18 +129,18 @@
           </button>
           <a class="watch-bar-btn" id="btn-watch-film" href="https://www.youtube.com/watch?v=mHShcDMByzM&t=668s" target="_blank" rel="noopener">
             <span class="yt-play-badge" aria-hidden="true"><svg viewBox="0 0 10 10" fill="currentColor"><polygon points="3,1.5 8.5,5 3,8.5"/></svg></span>
-            <span data-i18n="cta_film">See it in the film, 11:08</span>
+            <span id="watch-film-label">See it in the film, 11:08</span>
             <span class="watch-bar-ext" aria-hidden="true">&#8599;</span>
           </a>
         </div>
 
         <div class="added-caption" id="added-caption">
-          <span data-i18n="added_note">114 parts were not drawn in NASA's paper — reconstructed by us.</span>
+          <span id="added-note-text">114 parts were not drawn in NASA's paper — reconstructed by us.</span>
           <div class="legend-pills">
-            <span class="pill"><span class="swatch" style="background:#ff9f1c;"></span><span data-i18n="leg_ours">Reconstructed (114)</span></span>
-            <span class="pill"><span class="swatch" style="background:#56b4e9;"></span><span data-i18n="leg_named">Named in text (33)</span></span>
-            <span class="pill"><span class="swatch" style="background:#6f7889;"></span><span data-i18n="leg_finish">Surface finish (59)</span></span>
-            <span class="pill"><span class="swatch" style="background:#a5b0c4;"></span><span data-i18n="leg_doc">From NASA docs (116)</span></span>
+            <span class="pill"><span class="swatch" style="background:#ff9f1c;"></span><span id="leg-ours">Reconstructed (114)</span></span>
+            <span class="pill"><span class="swatch" style="background:#56b4e9;"></span><span id="leg-named">Named in text (33)</span></span>
+            <span class="pill"><span class="swatch" style="background:#6f7889;"></span><span id="leg-finish">Surface finish (59)</span></span>
+            <span class="pill"><span class="swatch" style="background:#a5b0c4;"></span><span id="leg-doc">From docs (116)</span></span>
           </div>
         </div>
 
@@ -137,6 +150,13 @@
           <button class="cam-btn" data-view="cabin" type="button" disabled data-i18n="cam_cabin">Cabin</button>
           <button class="cam-btn" data-view="engines" type="button" disabled data-i18n="cam_engines">Engines</button>
           <button class="cam-btn" data-view="top" type="button" disabled data-i18n="cam_top">Top</button>
+          <button class="cam-btn" id="btn-spin" type="button" aria-pressed="false" hidden disabled data-i18n="spin_centrifuge">Spin centrifuge (21 rpm)</button>
+          <button class="cam-btn" id="btn-ladders" type="button" aria-pressed="false" hidden disabled data-i18n="fold_ladders">Close suitport covers</button>
+        </div>
+
+        <div class="camera-row" id="room-row" style="display:none;">
+          <span class="cam-label" data-i18n="room_label">Room:</span>
+          <div id="room-buttons" style="display:contents;"></div>
         </div>
 
         <div class="tour-row" id="tour-row" style="display:none;">
@@ -147,7 +167,7 @@
         <div class="inspector-box" id="inspector-box">
           <div class="inspector-idle">
             <span class="inspector-idle-dot" aria-hidden="true"></span>
-            <span data-i18n="insp_idle">Hover over any part (or tap on mobile) to inspect it, or pick a key part above.</span>
+            <span data-i18n="insp_idle">Hover over any part to inspect it, or pick a key part below.</span>
           </div>
           <div class="inspector-content">
             <div class="inspector-head">
@@ -160,38 +180,25 @@
           </div>
         </div>
 
-        <p class="model-notes" id="model-notes" data-i18n="model_notes">Never built: 3D model reconstructed from NASA's 2022 paper. Cabin air mix is not specified in the MAV paper; we use NASA's standard Moon/Mars spacecraft atmosphere.</p>
-        <p style="margin:0; font-size:12px; color:var(--muted);" data-i18n="mesh_note">Preview image shows the weathered film model; the interactive 3D model is a clean browser-optimised mesh (13.5 MB).</p>
+        <p class="model-notes" id="model-notes"></p>
+        <p style="margin:0; font-size:12px; color:var(--muted);" id="mesh-note"></p>
       </div>
     </section>
 
-    <section class="facts-grid">
-      <div class="fact-card">
-        <div class="fact-num" data-i18n="fnum1">4.5 m</div>
-        <p class="fact-text" data-i18n="fact1">It is only 4.5 m tall, from the nozzle to the docking ring.</p>
-      </div>
-      <div class="fact-card">
-        <div class="fact-num" data-i18n="fnum2">27.6%</div>
-        <p class="fact-text" data-i18n="fact2">It would land with little more than a quarter of its oxidizer.</p>
-      </div>
-      <div class="fact-card">
-        <div class="fact-num" data-i18n="fnum3">14.3 t &middot; ~11</div>
-        <p class="fact-text" data-i18n="fact3">A robot would bring the other 14.3 tonnes in about 11 trips.</p>
-      </div>
-    </section>
+    <section class="facts-grid" id="facts-grid"></section>
 
     <div class="action-bar">
-      <a class="btn-secondary" href="https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/mav-2022/PASSPORT.md" target="_blank" rel="noopener" data-i18n="cta_passport">Sizes, parts and sources</a>
+      <a class="btn-secondary" id="btn-passport" href="https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/mav-2022/PASSPORT.md" target="_blank" rel="noopener" data-i18n="cta_passport">Sizes, parts and sources</a>
     </div>
 
     <details class="data-block" id="sizes-details">
-      <summary data-i18n="sizes_summary">Main sizes: NASA document vs our 3D model (13 checks)</summary>
+      <summary id="sizes-summary">Main sizes vs original document</summary>
       <div class="table-scroll">
         <table>
           <thead>
             <tr>
               <th data-i18n="th_size">Size</th>
-              <th data-i18n="th_nasa">NASA, m</th>
+              <th data-i18n="th_source">Document, m</th>
               <th data-i18n="th_ours">Our model, m</th>
               <th data-i18n="th_diff">Diff</th>
               <th data-i18n="th_where">Where</th>
@@ -200,27 +207,21 @@
           <tbody id="sizes-tbody"></tbody>
         </table>
       </div>
-      <p class="table-footnote" data-i18n="sizes_footnote">* measured on NASA's drawing</p>
-      <div class="file-links">
-        <a href="https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/mav-2022/PASSPORT.md" target="_blank" rel="noopener">PASSPORT.md</a>
-        <a href="https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/mav-2022/sizes.csv" target="_blank" rel="noopener">sizes.csv</a>
-        <a href="https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/mav-2022/parts.csv" target="_blank" rel="noopener">parts.csv</a>
-        <a href="https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/SOURCES.csv" target="_blank" rel="noopener">SOURCES.csv</a>
-        <a href="https://github.com/Starmeridian/Starmeridian.github.io/blob/main/film-01-mars/calculations/three_mars_ships.py" target="_blank" rel="noopener">three_mars_ships.py</a>
-      </div>
+      <p class="table-footnote" id="sizes-footnote"></p>
+      <div class="file-links" id="file-links"></div>
     </details>
   </main>
 
   <footer>
     <div class="wrap footer-grid">
-      <div data-i18n="footer_left">&copy; Star Meridian &middot; Built in Blender from the documents, with AI-assisted scripts. Model: CC BY-NC-SA 4.0 &middot; Tables: CC BY 4.0 &middot; Scripts: MIT. Not affiliated with NASA.</div>
+      <div data-i18n="footer_left">&copy; Star Meridian &middot; Built in Blender from the documents, with AI-assisted scripts. Model: CC BY-NC-SA 4.0 &middot; Tables: CC BY 4.0 &middot; Scripts: MIT. Not affiliated with NASA or ESA.</div>
       <div>
         <a href="https://github.com/Starmeridian/Starmeridian.github.io/issues" target="_blank" rel="noopener" data-i18n="report_err">Found a mistake? Open an issue</a>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="./viewer.js?v=16"></script>
+  <script type="module" src="../assets/film-viewer.js?v=21"></script>
   <script data-goatcounter="https://starmeridian.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

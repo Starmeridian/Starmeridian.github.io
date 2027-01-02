@@ -1,0 +1,65 @@
+object,part,class,source,note,state,triangles
+figure_suit,"person in the same suit, for the scale",ours,,scale only,always,17219
+house_bay,"open bay for the suits: sewn wall, three hatches, hand rails, lamps, tools",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265, 266","fields, lamps and tools are ours",always,29080
+house_chamber_wall,wall with a sliding door between the pre-breathing chamber and the work room,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 264, 265",finish and small details are ours,always,3674
+house_common_room,"middle floor: table, stools, kitchen",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 145, 266",finish and small details are ours,always,12480
+house_common_room_cover,"middle floor: table, stools, kitchen; front part, taken away to open the cut",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 145",finish and small details are ours,cover,1363
+house_cut_edges_cut,"edge of the cut: blanket, foil, gap, metal wall, foam, lining; shown only when the cut is open",ours,,order of the layers is ours,cut,4188
+house_engine_1,"landing engine, type RD-861-G",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 269","pipes after a photograph, not a drawing",always,28394
+house_engine_2,"landing engine, type RD-861-G",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 269","pipes after a photograph, not a drawing",always,28394
+house_engine_3,"landing engine, type RD-861-G",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 269","pipes after a photograph, not a drawing",always,28394
+house_engine_4_cover,"landing engine, type RD-861-G",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 269","pipes after a photograph, not a drawing",cover,28394
+house_fuel_cell_ball_1,ball with hydrogen or oxygen for the fuel cells,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 310",foil and belt are ours,always,4818
+house_fuel_cell_ball_2_cover,ball with hydrogen or oxygen for the fuel cells,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 310",foil and belt are ours,cover,4818
+house_fuel_cell_ball_3_cover,ball with hydrogen or oxygen for the fuel cells,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 310",foil and belt are ours,cover,4818
+house_fuel_cell_ball_4_cover,ball with hydrogen or oxygen for the fuel cells,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 310",foil and belt are ours,cover,4818
+house_fuel_cell_ball_5,ball with hydrogen or oxygen for the fuel cells,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 310",foil and belt are ours,always,4818
+house_fuel_cell_ball_6,ball with hydrogen or oxygen for the fuel cells,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 310",foil and belt are ours,always,4818
+house_fuel_pipes,"fuel pipes between the two tanks, wrapped",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255",their way is ours,always,15109
+house_ground,"round piece of Martian ground, only to show where the feet stand",ours,,ours,ground,13540
+house_hull,"outer blanket of the house, sewn in fields",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 264, 266",fields and seams are ours,always,2816
+house_hull_cover,"outer blanket of the house, sewn in fields; front part, taken away to open the cut",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 264, 266",fields and seams are ours,cover,1662
+house_inner_walls,"inner walls, lamps, ladder, fittings",ours,,finish and small details are ours,always,13381
+house_inner_walls_cover,"inner walls, lamps, ladder, fittings; front part, taken away to open the cut",ours,,finish and small details are ours,cover,6704
+house_ladder_1,"lid of the suit bay with a ladder inside, let down",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",the lids stand closed in flight,always,7809
+house_ladder_1_feet,feet of the ladder that slide out to the ground,ours,,ours; hide them when the ladder is folded,always,392
+house_ladder_3,"lid of the suit bay with a ladder inside, let down",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",the lids stand closed in flight,always,7809
+house_ladder_3_feet,feet of the ladder that slide out to the ground,ours,,ours; hide them when the ladder is folded,always,392
+house_leg_1,landing leg in foil with a foot plate,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255, 343",small parts are ours,always,4199
+house_leg_2,landing leg in foil with a foot plate,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255, 343",small parts are ours,always,4199
+house_leg_3_cover,landing leg in foil with a foot plate,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255, 343",small parts are ours,cover,4199
+house_leg_4,landing leg in foil with a foot plate,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255, 343",small parts are ours,always,4199
+house_life_support,"lower floor and the machinery under it: water, scrubbers, fans",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 260, 263",finish and small details are ours,always,21919
+house_life_support_cover,"lower floor and the machinery under it: water, scrubbers, fans; front part, taken away to open the cut",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 260, 263",finish and small details are ours,cover,15714
+house_lower_hull,"lower hull: panels, titanium sheet on the side of the engines and ladders",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255",panel joints and the sheet are ours,always,7632
+house_lower_hull_cover,"lower hull: panels, titanium sheet on the side of the engines and ladders; front part, taken away to open the cut",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255",panel joints and the sheet are ours,cover,1584
+house_personal_things,personal things of the crew,ours,,all ours,always,16576
+house_personal_things_cover,"personal things of the crew; front part, taken away to open the cut",ours,,finish and small details are ours,cover,78
+house_platform_2,"middle lid of the suit bay, shown closed; a ladder inside too",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",words are ours,always,4199
+house_platform_2_words,words on the middle lid,ours,,wording is ours,always,1190
+house_rest_cabin,"rest cabin beside the chamber, stores round it",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265","the report draws a person lying here, we show the empty bed; the cabin opens only to the chamber",always,12651
+house_rest_cabin_cover,"rest cabin beside the chamber, stores round it; front part, taken away to open the cut",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",finish and small details are ours,cover,15788
+house_sample_lock,"box for samples with two doors: one to the suit gallery, one inside",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265","here the inner door opens to the chamber, in the report to the work room",always,3437
+house_shell,"outer wall of the house with blankets, rails, windows",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 145, 264, 266",finish and small details are ours,always,12353
+house_shell_cover,"outer wall of the house with blankets, rails, windows; front part, taken away to open the cut",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 145, 266",finish and small details are ours,cover,5286
+house_sleeping_cabins,"three sleeping cabins, one above the other",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 267, 268",finish and small details are ours,always,7840
+house_suit_1,"suit, entered from behind through the wall",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",look of the suit is ours,always,17219
+house_suit_2,"suit, entered from behind through the wall",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",look of the suit is ours,always,17219
+house_suit_3,"suit, entered from behind through the wall",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",look of the suit is ours,always,17219
+house_suit_gallery,"open gallery for the suits, inner wall with three hatches",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",finish and small details are ours,always,13510
+house_tank_1,tank of the landing engines in foam and cloth,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255, 269","straps, pipe and cable are ours",always,12460
+house_tank_2,tank of the landing engines in foam and cloth,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255, 269","straps, pipe and cable are ours",always,12460
+house_tank_3,tank of the landing engines in foam and cloth,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255, 269","straps, pipe and cable are ours",always,12460
+house_tank_4_cover,tank of the landing engines in foam and cloth,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255, 269","straps, pipe and cable are ours",cover,12460
+house_tank_frame_1,frame that carries tank and engine,ours,,ours,always,2036
+house_tank_frame_2,frame that carries tank and engine,ours,,ours,always,2036
+house_tank_frame_3,frame that carries tank and engine,ours,,ours,always,2036
+house_tank_frame_4_cover,frame that carries tank and engine,ours,,ours,cover,2036
+house_toilet,"toilet, floor one step higher",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 265",finish and small details are ours,always,6523
+house_upper_floor,upper floor and lockers,document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 267",finish and small details are ours,always,16812
+house_upper_floor_cover,"upper floor and lockers; front part, taken away to open the cut",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 267",finish and small details are ours,cover,4792
+house_words_tank_1,words on the tank,ours,,wording is ours,always,638
+house_words_tank_2,words on the tank,ours,,wording is ours,always,638
+house_work_place,"work place with three screens, two stools, ducts of the lower floor",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 145, 265",finish and small details are ours,always,13399
+house_work_place_cover,"work place with three screens, two stools, ducts of the lower floor; front part, taken away to open the cut",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 145",finish and small details are ours,cover,2288
+house_work_place_ties_cover,"ties of the work place to the outer wall; front part, taken away to open the cut",document,"ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 145, 265",finish and small details are ours,cover,432

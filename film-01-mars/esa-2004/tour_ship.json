@@ -1,0 +1,215 @@
+{
+  "model": "esa-2004-ship",
+  "stops": [
+    {
+      "id": "centrifuge",
+      "camera": [72.6, 1.2, 9.2],
+      "target": [72.6, 0.0, 0.0],
+      "openCabin": true,
+      "matchPrefixes": ["room_centrifuge"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 220–225",
+      "label": {
+        "en": "Centrifuge",
+        "de": "Zentrifuge",
+        "es": "Centrífuga",
+        "ja": "遠心重力装置",
+        "ko": "원심기",
+        "ru": "Центрифуга",
+        "zh": "离心机"
+      },
+      "title": {
+        "en": "Short-arm onboard centrifuge (Ø 4.5 m, 21 rpm)",
+        "de": "Bordzentrifuge (Ø 4,5 m, 21 U/min)",
+        "es": "Centrífuga a bordo (Ø 4,5 m, 21 rpm)",
+        "ja": "船内短腕遠心機（直径4.5 m・21 rpm）",
+        "ko": "선내 원심력 장치 (지름 4.5 m, 21 rpm)",
+        "ru": "Бортовая центрифуга (Ø 4,5 м, 21 об/мин)",
+        "zh": "舱内短臂离心机（直径 4.5 m，21 转/分）"
+      },
+      "desc": {
+        "en": "Two crew lie head-to-centre while a 500 kg counter-rotating flywheel cancels torque on the ship, producing 1g at their feet during the 6-month cruise.",
+        "de": "Zwei Astronauten liegen mit dem Kopf zur Achse, während ein 500-kg-Gegenschwungrad das Drehmoment ausgleicht und 1g an den Füßen erzeugt.",
+        "es": "Dos astronautas se tumban hacia el eje mientras un volante de 500 kg compensa el par, generando 1g en sus pies durante el viaje.",
+        "ja": "2名の飛行士が中心に頭を向けて横たわり、500 kgの逆回転フライホイールで反作用を打ち消しながら足元に1gを作ります。",
+        "ko": "우주인 2명이 중심 쪽으로 머리를 두고 누우면 500 kg 역회전 균형추가 토크를 상쇄하며 발끝에 1g를 만듭니다.",
+        "ru": "Двое астронавтов лежат головой к оси, а 500-килограммовый маховик крутится навстречу, гася момент вращения и создавая 1g у ступней.",
+        "zh": "两名宇航员头朝轴心平躺，500公斤反向飞轮抵消扭矩，在长达半年的巡航中于脚部产生1g重力。"
+      }
+    },
+    {
+      "id": "shelter",
+      "camera": [80.4, 1.0, 8.6],
+      "target": [80.4, 0.0, 0.0],
+      "openCabin": true,
+      "matchPrefixes": ["room_cabins"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 148–150",
+      "label": {
+        "en": "Storm shelter",
+        "de": "Strahlenschutz",
+        "es": "Refugio solar",
+        "ja": "太陽嵐シェルター",
+        "ko": "방사선 대피소",
+        "ru": "Каюты-укрытие",
+        "zh": "防辐射卧舱"
+      },
+      "title": {
+        "en": "Six sleeping cabins inside a 0.5 m radiation shield",
+        "de": "Sechs Schlafkabinen im 0,5-m-Strahlenschutzring",
+        "es": "Seis cabinas dentro de un escudo de 0,5 m",
+        "ja": "厚さ0.5 mの遮蔽壁に囲まれた6つの寝室",
+        "ko": "0.5 m 차폐벽으로 둘러싼 6개 침실",
+        "ru": "Шесть кают в кольце защиты толщиной 0,5 м",
+        "zh": "包裹0.5米防护层的6间独立卧舱"
+      },
+      "desc": {
+        "en": "Half a metre of water tanks and food supplies wraps around the six individual cabins, doubling as the crew's emergency shelter during solar flares.",
+        "de": "Ein halber Meter aus Wassertanks und Vorräten umgibt die sechs Einzelkabinen und schützt die Crew bei Sonnenstürmen.",
+        "es": "Medio metro de agua y provisiones rodea las seis cabinas individuales para proteger a la tripulación durante tormentas solares.",
+        "ja": "水タンクと食料の0.5 m厚の層が6つの個室を囲み、太陽フレア発生時の緊急シェルターを兼ねます。",
+        "ko": "물 탱크와 식량 0.5 m 두께가 6개 개인 침실을 감싸 태양 폭풍 시 비상 대피소 역할을 합니다.",
+        "ru": "Вокруг шести отдельных кают уложен полуметровый слой баков с водой и запасов еды — он защищает экипаж при солнечных вспышках.",
+        "zh": "半米厚的水箱与食物环绕六间独立卧舱，在太阳耀斑爆发时充当紧急避难所。"
+      }
+    },
+    {
+      "id": "work",
+      "camera": [76.8, 0.8, 7.8],
+      "target": [76.8, 0.0, 0.0],
+      "openCabin": true,
+      "matchPrefixes": ["room_work", "room_common"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 148, 150, 223",
+      "label": {
+        "en": "Work & gym",
+        "de": "Arbeit & Sport",
+        "es": "Trabajo y gym",
+        "ja": "作業・運動室",
+        "ko": "작업·운동실",
+        "ru": "Работа и зал",
+        "zh": "工作与健身舱"
+      },
+      "title": {
+        "en": "Workstations, medical bay, greenhouse & flywheel gym",
+        "de": "Arbeitsplätze, Medizin, Pflanzen & Schwungrad-Trainer",
+        "es": "Puestos de trabajo, enfermería, plantas y gimnasio",
+        "ja": "作業コンソール・医療・植物棚・運動機器",
+        "ko": "작업대·의료실·식물 재배대·운동 기구",
+        "ru": "Три пульта, медицина, оранжерея и тренажёры",
+        "zh": "三座控制台、医疗区、植物架与飞轮健身区"
+      },
+      "desc": {
+        "en": "Packs three crew workstations, a 4 m³ medical station, plant racks, and two zero-g flywheel exercise machines between the centrifuge and cabins.",
+        "de": "Drei Arbeitsplätze, 4 m³ Medizinbereich, Pflanzenregale und zwei Schwungrad-Trainingsgeräte zwischen Zentrifuge und Kabinen.",
+        "es": "Reúne tres puestos de trabajo, 4 m³ de área médica, cultivos y dos máquinas de ejercicio con volante entre la centrífuga y las cabinas.",
+        "ja": "遠心機と寝室の間に3つの作業卓、4 m³の医療区画、植物棚、無重力用フライホイール運動機器2台を収めています。",
+        "ko": "원심기와 침실 사이에 작업대 3곳, 4 m³ 의료 공간, 식물 선반, 무중력 플라이휠 운동 기구 2대를 배치했습니다.",
+        "ru": "Между центрифугой и каютами размещены три рабочих пульта, медпункт (4 м³), стеллажи с растениями и два маховичных тренажёра.",
+        "zh": "在离心机与卧舱之间紧凑布置了三座工作台、4立方米医疗区、植物架和两台飞轮健身器。"
+      }
+    },
+    {
+      "id": "capsule",
+      "camera": [67.0, 9.5, 13.0],
+      "target": [67.0, 3.3, 0.0],
+      "openCabin": false,
+      "matchPrefixes": ["return_capsule"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 220, 225",
+      "label": {
+        "en": "Return capsule",
+        "de": "Rückkehrkapsel",
+        "es": "Cápsula de regreso",
+        "ja": "地球帰還カプセル",
+        "ko": "지구 귀환 캡슐",
+        "ru": "Капсула на Землю",
+        "zh": "返回舱"
+      },
+      "title": {
+        "en": "High-speed Earth re-entry capsule",
+        "de": "Wiedereintrittskapsel für die Erde",
+        "es": "Cápsula de reentrada terrestre",
+        "ja": "地球大気圏再突入カプセル",
+        "ko": "지구 대기권 재진입 캡슐",
+        "ru": "Спускаемая капсула для возвращения на Землю",
+        "zh": "高速地球再入返回舱"
+      },
+      "desc": {
+        "en": "Stays docked to the rear node for the entire 2.5-year mission. Only this heat-shielded cone plunges back into Earth's atmosphere at the end.",
+        "de": "Bleibt die gesamte 2,5-jährige Mission am hinteren Knoten angedockt — nur dieser Kegel kehrt am Ende in die Erdatmosphäre zurück.",
+        "es": "Permanece acoplada al nodo trasero durante toda la misión de 2,5 años; solo este cono con escudo térmico reentra en la Tierra.",
+        "ja": "2年半の全行程で後部ノードに結合したまま待機し、最後にこの耐熱カプセルだけが地球大気圏へ再突入します。",
+        "ko": "2년 반의 전 비행 동안 후방 노드에 도킹해 있다가 마지막에 이 열방패 캡슐만 지구 대기권으로 재진입합니다.",
+        "ru": "Весь 2,5-летний полёт остаётся пристыкованной к кормовому узлу — только этот конус с теплощитом входит в атмосферу Земли в конце миссии.",
+        "zh": "在整个两年半任务期间一直对接于后节点舱，最终仅此带防热盾的锥体高速再入地球大气。"
+      }
+    },
+    {
+      "id": "propulsion",
+      "camera": [18.0, 8.5, 25.0],
+      "target": [24.0, 2.0, 0.0],
+      "openCabin": true,
+      "matchPrefixes": ["stage_1", "stage_2", "stage_3", "stage_mars_"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 129, 231, 235",
+      "label": {
+        "en": "16 cryo stages",
+        "de": "16 Kryo-Stufen",
+        "es": "16 etapas criogénicas",
+        "ja": "極低温推進段 16基",
+        "ko": "극저온 추진단 16기",
+        "ru": "16 блоков баков",
+        "zh": "16组低温推进级"
+      },
+      "title": {
+        "en": "12 Vulcain-2 boosters + 4 Mars-braking units",
+        "de": "12 Vulcain-2-Booster + 4 Mars-Bremsstufen",
+        "es": "12 propulsores Vulcain-2 + 4 de frenado en Marte",
+        "ja": "Vulcain-2加速段12基＋火星減速段4基",
+        "ko": "Vulcain-2 가속단 12기 + 화성 감속단 4기",
+        "ru": "12 блоков разгона Vulcain-2 и 4 блока торможения",
+        "zh": "12组火神-2加速级与4组火星制动级"
+      },
+      "desc": {
+        "en": "Three rings of four 4.9 m cryogenic tanks fire in sequence to leave Earth orbit, using Ariane 5's Vulcain 2 nozzles, then drop away as they empty.",
+        "de": "Drei Ringe aus je vier 4,9-m-Kryotanks mit Ariane-5-Vulcain-2-Triebwerken zünden nacheinander für den Marskurs und werden abgeworfen.",
+        "es": "Tres anillos de cuatro tanques criogénicos de 4,9 m con motores Vulcain 2 (Ariane 5) impulsan la salida de la Tierra y se desprenden.",
+        "ja": "アリアン5のVulcain 2エンジンを使う直径4.9 mのタンク群が3段に分かれて順次点火し、使い切った段から切り離します。",
+        "ko": "아리안 5의 Vulcain 2 엔진을 단 지름 4.9 m 극저온 탱크 3개 링이 순차 점화해 지구 궤도를 벗어나고 빈 단을 분리합니다.",
+        "ru": "Три пояса по четыре 4,9-метровых криогенных бака с двигателями Vulcain 2 (от Ariane 5) поочерёдно разгоняют корабль и сбрасываются.",
+        "zh": "三圈共12组直径4.9米的低温储箱配阿里安5“火神2”发动机依次点火离开地球轨道，用完即抛。"
+      }
+    },
+    {
+      "id": "house",
+      "camera": [96.5, 4.5, 13.5],
+      "target": [96.3, 0.0, 0.0],
+      "openCabin": false,
+      "matchPrefixes": ["house_", "ascent_rocket", "lander_shroud"],
+      "source": "ESA, CDF study report Human Missions to Mars, CDF-20(A), 2004, p. 255, 264",
+      "label": {
+        "en": "Docked Mars House",
+        "de": "Angedocktes Marshaus",
+        "es": "Casa acoplada",
+        "ja": "先端の火星居住棟",
+        "ko": "전방 화성 거주동",
+        "ru": "Дом на носу",
+        "zh": "前端火星居住舱"
+      },
+      "title": {
+        "en": "Mars surface habitat & ascent rocket at the bow",
+        "de": "Mars-Habitat und Aufstiegsrakete am Bug",
+        "es": "Hábitat marciano y cohete de ascenso en proa",
+        "ja": "船首に結合された火星居住棟と上昇ロケット",
+        "ko": "선두에 도킹된 화성 거주동과 상승 로켓",
+        "ru": "Марсианский дом и взлётная ракета на носу",
+        "zh": "前端对接的火星居住舱与上升火箭"
+      },
+      "desc": {
+        "en": "Rides horizontally on the ship's nose until Mars orbit, then separates to land upright on four legs. Use the button above to inspect the house standing on Mars.",
+        "de": "Fliegt waagerecht am Bug bis zum Marsorbit und landet dann aufrecht auf vier Beinen. Oben gibt es die Schaltfläche für das stehende Haus.",
+        "es": "Viaja horizontal en la proa hasta Marte y luego aterriza vertical sobre cuatro patas. Usa el botón superior para ver la casa de pie.",
+        "ja": "火星軌道まで船首に横向きで結合され、分離後に4本脚で直立着陸します。上のボタンから起立モデルを詳しく見られます。",
+        "ko": "화성 궤도까지 수평으로 붙어 비행한 뒤 분리해 4개 다리로 직립 착륙합니다. 위 버튼으로 세워진 거주동을 자세히 볼 수 있습니다.",
+        "ru": "Летит горизонтально на носу корабля до орбиты Марса, затем отделяется и садится вертикально на опоры. Откройте отдельный стоячий дом кнопкой выше.",
+        "zh": "水平对接于船首飞抵火星轨道，分离后以四条着陆腿直立着陆。可点击上方按钮单独查看竖立状态的居住舱。"
+      }
+    }
+  ]
+}
