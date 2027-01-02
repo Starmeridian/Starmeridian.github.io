@@ -1194,8 +1194,10 @@ function getHighlightMaterial(baseMat, strong) {
   if (!cached) {
     cached = baseMat.clone();
     if ("emissive" in cached && cached.emissive) {
+      cached.emissiveMap = null;
       cached.emissive = new THREE.Color(0xe6b35a);
-      cached.emissiveIntensity = strong ? 0.52 : 0.34;
+      cached.emissiveIntensity = strong ? 0.45 : 0.28;
+      cached.needsUpdate = true;
     }
     cache.set(baseMat, cached);
   }
@@ -1712,7 +1714,15 @@ function loadActiveModel3D() {
         ptr.x = ((cx - rect.left) / rect.width) * 2 - 1;
         ptr.y = -((cy - rect.top) / rect.height) * 2 + 1;
         raycaster.setFromCamera(ptr, camera);
-        const visible = allMeshes.filter((x) => x.visible && !bakedScaleMeshes.includes(x) && !isGroundMesh(x));
+        const visible = allMeshes.filter((x) => {
+          if (!x.visible || bakedScaleMeshes.includes(x) || isGroundMesh(x)) return false;
+          // Ignore cosmetic cutaway rim caps (no source doc) so clicks pass straight to real interior parts
+          if (cabinSectionMeshes.includes(x)) {
+            const info = getMeshInfo(x);
+            if (!info.source) return false;
+          }
+          return true;
+        });
         const hits = raycaster.intersectObjects(visible, false);
         return hits.length ? hits[0].object : null;
       };
